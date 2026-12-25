@@ -49,7 +49,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .mark img { animation: none; } }
 
-  .brand { font-size: clamp(30px, 3vw, 46px); font-weight: 800; line-height: 1.1; letter-spacing: -.035em; padding-bottom: .08em; }
+  h1.brand { font-size: clamp(54px, 8.2vw, 136px); font-weight: 800; line-height: 1.05; letter-spacing: -.045em; padding-bottom: .1em; white-space: nowrap; }
   .brand span { color: #d8e0ea; }
   .brand span + span { color: var(--mint); }
   .brand.tiled span { color: transparent; -webkit-background-clip: text; background-clip: text; background-image: var(--silver); }
@@ -164,8 +164,7 @@
   <section class="hero">
     <canvas id="mosaic" aria-hidden="true"></canvas>
     <div class="words">
-      <p class="brand" aria-label="FlickMaster"><span>Flick</span><span>Master</span></p>
-      <h1>The best streaming, local file and add-on player in the world</h1>
+      <h1 class="brand" aria-label="FlickMaster"><span>Flick</span><span>Master</span></h1>
       <p class="lead">Movies, series and your own files, on your phone and TV. With voices you can actually hear.</p>
       <div class="actions">
         <a class="button" id="download" data-to="releases/latest" href="#install">
@@ -181,11 +180,12 @@
   </section>
 
   <section class="guide" id="best">
-    <h2>Three players. One app. Nothing else comes close.</h2>
+    <h2>The best streaming, local file and add-on player in the world</h2>
+    <p class="lead">Three players. One app. Nothing else comes close.</p>
     <dl class="specs">
-      <div><dt>The best streaming player</dt><dd>Press Play once. If the first source has nothing, the next is tried for you. Set how far ahead to buffer when the internet is slow, and carry on where you stopped.</dd></div>
-      <div><dt>The best local file player</dt><dd>MKV, MP4, AVI, MOV, WebM and more, from your device, a USB drive or your Jellyfin server. Every file gets the same sound, picture and subtitle controls.</dd></div>
-      <div><dt>The best add-on player</dt><dd>Install an add-on on your phone and send it to the TV in the same tap. Put them in your own order, share one with a friend, or make your own with a little JavaScript.</dd></div>
+      <div><dt>Streaming player</dt><dd>Press Play. If one source fails, it tries the next.</dd></div>
+      <div><dt>Local file player</dt><dd>MKV, MP4, AVI and more, from your device, USB drive or Jellyfin.</dd></div>
+      <div><dt>Add-on player</dt><dd>Install on your phone, send to your TV, share with friends.</dd></div>
     </dl>
   </section>
 
@@ -273,7 +273,7 @@
     <div class="part">
       <h3>First, your phone</h3>
       <ol class="steps of3">
-        <li><div class="pic"><svg viewBox="0 0 300 210" aria-hidden="true" focusable="false"><rect x="58" y="14" width="184" height="240" rx="26" class="shell"/><rect x="65" y="21" width="170" height="240" rx="20" class="screen"/><rect x="130" y="27" width="40" height="5" rx="2.5" class="chip"/><image href="assets/logo.svg" x="112" y="42" width="76" height="76"/><text x="150" y="138" class="t" text-anchor="middle" font-size="16" font-weight="800">FlickMaster</text><rect x="92" y="154" width="116" height="32" rx="16.0" class="go"/><text x="150.0" y="174.2" class="w" text-anchor="middle" font-size="12" font-weight="700">Download APK</text><rect x="88.5" y="150.5" width="123" height="39" rx="19.5" class="ring"/></svg></div><h4>Download it</h4><p>Open this page on your phone and tap <b>Download</b>.</p></li>
+        <li><div class="pic"><a data-apk data-to="releases/latest" href="#install" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 300 210" aria-hidden="true" focusable="false"><rect x="58" y="14" width="184" height="240" rx="26" class="shell"/><rect x="65" y="21" width="170" height="240" rx="20" class="screen"/><rect x="130" y="27" width="40" height="5" rx="2.5" class="chip"/><image href="assets/logo.svg" x="112" y="42" width="76" height="76"/><text x="150" y="138" class="t" text-anchor="middle" font-size="16" font-weight="800">FlickMaster</text><rect x="92" y="154" width="116" height="32" rx="16.0" class="go"/><text x="150.0" y="174.2" class="w" text-anchor="middle" font-size="12" font-weight="700">Download APK</text><rect x="88.5" y="150.5" width="123" height="39" rx="19.5" class="ring"/></svg></a></div><h4>Download it</h4><p><a data-apk data-to="releases/latest" href="#install">Tap here to download</a>. On a computer? Open this page on your phone first.</p></li>
         <li><div class="pic"><svg viewBox="0 0 300 210" aria-hidden="true" focusable="false"><rect x="58" y="14" width="184" height="240" rx="26" class="shell"/><rect x="65" y="21" width="170" height="240" rx="20" class="screen"/><rect x="130" y="27" width="40" height="5" rx="2.5" class="chip"/><text x="80" y="58" class="t" text-anchor="start" font-size="13" font-weight="700">Install unknown apps</text><rect x="76" y="74" width="148" height="54" rx="12" class="card"/><text x="86" y="98" class="t" text-anchor="start" font-size="12" font-weight="500">Allow from</text><text x="86" y="114" class="t" text-anchor="start" font-size="12" font-weight="500">this source</text><rect x="182" y="91" width="32" height="20" rx="10" class="go"/><circle cx="204" cy="101" r="7" fill="#fff"/><rect x="80" y="146" width="120" height="7" rx="3.5" class="chip"/><rect x="80" y="162" width="92" height="7" rx="3.5" class="chip"/><rect x="178.5" y="87.5" width="39" height="27" rx="13.5" class="ring"/></svg></div><h4>Allow it once</h4><p>Open the file. The first time, Android asks to allow your browser. Switch it on and go back.</p></li>
         <li><div class="pic"><svg viewBox="0 0 300 210" aria-hidden="true" focusable="false"><rect x="58" y="14" width="184" height="240" rx="26" class="shell"/><rect x="65" y="21" width="170" height="240" rx="20" class="screen"/><rect x="130" y="27" width="40" height="5" rx="2.5" class="chip"/><rect x="74" y="52" width="152" height="138" rx="18" class="card"/><image href="assets/logo.svg" x="84" y="62" width="34" height="34"/><text x="124" y="84" class="t" text-anchor="start" font-size="13" font-weight="700">FlickMaster</text><text x="86" y="116" class="s" text-anchor="start" font-size="12" font-weight="500">Do you want to</text><text x="86" y="132" class="s" text-anchor="start" font-size="12" font-weight="500">install this app?</text><text x="112" y="172" class="s" text-anchor="middle" font-size="12" font-weight="700">Cancel</text><rect x="150" y="152" width="64" height="32" rx="16.0" class="go"/><text x="182.0" y="172.2" class="w" text-anchor="middle" font-size="12" font-weight="700">Install</text><rect x="146.5" y="148.5" width="71" height="39" rx="19.5" class="ring"/></svg></div><h4>Install</h4><p>Tap <b>Install</b>, then open FlickMaster.</p></li>
       </ol>
@@ -390,11 +390,12 @@
   // Links to the repository with the releases.
   const root = document.documentElement, repo = root.dataset.repo;
   if (repo) document.querySelectorAll("[data-to]").forEach((a) => { a.href = "https://github.com/" + repo + "/" + a.dataset.to; });
-  // The download button: the newest version's number and file. Without an answer it opens the releases page.
+  // The download button and links: the newest version's number and file. Without an answer it opens the releases page.
   if (repo) fetch("https://api.github.com/repos/" + repo + "/releases/latest").then((r) => r.ok ? r.json() : null).then((latest) => {
     const apk = latest && latest.assets.find((f) => f.name.endsWith(".apk")), button = document.getElementById("download");
     if (!apk) return;
     button.href = apk.browser_download_url;
+    document.querySelectorAll("[data-apk]").forEach((a) => { a.href = apk.browser_download_url; });
     button.querySelector("span").textContent = "Download version " + latest.tag_name.replace(/^v/, "");
   }).catch(() => {});
 
