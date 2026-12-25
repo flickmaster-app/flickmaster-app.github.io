@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<!-- data-repo: where the releases and the add-on guide are, as owner/name. -->
+<html lang="en" data-repo="flickmaster-app/FlickMaster">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlickMaster: The Best Streaming, Local File and Add-on Player for Android &amp; TV</title>
+<meta name="description" content="The best streaming, local file and add-on player in the world. Movies, TV series, documentaries and your own files on Android phones and TV, with voices you can hear. Free.">
+<link rel="canonical" href="https://flickmaster-app.github.io/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FlickMaster">
+<meta property="og:url" content="https://flickmaster-app.github.io/">
+<meta property="og:title" content="FlickMaster: The Best Streaming, Local File and Add-on Player for Android &amp; TV">
+<meta property="og:description" content="The best streaming, local file and add-on player in the world. Movies, TV series, documentaries and your own files on Android phones and TV, with voices you can hear. Free.">
+<meta property="og:image" content="https://flickmaster-app.github.io/assets/banner.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="480">
+<meta property="og:image:alt" content="FlickMaster, with its logo of three emerald play buttons">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "FlickMaster", "description": "The best streaming, local file and add-on player in the world. Movies, TV series, documentaries and your own files on Android phones and TV, with voices you can hear. Free.", "url": "https://flickmaster-app.github.io/", "image": "https://flickmaster-app.github.io/assets/banner.png", "applicationCategory": "MultimediaApplication", "operatingSystem": "Android 7.0 or newer, Android TV", "downloadUrl": "https://github.com/flickmaster-app/FlickMaster/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Play movies, TV series and documentaries from add-ons", "Play your own video files from the device or USB", "Dynamic range compression for clear dialogue", "10-band equalizer", "Picture controls and zoom", "Subtitle styling and timing", "Jellyfin support", "Android TV remote layout"], "screenshot": ["https://flickmaster-app.github.io/assets/tv-sound.webp", "https://flickmaster-app.github.io/assets/tv-picture.webp", "https://flickmaster-app.github.io/assets/subtitles.webp", "https://flickmaster-app.github.io/assets/tv-addons.webp"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What can I watch with FlickMaster?", "acceptedAnswer": {"@type": "Answer", "text": "Movies, TV series and documentaries from the add-ons you choose, plus your own video files. Free public domain and Creative Commons films are available through the add-ons that come with it. FlickMaster itself doesn't host or supply videos."}}, {"@type": "Question", "name": "Is FlickMaster free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, it's free to download and use. You may see a short ad before a video starts, never in the middle of one."}}, {"@type": "Question", "name": "How do I install FlickMaster on Android TV?", "acceptedAnswer": {"@type": "Answer", "text": "Download the APK on your phone, then pass it to the TV with the free Send files to TV app and open it there. A USB stick or the TV's own browser works too."}}, {"@type": "Question", "name": "Which video files can it play?", "acceptedAnswer": {"@type": "Answer", "text": "Common formats including MKV, MP4, AVI, MOV, WebM, TS, WMV and FLV, from the device or a USB drive. Subtitle files in SRT, VTT, ASS and SSA work too."}}, {"@type": "Question", "name": "How do I make voices louder than explosions?", "acceptedAnswer": {"@type": "Answer", "text": "Turn on Clear voice, Night or Max dialogue under Sound. They lift speech and hold back loud moments while you watch."}}, {"@type": "Question", "name": "Can I play movies from my own server?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Jellyfin add-on that comes with the app browses and plays the movies and shows on your own Jellyfin server."}}, {"@type": "Question", "name": "How do I put an add-on on my TV?", "acceptedAnswer": {"@type": "Answer", "text": "Open its .zip file on your phone, tap Install and send to TV, pick the TV and accept with the remote. Both need FlickMaster open on the same Wi-Fi."}}]}</script>
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #000; --raised: #17191a; --card: #0c0d0d;
+    --text: #f2f5f4; --soft: #bec6c3; --muted: #939c99;
+    --green: #07855a; --mint: #35c78e;
+    --pad: clamp(20px, 6vw, 96px);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--bg); color-scheme: dark; }
+  body { color: var(--text); font: 400 18px/1.5 Roboto, "Segoe UI", system-ui, -apple-system, sans-serif; overflow-x: hidden; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+  .hero { position: relative; min-height: 100vh; min-height: 100svh; padding: 48px var(--pad); display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 32px; }
+  #mosaic { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .words, .mark { position: relative; z-index: 1; }
+  .mark { justify-self: center; width: min(100%, 540px, 72vh); aspect-ratio: 1; }
+  .mark img { display: block; width: 100%; height: 100%; animation: float 9s ease-in-out infinite; }
+  @keyframes float {
+    0%, 100% { transform: translate(0, 2.5%) rotate(-2deg); }
+    30% { transform: translate(1.2%, -1.5%) rotate(.8deg); }
+    55% { transform: translate(-.6%, -3.5%) rotate(2.2deg); }
+    80% { transform: translate(-1.4%, .5%) rotate(-.4deg); }
+  }
+  @media (prefers-reduced-motion: reduce) { .mark img { animation: none; } }
+
+  .brand { font-size: clamp(30px, 3vw, 46px); font-weight: 800; line-height: 1.1; letter-spacing: -.035em; padding-bottom: .08em; }
+  .brand span { color: #d8e0ea; }
+  .brand span + span { color: var(--mint); }
+  .brand.tiled span { color: transparent; -webkit-background-clip: text; background-clip: text; background-image: var(--silver); }
+  .brand.tiled span + span { background-image: var(--sea); }
+  h1 { margin-top: 18px; font-size: clamp(38px, 4.7vw, 78px); font-weight: 800; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+  .lead { margin-top: 16px; max-width: 36ch; text-wrap: pretty; font-size: clamp(21px, 2vw, 30px); line-height: 1.35; color: var(--soft); }
+
+  .actions { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+  .button { display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 32px; border-radius: 99px;
+            background: var(--green) var(--fill, none); color: #fff; font-weight: 700; font-size: 19px; text-decoration: none; transition: filter .15s; }
+  .button:hover { filter: brightness(1.14); }
+  .button svg { width: 22px; height: 22px; }
+  .plain { font-weight: 600; text-underline-offset: 5px; text-decoration-color: var(--muted); padding: 10px 0; }
+  .plain:hover { text-decoration-color: currentColor; }
+  .fine { margin-top: 18px; font-size: 15px; color: var(--muted); }
+
+  h2 { font-size: clamp(30px, 3.6vw, 54px); font-weight: 800; line-height: 1.1; letter-spacing: -.025em; text-wrap: balance; }
+  section p { color: var(--soft); }
+  .sound, .more, .feature { padding: clamp(56px, 7vw, 112px) var(--pad); }
+  .intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px 64px; align-items: end; }
+  .intro p, .feature p { font-size: clamp(18px, 1.5vw, 21px); max-width: 46ch; }
+  .demo { margin-top: 40px; padding: clamp(20px, 3vw, 40px); border-radius: 28px; background: var(--card); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips button { min-height: 48px; padding: 0 22px; border: 0; border-radius: 99px; background: var(--raised); color: var(--soft); font: inherit; font-weight: 600; cursor: pointer; }
+  .chips button:hover { color: #fff; }
+  .chips [aria-pressed=true] { background: var(--green) var(--fill, none); color: #fff; }
+  #wave { display: block; width: 100%; height: clamp(180px, 24vw, 320px); margin-top: 28px; }
+  .scene { display: grid; grid-template-columns: 66fr 46fr; text-align: center; font-size: 15px; color: var(--muted); margin-top: 10px; }
+  .demo .fine { color: var(--text); font-size: 17px; min-height: 3em; margin-top: 24px; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; }
+  .demo .halt, .demo .playing .go { display: none; } .demo .playing .halt { display: inline; }
+  .demo path.go { fill: currentColor; }
+  .homeShot { margin-top: 44px; } .more-link { margin-top: 26px; font-size: 19px; } .more-link a { color: var(--mint); }
+  .specs { margin-top: 48px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px clamp(28px, 4vw, 64px); }
+  dt { font-size: 20px; font-weight: 700; line-height: 1.3; }
+  dd { margin: 6px 0 0; color: var(--soft); max-width: 36ch; }
+
+  .feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(40px, 8vw, 130px); align-items: center; }
+  .wide { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: 40px clamp(32px, 5vw, 80px); }
+  .wide.flip { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); }
+  .flip .tv { order: 1; }
+  .tv { padding: 10px; border-radius: 18px; background: var(--raised); box-shadow: 0 0 90px rgb(11 138 90 / .24); }
+  .tv img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .more .specs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .shot { width: min(100%, 400px); justify-self: center; padding: 10px 10px 0; border-radius: 40px 40px 0 0; background: var(--raised);
+          -webkit-mask: linear-gradient(#000 78%, transparent); mask: linear-gradient(#000 78%, transparent); }
+  .shot img { display: block; width: 100%; height: auto; border-radius: 31px 31px 0 0; }
+  .feature p { margin-top: 14px; }
+  ul { list-style: none; padding: 0; margin-top: 26px; max-width: 54ch; }
+  li { text-wrap: pretty; }
+  ul li { padding: 13px 0; border-top: 1px solid #24282a; }
+
+  .guide { padding: clamp(56px, 7vw, 112px) var(--pad); }
+  .guide h3 { font-size: clamp(22px, 2vw, 28px); font-weight: 700; line-height: 1.25; }
+  .guide h3 + p, .wideP { margin-top: 12px; max-width: 60ch; font-size: clamp(18px, 1.5vw, 21px); }
+  .part { margin-top: clamp(36px, 4vw, 56px); }
+  .part + .part { margin-top: clamp(56px, 6vw, 88px); }
+  .guide a { color: var(--mint); }
+  .steps, .flow { list-style: none; padding: 0; margin-top: 28px; display: grid; gap: 36px clamp(18px, 2vw, 32px); counter-reset: step; }
+  .of3, .of4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .steps li { counter-increment: step; }
+  .pic { border-radius: 22px; background: #0f2a20; overflow: hidden; }
+  .pic svg { display: block; width: 100%; height: auto; font-family: inherit; }
+  .steps h4 { margin-top: 18px; font-size: 20px; line-height: 1.3; }
+  .steps h4::before { content: counter(step) ". "; color: var(--mint); }
+  .steps p { margin-top: 6px; }
+  .shell { fill: #3a4440; } .screen { fill: #0b0d0c; } .card { fill: #1e2321; } .chip { fill: #333a37; } .tile { fill: #dfe7e3; } .go { fill: var(--green); }
+  .on { stroke: var(--mint); stroke-width: 2; } .ring { fill: none; stroke: #fff; stroke-width: 2.5; }
+  .line { fill: none; stroke: #16231d; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .t { fill: #f2f5f4; } .s { fill: #bec6c3; } .w { fill: #fff; }
+  .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+  .flow li { position: relative; padding: 22px; border-radius: 18px; background: var(--raised); }
+  .flow li:not(:last-child)::after { content: "→"; position: absolute; right: -24px; top: 50%; translate: 0 -50%; font-size: 20px; color: var(--mint); }
+  .flow b, .flow span { display: block; } .flow b { font-size: 19px; line-height: 1.3; } .flow span { margin-top: 6px; color: var(--soft); }
+  .flow .end { background: var(--green) var(--fill, none); } .flow .end span { color: #fff; }
+  @media (max-width: 1080px) { .four, .of3, .of4, .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow li:nth-child(2)::after { content: none; } }
+
+  .four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .faq { margin-top: 28px; max-width: 860px; }
+  .faq details { border-top: 1px solid #24282a; }
+  .faq summary { padding: 18px 0; font-size: 20px; font-weight: 700; line-height: 1.3; cursor: pointer; }
+  .faq summary::marker { color: var(--mint); }
+  .faq p { padding: 0 0 22px; max-width: 64ch; }
+
+  code { overflow-wrap: anywhere; color: var(--text); font-size: 16px; }
+
+  .share { padding: clamp(56px, 7vw, 112px) var(--pad); display: grid; justify-items: start; gap: 16px; }
+  .share p { max-width: 50ch; }
+  .share .actions { margin-top: 12px; }
+  button.button { border: 0; font-family: inherit; cursor: pointer; }
+
+  footer { border-top: 1px solid #1b1e20; padding: 56px var(--pad); color: var(--muted); font-size: 15px; display: grid; gap: 12px; }
+  footer p { max-width: 76ch; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; align-content: center; gap: 12px; padding-block: 28px 44px; }
+    .mark { order: -1; width: min(78vw, 44vh); }
+    .four, .of3, .of4, .flow, .intro, .feature, .wide.flip, .specs, .more .specs { grid-template-columns: minmax(0, 1fr); }
+    .specs { gap: 24px; margin-top: 36px; }
+    .flip .tv { order: 0; }
+    .tv { padding: 6px; border-radius: 12px; }
+    .tv img { border-radius: 7px; }
+    .shot { width: min(100%, 320px); }
+    .flow li:not(:last-child)::after, .flow li:nth-child(2)::after { content: "↓"; right: 50%; top: auto; bottom: -28px; translate: 50% 0; }
+    .chips button { flex: 1 1 40%; padding: 0 12px; }
+    .button { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <canvas id="mosaic" aria-hidden="true"></canvas>
+    <div class="words">
+      <p class="brand" aria-label="FlickMaster"><span>Flick</span><span>Master</span></p>
+      <h1>The best streaming, local file and add-on player in the world</h1>
+      <p class="lead">Movies, series and your own files, on your phone and TV. With voices you can actually hear.</p>
+      <div class="actions">
+        <a class="button" id="download" data-to="releases/latest" href="#install">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg>
+          <span>Download APK</span></a>
+        <a class="plain" href="#sound">Hear the difference</a>
+        <a class="plain" href="#install">How to install</a>
+      </div>
+      <p class="fine">Free, for Android phones and Android TV</p>
+      <noscript><p class="fine">Turn on JavaScript for the download button, or open Releases in our GitHub repository.</p></noscript>
+    </div>
+    <div class="mark"><img src="assets/logo-glitter.svg" alt="FlickMaster logo" width="540" height="540"></div>
+  </section>
+
+  <section class="guide" id="best">
+    <h2>Three players. One app. Nothing else comes close.</h2>
+    <dl class="specs">
+      <div><dt>The best streaming player</dt><dd>Press Play once. If the first source has nothing, the next is tried for you. Set how far ahead to buffer when the internet is slow, and carry on where you stopped.</dd></div>
+      <div><dt>The best local file player</dt><dd>MKV, MP4, AVI, MOV, WebM and more, from your device, a USB drive or your Jellyfin server. Every file gets the same sound, picture and subtitle controls.</dd></div>
+      <div><dt>The best add-on player</dt><dd>Install an add-on on your phone and send it to the TV in the same tap. Put them in your own order, share one with a friend, or make your own with a little JavaScript.</dd></div>
+    </dl>
+  </section>
+
+  <section class="guide" id="watch">
+    <div class="intro">
+      <h2>It opens on posters, not folders</h2>
+      <p>Most players wait for you to bring a file. FlickMaster gives you movies, TV series and documentaries to browse and search, and add-ons find somewhere to play them.</p>
+    </div>
+    <div class="tv homeShot"><img src="assets/tv-home.webp" alt="FlickMaster's Home on a TV: a featured film with a Watch button, and a row of movie posters" width="1280" height="720"></div>
+    <dl class="specs four">
+      <div><dt>Movies</dt><dd>Browse, search and keep a watchlist. Pick up where you stopped.</dd></div>
+      <div><dt>TV series</dt><dd>Seasons and episodes in order, with your place kept in each show.</dd></div>
+      <div><dt>Documentaries</dt><dd>Clear voice brings the narrator forward over music and effects.</dd></div>
+      <div><dt>Your own files too</dt><dd>MKV, MP4, AVI, MOV, WebM and more, from the device, a USB drive or your Jellyfin server.</dd></div>
+    </dl>
+  </section>
+
+  <section class="sound" id="sound">
+    <div class="intro">
+      <h2>Voices up. Explosions down.</h2>
+      <p>Films whisper, then shake the room. FlickMaster's dynamic range control lifts the quiet lines and holds back the bangs, live, while you watch.</p>
+    </div>
+    <div class="demo" data-sound-demo="assets/">
+      <div class="controls">
+        <button class="button" type="button" data-play><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="go" d="M7 4.5v15l12.5-7.5z"/><path class="halt" d="M6 6h12v12H6z"/></svg><span>Play the scene</span></button>
+        <div class="chips" role="group" aria-label="Sound profile">
+          <button type="button" data-p="standard" aria-pressed="true">Standard</button><button type="button" data-p="clear" aria-pressed="false">Clear voice</button><button type="button" data-p="night" aria-pressed="false">Night</button><button type="button" data-p="max" aria-pressed="false">Max dialogue</button>
+        </div>
+      </div>
+      <canvas id="wave" role="img" aria-label="Loudness of the scene: quiet talking, then a blast"></canvas>
+      <div class="scene" aria-hidden="true"><span>Quiet talking</span><span>The blast</span></div>
+      <p class="fine" aria-live="polite">Press play, then switch profiles while it runs. This is the app's real sound, not an imitation.</p>
+    </div>
+    <p class="more-link"><a href="quiet-dialogue.html">Why is dialogue so quiet and action so loud?</a></p>
+    <dl class="specs">
+      <div><dt>Fine-tune the compressor</dt><dd>Threshold, ratio, make-up gain and ceiling, or one simple slider.</dd></div>
+      <div><dt>Mix the channels</dt><dd>Separate levels for voices, surround and bass. Save your own profiles.</dd></div>
+      <div><dt>10-band equalizer</dt><dd>31 Hz to 16 kHz, 12 dB either way, with presets.</dd></div>
+      <div><dt>Clean up old recordings</dt><dd>Remove hiss, mains hum and rumble. A noise gate protects voices.</dd></div>
+      <div><dt>Boost the volume</dt><dd>Go louder than the device allows, with peaks kept in check.</dd></div>
+      <div><dt>Surround passthrough</dt><dd>Send the original soundtrack untouched to your receiver.</dd></div>
+    </dl>
+  </section>
+
+  <section class="feature wide">
+    <div class="tv"><img src="assets/tv-sound.webp" alt="On a TV: sound profiles, voice boost and Tame loud moments, open beside the video" width="1280" height="720" loading="lazy"></div>
+    <div>
+      <h2>All from the sofa</h2>
+      <p>The controls open beside the film. Nudge a slider with the remote and hear it straight away.</p>
+    </div>
+  </section>
+
+  <section class="feature wide flip">
+    <div class="tv"><img src="assets/tv-picture.webp" alt="On a TV: picture fit, aspect ratio and rotation, open beside the video" width="1280" height="720" loading="lazy"></div>
+    <div>
+      <h2>Tune the picture like a good TV</h2>
+      <p>Start from Standard, Vivid or Cinema, then make it yours.</p>
+      <ul>
+        <li>Brightness, contrast, saturation, warmth, tint and sharpness</li>
+        <li>Fit, fill or stretch, with 16:9, 4:3, 21:9 and 2.35:1</li>
+        <li>Rotate by quarter turns, or level a tilted video by the degree</li>
+        <li>Zoom up to 10×, or pinch into any part while it plays</li>
+        <li>Set the highest quality to play, and which source goes first</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="shot"><img src="assets/subtitles.webp" alt="Subtitle settings with a live preview, text colour, font, size, edge and background" width="720" height="1130" loading="lazy"></div>
+    <div>
+      <h2>Subtitles you can actually read</h2>
+      <p>See every change in a live preview before you press Play.</p>
+      <ul>
+        <li>Text colour, font and four sizes</li>
+        <li>Outline or shadow, with a dark or solid box behind</li>
+        <li>Place them higher or lower on the picture</li>
+        <li>Shift the timing when they run early or late</li>
+        <li>Found in your language when a video has none</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="guide" id="install">
+    <h2>Get it on your phone and TV</h2>
+    <div class="part">
+      <h3>First, your phone</h3>
+      <ol class="steps of3">
+        <li><div class="pic"><svg viewBox="0 0 300 210" aria-hidden="true" focusable="false"><rect x="58" y="14" width="184" height="240" rx="26" class="shell"/><rect x="65" y="21" width="170" height="240" rx="20" class="screen"/><rect x="130" y="27" width="40" height="5" rx="2.5" class="chip"/><image href="assets/logo.svg" x="112" y="42" width="76" height="76"/><text x="150" y="138" class="t" text-anchor="middle" font-size="16" font-weight="800">FlickMaster</text><rect x="92" y="154" width="116" height="32" rx="16.0" class="go"/><text x="150.0" y="174.2" class="w" text-anchor="middle" font-size="12" font-weight="700">Download APK</text><rect x="88.5" y="150.5" width="123" height="39" rx="19.5" class="ring"/></svg></div><h4>Download it</h4><p>Open this page on your phone and tap <b>Download</b>.</p></li>
+        <li><div class="pic"><svg viewBox="0 0 300 210" aria-hidden="true" focusable="false"><rect x="58" y="14" width="184" height="240" rx="26" class="shell"/><rect x="65" y="21" width="170" height="240" rx="20" class="screen"/><rect x="130" y="27" width="40" height="5" rx="2.5" class="chip"/><text x="80" y="58" class="t" text-anchor="start" font-size="13" font-weight="700">Install unknown apps</text><rect x="76" y="74" width="148" height="54" rx="12" class="card"/><text x="86" y="98" class="t" text-anchor="start" font-size="12" font-weight="500">Allow from</text><text x="86" y="114" class="t" text-anchor="start" font-size="12" font-weight="500">this source</text><rect x="182" y="91" width="32" height="20" rx="10" class="go"/><circle cx="204" cy="101" r="7" fill="#fff"/><rect x="80" y="146" width="120" height="7" rx="3.5" class="chip"/><rect x="80" y="162" width="92" height="7" rx="3.5" class="chip"/><rect x="178.5" y="87.5" width="39" height="27" rx="13.5" class="ring"/></svg></div><h4>Allow it once</h4><p>Open the file. The first time, Android asks to allow your browser. Switch it on and go back.</p></li>
+        <li><div class="pic"><svg viewBox="0 0 300 210" aria-hidden="true" focusable="false"><rect x="58" y="14" width="184" height="240" rx="26" class="shell"/><rect x="65" y="21" width="170" height="240" rx="20" class="screen"/><rect x="130" y="27" width="40" height="5" rx="2.5" class="chip"/><rect x="74" y="52" width="152" height="138" rx="18" class="card"/><image href="assets/logo.svg" x="84" y="62" width="34" height="34"/><text x="124" y="84" class="t" text-anchor="start" font-size="13" font-weight="700">FlickMaster</text><text x="86" y="116" class="s" text-anchor="start" font-size="12" font-weight="500">Do you want to</text><text x="86" y="132" class="s" text-anchor="start" font-size="12" font-weight="500">install this app?</text><text x="112" y="172" class="s" text-anchor="middle" font-size="12" font-weight="700">Cancel</text><rect x="150" y="152" width="64" height="32" rx="16.0" class="go"/><text x="182.0" y="172.2" class="w" text-anchor="middle" font-size="12" font-weight="700">Install</text><rect x="146.5" y="148.5" width="71" height="39" rx="19.5" class="ring"/></svg></div><h4>Install</h4><p>Tap <b>Install</b>, then open FlickMaster.</p></li>
+      </ol>
+    </div>
+    <div class="part" id="tv">
+      <h3>Then send it to your TV</h3>
+      <p>No USB stick and no typing addresses with a remote. A free app called Send files to TV passes the file across your Wi-Fi.</p>
+      <ol class="steps of4">
+        <li><div class="pic"><svg viewBox="0 0 300 210" aria-hidden="true" focusable="false"><rect x="10" y="34" width="186" height="112" rx="10" class="shell"/><rect x="15" y="39" width="176" height="102" rx="6" class="screen"/><rect x="68" y="152" width="70" height="5" rx="2.5" class="shell"/><rect x="98" y="146" width="10" height="8" rx="0" class="shell"/><g transform="translate(83 56)"><rect x="0" y="0" width="40" height="40" rx="9.6" class="tile"/><g transform="translate(20.0 20.0) scale(1.5384615384615385)"><path d="M0 6V-6M-5-1 0-6 5-1" class="line"/></g></g><text x="103" y="116" class="t" text-anchor="middle" font-size="12" font-weight="700">Send files to TV</text><rect x="206" y="48" width="84" height="168" rx="16" class="shell"/><rect x="211" y="53" width="74" height="168" rx="12" class="screen"/><g transform="translate(231 76)"><rect x="0" y="0" width="34" height="34" rx="8.16" class="tile"/><g transform="translate(17.0 17.0) scale(1.3076923076923077)"><path d="M0 6V-6M-5-1 0-6 5-1" class="line"/></g></g><text x="248" y="130" class="t" text-anchor="middle" font-size="11" font-weight="700">Send files</text><text x="248" y="144" class="t" text-anchor="middle" font-size="11" font-weight="700">to TV</text><rect x="220" y="158" width="56" height="26" rx="13.0" class="go"/><text x="248.0" y="175.2" class="w" text-anchor="middle" font-size="11" font-weight="700">Install</text></svg></div><h4>Get Send files to TV</h4><p>Install <a href="https://play.google.com/store/apps/details?id=com.yablio.sendfilestotv" target="_blank" rel="noopener">Send files to TV</a> from the Play Store on both your phone and your TV.</p></li>
+        <li><div class="pic"><svg viewBox="0 0 300 210" aria-hidden="true" focusable="false"><rect x="14" y="20" width="272" height="160" rx="12" class="shell"/><rect x="20" y="26" width="260" height="148" rx="7" class="screen"/><rect x="100" y="192" width="100" height="5" rx="2.5" class="shell"/><rect x="144" y="180" width="12" height="13" rx="0" class="shell"/><text x="150" y="56" class="t" text-anchor="middle" font-size="14" font-weight="700">Send files to TV</text><rect x="44" y="76" width="98" height="70" rx="14" class="chip"/><text x="93" y="117" class="t" text-anchor="middle" font-size="14" font-weight="700">Send</text><rect x="158" y="76" width="98" height="70" rx="14" class="go"/><rect x="154.5" y="72.5" width="105" height="77" rx="17" class="ring"/><text x="207" y="117" class="w" text-anchor="middle" font-size="14" font-weight="700">Receive</text></svg></div><h4>TV: choose Receive</h4><p>Connect both to the same Wi-Fi, open the app on both, and pick <b>Receive</b> on the TV.</p></li>
+        <li><div class="pic"><svg viewBox="0 0 300 210" aria-hidden="true" focusable="false"><rect x="58" y="14" width="184" height="240" rx="26" class="shell"/><rect x="65" y="21" width="170" height="240" rx="20" class="screen"/><rect x="130" y="27" width="40" height="5" rx="2.5" class="chip"/><text x="80" y="58" class="t" text-anchor="start" font-size="14" font-weight="700">Downloads</text><rect x="74" y="70" width="152" height="46" rx="12" class="card on"/><image href="assets/logo.svg" x="80" y="76" width="34" height="34"/><text x="118" y="91" class="t" text-anchor="start" font-size="12" font-weight="700">FlickMaster</text><text x="118" y="106" class="s" text-anchor="start" font-size="11" font-weight="500">.apk</text><rect x="82" y="134" width="104" height="7" rx="3.5" class="chip"/><rect x="82" y="150" width="72" height="7" rx="3.5" class="chip"/><rect x="150" y="164" width="70" height="32" rx="16.0" class="go"/><text x="185.0" y="184.2" class="w" text-anchor="middle" font-size="12" font-weight="700">Send</text><rect x="146.5" y="160.5" width="77" height="39" rx="19.5" class="ring"/></svg></div><h4>Phone: choose Send</h4><p>Tap <b>Send</b>, pick the FlickMaster file from Downloads, then pick your TV.</p></li>
+        <li><div class="pic"><svg viewBox="0 0 300 210" aria-hidden="true" focusable="false"><rect x="14" y="20" width="272" height="160" rx="12" class="shell"/><rect x="20" y="26" width="260" height="148" rx="7" class="screen"/><rect x="100" y="192" width="100" height="5" rx="2.5" class="shell"/><rect x="144" y="180" width="12" height="13" rx="0" class="shell"/><rect x="62" y="44" width="176" height="112" rx="14" class="card"/><image href="assets/logo.svg" x="72" y="52" width="38" height="38"/><text x="116" y="76" class="t" text-anchor="start" font-size="14" font-weight="700">FlickMaster</text><text x="76" y="108" class="s" text-anchor="start" font-size="11" font-weight="500">Do you want to install this?</text><rect x="80" y="120" width="64" height="28" rx="14.0" class="chip"/><text x="112.0" y="138.2" class="t" text-anchor="middle" font-size="12" font-weight="700">Cancel</text><rect x="154" y="120" width="70" height="28" rx="14.0" class="go"/><text x="189.0" y="138.2" class="w" text-anchor="middle" font-size="12" font-weight="700">Install</text><rect x="150.5" y="116.5" width="77" height="35" rx="17.5" class="ring"/></svg></div><h4>TV: install it</h4><p>Open the file on the TV and choose <b>Install</b>. If it asks, allow Send files to TV to install apps.</p></li>
+      </ol>
+      <p class="fine">Lost the file? In FlickMaster on your phone, open Account, <b>Share app</b>, <b>Send to TV</b>, then <b>Save the app file</b>.</p>
+    </div>
+  </section>
+
+  <section class="guide" id="add-ons">
+    <h2>How add-ons work</h2>
+    <p class="wideP">FlickMaster is the player. Add-ons are small extras that tell it what to show and where to play it from. You choose which ones to use.</p>
+    <ol class="flow">
+      <li><b>You press Play</b><span>on a movie or episode</span></li>
+      <li><b>Your first add-on is asked</b><span>It doesn't have this one</span></li>
+      <li><b>The next one is asked</b><span>It has it</span></li>
+      <li class="end"><b>The film starts</b><span>You did nothing else</span></li>
+    </ol>
+    <dl class="specs">
+      <div><dt>Catalogue</dt><dd>The movies and shows you browse and search.</dd></div>
+      <div><dt>Video</dt><dd>Finds somewhere to play what you picked.</dd></div>
+      <div><dt>Subtitles</dt><dd>Finds subtitles in your languages.</dd></div>
+      <div><dt>Ratings</dt><dd>Adds scores from other sites.</dd></div>
+      <div><dt>Parents guide</dt><dd>Tells you what's in a title before the kids watch.</dd></div>
+      <div><dt>Title info</dt><dd>Fills in the plot, cast and episodes.</dd></div>
+    </dl>
+    <p class="fine">Free films from the Internet Archive and Open Movies, your own Jellyfin server, and two subtitle add-ons are already included.</p>
+  </section>
+
+  <section class="feature wide flip">
+    <div class="tv"><img src="assets/tv-addons.webp" alt="On a TV: the add-ons page, with the default video source and its fallbacks" width="1280" height="720" loading="lazy"></div>
+    <div>
+      <h2>Add-ons, in your order</h2>
+      <p>Choose your own catalogues, video sources and subtitles. If the first source has nothing, the next one is tried.</p>
+    </div>
+  </section>
+
+  <section class="guide" id="send-add-ons">
+    <h2>Download on your phone, send to your TV</h2>
+    <p class="wideP">Add-ons come as a small .zip file. Install one on your phone and FlickMaster passes it to the TV for you. No other app needed.</p>
+    <div class="part">
+      <ol class="steps of4">
+        <li><div class="pic"><svg viewBox="0 0 300 210" aria-hidden="true" focusable="false"><rect x="58" y="14" width="184" height="240" rx="26" class="shell"/><rect x="65" y="21" width="170" height="240" rx="20" class="screen"/><rect x="130" y="27" width="40" height="5" rx="2.5" class="chip"/><text x="80" y="58" class="t" text-anchor="start" font-size="14" font-weight="700">Downloads</text><rect x="74" y="70" width="152" height="40" rx="12" class="card"/><text x="86" y="94" class="t" text-anchor="start" font-size="12" font-weight="700">my-add-on.zip</text><rect x="66" y="124" width="168" height="96" rx="16" class="card"/><text x="80" y="140" class="s" text-anchor="start" font-size="11" font-weight="500">Open with</text><image href="assets/logo.svg" x="78" y="152" width="36" height="36"/><text x="120" y="174" class="t" text-anchor="start" font-size="12" font-weight="700">FlickMaster</text><rect x="72.5" y="146.5" width="155" height="47" rx="12.5" class="ring"/></svg></div><h4>Open the add-on</h4><p>Download its .zip file on your phone, tap it and choose <b>FlickMaster</b>.</p></li>
+        <li><div class="pic"><svg viewBox="0 0 300 210" aria-hidden="true" focusable="false"><rect x="58" y="14" width="184" height="240" rx="26" class="shell"/><rect x="65" y="21" width="170" height="240" rx="20" class="screen"/><rect x="130" y="27" width="40" height="5" rx="2.5" class="chip"/><rect x="70" y="44" width="160" height="180" rx="16" class="card"/><image href="assets/logo.svg" x="134" y="48" width="32" height="32"/><text x="150" y="96" class="t" text-anchor="middle" font-size="13" font-weight="700">Install My add-on?</text><rect x="80" y="106" width="140" height="24" rx="8" class="chip"/><text x="150" y="122" class="s" text-anchor="middle" font-size="11" font-weight="500">Does: video</text><rect x="78" y="140" width="144" height="30" rx="15.0" class="go"/><text x="150.0" y="159.2" class="w" text-anchor="middle" font-size="11" font-weight="700">Install and send to TV</text><rect x="78" y="180" width="66" height="26" rx="13.0" class="chip"/><text x="111.0" y="197.2" class="t" text-anchor="middle" font-size="11" font-weight="700">Cancel</text><rect x="154" y="180" width="68" height="26" rx="13.0" class="chip"/><text x="188.0" y="197.2" class="t" text-anchor="middle" font-size="11" font-weight="700">Install</text><rect x="74.5" y="136.5" width="151" height="37" rx="18.5" class="ring"/></svg></div><h4>Install and send to TV</h4><p>Check what it does, then tap <b>Install and send to TV</b>.</p></li>
+        <li><div class="pic"><svg viewBox="0 0 300 210" aria-hidden="true" focusable="false"><rect x="58" y="14" width="184" height="240" rx="26" class="shell"/><rect x="65" y="21" width="170" height="240" rx="20" class="screen"/><rect x="130" y="27" width="40" height="5" rx="2.5" class="chip"/><rect x="70" y="44" width="160" height="180" rx="16" class="card"/><text x="150" y="66" class="t" text-anchor="middle" font-size="13" font-weight="700">Send to your TV</text><rect x="80" y="78" width="140" height="34" rx="10" class="go"/><text x="90" y="99" class="w" text-anchor="start" font-size="12" font-weight="700">Living room TV</text><rect x="80" y="118" width="140" height="34" rx="10" class="chip"/><text x="90" y="139" class="t" text-anchor="start" font-size="12" font-weight="700">Bedroom TV</text><rect x="78" y="166" width="66" height="28" rx="14.0" class="chip"/><text x="111.0" y="184.2" class="t" text-anchor="middle" font-size="11" font-weight="700">Not now</text><rect x="154" y="166" width="68" height="28" rx="14.0" class="go"/><text x="188.0" y="184.2" class="w" text-anchor="middle" font-size="12" font-weight="700">Send</text><rect x="150.5" y="162.5" width="75" height="35" rx="17.5" class="ring"/></svg></div><h4>Pick your TV</h4><p>Open FlickMaster on the TV, on the same Wi-Fi. Pick the TV on your phone and tap <b>Send</b>.</p></li>
+        <li><div class="pic"><svg viewBox="0 0 300 210" aria-hidden="true" focusable="false"><rect x="10" y="30" width="196" height="124" rx="10" class="shell"/><rect x="15" y="35" width="186" height="114" rx="6" class="screen"/><rect x="73" y="160" width="70" height="5" rx="2.5" class="shell"/><rect x="103" y="154" width="10" height="8" rx="0" class="shell"/><text x="108" y="56" class="t" text-anchor="middle" font-size="12" font-weight="700">Install My add-on here?</text><rect x="53" y="66" width="24" height="30.0" rx="6" class="chip"/><text x="65.0" y="87.12" class="t" text-anchor="middle" font-size="16" font-weight="800">4</text><rect x="82" y="66" width="24" height="30.0" rx="6" class="chip"/><text x="94.0" y="87.12" class="t" text-anchor="middle" font-size="16" font-weight="800">8</text><rect x="111" y="66" width="24" height="30.0" rx="6" class="chip"/><text x="123.0" y="87.12" class="t" text-anchor="middle" font-size="16" font-weight="800">2</text><rect x="140" y="66" width="24" height="30.0" rx="6" class="chip"/><text x="152.0" y="87.12" class="t" text-anchor="middle" font-size="16" font-weight="800">1</text><rect x="36" y="110" width="66" height="28" rx="14.0" class="chip"/><text x="69.0" y="128.2" class="t" text-anchor="middle" font-size="12" font-weight="700">Decline</text><rect x="112" y="110" width="68" height="28" rx="14.0" class="go"/><text x="146.0" y="128.2" class="w" text-anchor="middle" font-size="12" font-weight="700">Accept</text><rect x="108.5" y="106.5" width="75" height="35" rx="17.5" class="ring"/><rect x="214" y="48" width="76" height="168" rx="16" class="shell"/><rect x="219" y="53" width="66" height="168" rx="12" class="screen"/><text x="252" y="86" class="s" text-anchor="middle" font-size="10" font-weight="500">Your phone</text><rect x="223" y="98" width="11" height="13.75" rx="6" class="chip"/><text x="228.5" y="107.68" class="t" text-anchor="middle" font-size="10" font-weight="800">4</text><rect x="239" y="98" width="11" height="13.75" rx="6" class="chip"/><text x="244.5" y="107.68" class="t" text-anchor="middle" font-size="10" font-weight="800">8</text><rect x="255" y="98" width="11" height="13.75" rx="6" class="chip"/><text x="260.5" y="107.68" class="t" text-anchor="middle" font-size="10" font-weight="800">2</text><rect x="271" y="98" width="11" height="13.75" rx="6" class="chip"/><text x="276.5" y="107.68" class="t" text-anchor="middle" font-size="10" font-weight="800">1</text></svg></div><h4>Accept with the remote</h4><p>Both screens show the same code. Choose <b>Accept</b> on the TV and it's ready.</p></li>
+      </ol>
+      <p class="fine">Already have add-ons on your phone? Copy them all at once with <b>Sync with TV</b>, in Account. Only install add-ons from people you trust.</p>
+    </div>
+  </section>
+
+  <section class="more">
+    <h2>And everything around it</h2>
+    <dl class="specs">
+      <div><dt>Wi-Fi sync</dt><dd>Copy your history, lists and add-ons to another device.</dd></div>
+      <div><dt>Parental controls</dt><dd>Lock titles above an age rating behind a PIN, or hide them.</dd></div>
+      <div><dt>Slow internet</dt><dd>Choose how far ahead to buffer, so patchy connections pause less.</dd></div>
+    </dl>
+  </section>
+
+  <section class="guide" id="real-app">
+    <h2>Make sure it's the real app</h2>
+    <p class="wideP">Anyone can change an Android app and pass it on under the same name, with ads, add-ons or worse hidden inside. Three ways to stay safe:</p>
+    <dl class="specs">
+      <div><dt>Download it here</dt><dd>Use the button on this page or our <a data-to="releases/latest" href="#install">releases page</a>. Avoid "mod" and "premium" versions: they aren't ours.</dd></div>
+      <div><dt>Take warnings seriously</dt><dd>If the app says it isn't the official FlickMaster, uninstall it and get it again from here.</dd></div>
+      <div><dt>Watch the update</dt><dd>If Android says an update conflicts with the app you already have, one of the two copies isn't ours.</dd></div>
+    </dl>
+    <div class="faq"><details><summary>Check the signature yourself</summary><p>Every official version is signed with the same certificate. Android's <b>apksigner verify --print-certs</b> should show this SHA-256 fingerprint:</p><p><code>3c898b4487debe7787f0f64eda7a43660f0202cc72905361ec0a8a9c450ce7e8</code></p></details></div>
+  </section>
+
+  <section class="guide" id="questions">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>What can I watch with FlickMaster?</summary><p>Movies, TV series and documentaries from the add-ons you choose, plus your own video files. Free public domain and Creative Commons films are available through the add-ons that come with it. FlickMaster itself doesn't host or supply videos.</p></details>
+      <details><summary>Is FlickMaster free?</summary><p>Yes, it's free to download and use. You may see a short ad before a video starts, never in the middle of one.</p></details>
+      <details><summary>How do I install FlickMaster on Android TV?</summary><p>Download the APK on your phone, then pass it to the TV with the free Send files to TV app and open it there. A USB stick or the TV's own browser works too.</p></details>
+      <details><summary>Which video files can it play?</summary><p>Common formats including MKV, MP4, AVI, MOV, WebM, TS, WMV and FLV, from the device or a USB drive. Subtitle files in SRT, VTT, ASS and SSA work too.</p></details>
+      <details><summary>How do I make voices louder than explosions?</summary><p>Turn on Clear voice, Night or Max dialogue under Sound. They lift speech and hold back loud moments while you watch.</p></details>
+      <details><summary>Can I play movies from my own server?</summary><p>Yes. The Jellyfin add-on that comes with the app browses and plays the movies and shows on your own Jellyfin server.</p></details>
+      <details><summary>How do I put an add-on on my TV?</summary><p>Open its .zip file on your phone, tap Install and send to TV, pick the TV and accept with the remote. Both need FlickMaster open on the same Wi-Fi.</p></details>
+    </div>
+  </section>
+
+  <section class="share">
+    <h2>Know someone who's always reaching for the volume?</h2>
+    <p>Send them FlickMaster. Already have it? <b>Share app</b>, inside the app, passes it straight to a friend's phone or TV.</p>
+    <div class="actions">
+      <button class="button" type="button" id="share">Share with a friend</button>
+      <a class="plain" id="whatsapp" href="https://wa.me/" target="_blank" rel="noopener">Send on WhatsApp</a>
+    </div>
+    <p class="fine" id="shared" role="status"></p>
+  </section>
+</main>
+
+<footer>
+  <p>FlickMaster doesn't host or supply videos. What you can play depends on the add-ons you install, so use ones you have the right to watch from.</p>
+  <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  <p>The sound demo is a scene from <a href="https://mango.blender.org">Tears of Steel</a>. The Home picture shows it with <a href="https://durian.blender.org">Sintel</a> and <a href="https://peach.blender.org">Big Buck Bunny</a> (Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), Spring (Blender Foundation, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and Night of the Living Dead (public domain).</p>
+  <p><a href="quiet-dialogue.html">Quiet dialogue, loud action</a> &nbsp; <a data-to="releases" href="#install">All versions</a> &nbsp; <a data-to="blob/HEAD/docs/ADDONS.md" href="#install">Make an add-on</a></p>
+</footer>
+
+<script src="assets/sound-demo.js"></script>
+<script>
+(() => {
+  // Links to the repository with the releases.
+  const root = document.documentElement, repo = root.dataset.repo;
+  if (repo) document.querySelectorAll("[data-to]").forEach((a) => { a.href = "https://github.com/" + repo + "/" + a.dataset.to; });
+  // The download button: the newest version's number and file. Without an answer it opens the releases page.
+  if (repo) fetch("https://api.github.com/repos/" + repo + "/releases/latest").then((r) => r.ok ? r.json() : null).then((latest) => {
+    const apk = latest && latest.assets.find((f) => f.name.endsWith(".apk")), button = document.getElementById("download");
+    if (!apk) return;
+    button.href = apk.browser_download_url;
+    button.querySelector("span").textContent = "Download version " + latest.tag_name.replace(/^v/, "");
+  }).catch(() => {});
+
+  // The app's mosaic: rows of triangles in close shades of one colour.
+  const random = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+  function triangles(w, h, side, tall, draw) {
+    for (let y = 0, row = 0; y < h; y += tall, row++)
+      for (let x = row % 2 ? -side * 1.5 : -side; x < w + side; x += side) {
+        draw([x, y + tall, x + side / 2, y, x + side, y + tall]);
+        draw([x + side / 2, y, x + side * 1.5, y, x + side, y + tall]);
+      }
+  }
+  const trace = (g, p) => { g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(p[2], p[3]); g.lineTo(p[4], p[5]); g.closePath(); };
+  function tile(rgb, side, spread, seed) {
+    const c = document.createElement("canvas"), g = c.getContext("2d"), next = random(seed);
+    const tall = side * .866;
+    c.width = 900; c.height = Math.ceil(tall * 10);
+    triangles(c.width, c.height, side, tall, (p) => {
+      const f = (next() * 2 - 1) * spread;
+      g.fillStyle = g.strokeStyle = `rgb(${rgb.map((v) => clamp(v + f)).join()})`;
+      trace(g, p); g.fill(); g.stroke();
+    });
+    return `url(${c.toDataURL()})`;
+  }
+  root.style.setProperty("--fill", tile([7, 133, 90], 30, 17, 11));
+  root.style.setProperty("--silver", tile([216, 224, 234], 24, 36, 21));
+  root.style.setProperty("--sea", tile([38, 184, 128], 24, 40, 22));
+  document.querySelector(".brand").classList.add("tiled");
+
+  // Sharing: the phone's own share sheet where there is one, otherwise the link is copied.
+  const page = location.href.split(/[?#]/)[0], pitch = "FlickMaster: the last stream player you'll ever need. It makes voices clear and tames loud explosions, on Android and TV.";
+  document.getElementById("whatsapp").href = "https://wa.me/?text=" + encodeURIComponent(pitch + " " + page);
+  document.getElementById("share").addEventListener("click", async () => {
+    const told = document.getElementById("shared");
+    try {
+      if (navigator.share) return await navigator.share({ title: "FlickMaster", text: pitch, url: page });
+      await navigator.clipboard.writeText(page);
+      told.textContent = "Link copied. Paste it to a friend.";
+    } catch (e) {
+      if (e.name !== "AbortError") told.textContent = "Copy this link: " + page;
+    }
+  });
+
+  // The night sky the logo floats in: stars, a faint cloud of mosaic around it, now and then a shooting star.
+  const canvas = document.getElementById("mosaic"), g = canvas.getContext("2d"), mark = document.querySelector(".mark");
+  const shades = [[3, 92, 61], [11, 138, 90], [18, 165, 110], [53, 199, 142]];
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let shards = [], stars = [], w = 0, h = 0, frame = 0, last = 0, seen = true;
+  function layout() {
+    const scale = Math.min(devicePixelRatio || 1, 2);
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    canvas.width = w * scale; canvas.height = h * scale; g.setTransform(scale, 0, 0, scale, 0, 0);
+    const box = canvas.getBoundingClientRect(), m = mark.getBoundingClientRect();
+    const cx = m.left - box.left + m.width / 2, cy = m.top - box.top + m.height / 2, reach = m.width * .82;
+    const side = w < 760 ? 38 : 58, next = random(7);
+    shards = [];
+    stars = Array.from({ length: Math.round(w * h / 1500) }, () => {
+      const near = next() ** 5;
+      return { x: next() * w, y: next() * h, r: .6 + near * 1.7, glow: .5 + next() * .5, phase: next() * 6.28, pace: 500 + next() * 1900, drift: .8 + near * 5, tint: next() < .3 };
+    });
+    triangles(w, h, side, side * .866, (p) => {
+      const d = Math.hypot((p[0] + p[2] + p[4]) / 3 - cx, (p[1] + p[3] + p[5]) / 3 - cy) / reach;
+      const chance = next(), shade = shades[Math.floor(next() * 4)], phase = next() * 6.28;
+      const light = Math.max(0, 1 - d) ** 1.35 * (.12 + chance * .5);
+      if (light > .012) shards.push({ p, shade, phase, light });
+    });
+    paint(still.matches ? 0 : last);
+  }
+  function paint(t) {
+    g.clearRect(0, 0, w, h);
+    for (const s of stars) {
+      const x = (s.x + t / 1000 * s.drift) % w, a = s.glow * (.62 + .38 * Math.sin(t / s.pace + s.phase));
+      g.fillStyle = s.tint ? `rgba(150,240,200,${a})` : `rgba(255,255,255,${a})`;
+      g.beginPath(); g.arc(x, s.y, s.r, 0, 6.29); g.fill();
+      if (s.r > 1.5) { g.globalAlpha = .16; g.beginPath(); g.arc(x, s.y, s.r * 3.4, 0, 6.29); g.fill(); g.globalAlpha = 1; }
+    }
+    const turn = Math.floor(t / 9000), k = (t % 9000) / 900;
+    if (t && k < 1) {
+      const x = w * (.25 + (turn * .37) % .6) + k * 340, y = h * (.06 + (turn * .23) % .3) + k * 150, a = Math.sin(k * Math.PI);
+      const tail = g.createLinearGradient(x, y, x - 130, y - 57);
+      tail.addColorStop(0, `rgba(255,255,255,${a})`); tail.addColorStop(1, "rgba(140,240,200,0)");
+      g.strokeStyle = tail; g.lineWidth = 1.8; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 130, y - 57); g.stroke();
+    }
+    for (const s of shards) {
+      const a = s.light * (.72 + .28 * Math.sin(t / 1700 + s.phase));
+      g.fillStyle = `rgba(${s.shade.join()},${a.toFixed(3)})`;
+      trace(g, s.p); g.fill();
+    }
+  }
+  function tick(t) {
+    frame = 0;
+    if (still.matches || !seen) return;
+    if (t - last > 40) { paint(t); last = t; }
+    frame = requestAnimationFrame(tick);
+  }
+  const wake = () => { if (!frame) frame = requestAnimationFrame(tick); };
+  new ResizeObserver(layout).observe(canvas);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(canvas);
+  still.addEventListener("change", () => { paint(0); wake(); });
+})();
+</script>
+</body>
+</html>
