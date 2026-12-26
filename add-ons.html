@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FlickMaster Add-on Guide: Make Your Own Add-on</title>
 <meta name="description" content="How to make a FlickMaster add-on: video sources, subtitles, catalogues, ratings and live TV, in a small JavaScript package or on your own server. With examples.">
-<link rel="canonical" href="https://flickmaster-app.github.io/add-ons.html">
+<link rel="canonical" href="https://flickmaster.pages.dev/add-ons">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://flickmaster-app.github.io/add-ons.html">
+<meta property="og:url" content="https://flickmaster.pages.dev/add-ons">
 <meta property="og:title" content="FlickMaster add-on guide">
 <meta property="og:description" content="Make your own add-on for movies, subtitles, live TV and more, with working examples.">
-<meta property="og:image" content="https://flickmaster-app.github.io/assets/banner.png">
+<meta property="og:image" content="https://flickmaster.pages.dev/assets/banner.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <style>
@@ -275,10 +275,9 @@
 </footer>
 <script>
 (() => {
-  fetch("https://api.github.com/repos/" + document.documentElement.dataset.repo + "/releases/latest").then((r) => r.ok ? r.json() : null).then((latest) => {
-    const apk = latest && latest.assets.find((f) => f.name.endsWith(".apk"));
-    if (apk) document.querySelectorAll("[data-apk]").forEach((a) => { a.href = apk.browser_download_url; });
-  }).catch(() => {});
+  const { repo, backup } = document.documentElement.dataset, newest = (url) => document.querySelectorAll("[data-apk]").forEach((a) => { a.href = url; });
+  fetch("https://api.github.com/repos/" + repo + "/releases/latest").then((r) => r.ok ? r.json() : null).then((latest) => newest(latest.assets.find((f) => f.name.endsWith(".apk")).browser_download_url))
+    .catch(() => backup && fetch(backup + "/latest.json").then((r) => r.json()).then((l) => newest(backup + "/" + l.file))).catch(() => {});
   // Where the reader is, in the list at the side.
   const links = new Map([...document.querySelectorAll(".toc a")].map((a) => [a.hash.slice(1), a])), heads = [...document.querySelectorAll("main h2")];
   const mark = () => { let at = heads[0]; for (const h of heads) if (h.getBoundingClientRect().top < 140) at = h; links.forEach((a, id) => a.classList.toggle("now", id === at.id)); };
