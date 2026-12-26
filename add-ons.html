@@ -180,6 +180,10 @@
   },
 };</code></pre>
 <p>If making a link uses up a daily limit, leave out <code>url</code> and return <code>needsResolve: true</code> with your own <code>data</code>. <b><code>resolveSubtitle(track)</code></b> is then called only for the subtitle the user picks. Return the link, or <code>{ url, format }</code>.</p>
+<h3 id="help-the-app-pick-the-right-one">Help the app pick the right one</h3>
+<p>A film comes in several versions, and a subtitle made for one can be early or late on another. Say what you know about each subtitle, and the app puts those that suit the video first:</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Field</th><th>What it says</th></tr></thead><tbody><tr><td><code>releases</code></td><td>The releases it was made for, as a list of names, like <code>["Film.2010.1080p.BluRay"]</code></td></tr><tr><td><code>fps</code></td><td>Frames a second of that video, as a number, like <code>23.976</code></td></tr><tr><td><code>downloads</code></td><td>How often it was downloaded, as a whole number</td></tr><tr><td><code>hearingImpaired</code></td><td><code>true</code> when sounds are described too</td></tr><tr><td><code>foreignOnly</code></td><td><code>true</code> when it only has the lines in another language</td></tr></tbody></table></div>
+<p>All of them are optional. Leave out what you don't know.</p>
 <h2 id="catalogues-and-title-info">Catalogues and title info</h2>
 <p>List your catalogues in the manifest:</p>
 <pre tabindex="0"><code>{
