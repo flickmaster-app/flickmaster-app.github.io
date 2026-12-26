@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<!-- Made by tools/addon-page.py from public-repo/docs/ADDONS.md: change that, not this. -->
+<html lang="en" data-repo="flickmaster-app/FlickMaster">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlickMaster Add-on Guide: Make Your Own Add-on</title>
+<meta name="description" content="How to make a FlickMaster add-on: video sources, subtitles, catalogues, ratings and live TV, in a small JavaScript package or on your own server. With examples.">
+<link rel="canonical" href="https://flickmaster-app.github.io/add-ons.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://flickmaster-app.github.io/add-ons.html">
+<meta property="og:title" content="FlickMaster add-on guide">
+<meta property="og:description" content="Make your own add-on for movies, subtitles, live TV and more, with working examples.">
+<meta property="og:image" content="https://flickmaster-app.github.io/assets/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<style>
+  :root { --green: #07855a; --mint: #35c78e; --raised: #17191a; --card: #0c0d0d; --text: #f2f5f4; --soft: #bec6c3; --muted: #939c99; --pad: clamp(20px, 6vw, 96px); }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: #000; color-scheme: dark; }
+  body { color: var(--soft); font: 400 18px/1.6 Roboto, "Segoe UI", system-ui, -apple-system, sans-serif; }
+  a { color: var(--mint); text-underline-offset: 3px; } b, h1, h2, h3 { color: var(--text); }
+  :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 8px 28px; padding: 10px var(--pad); background: rgb(0 0 0 / .78); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+  .top a { text-decoration: none; font-size: 16px; font-weight: 600; color: var(--soft); white-space: nowrap; } .top a:hover { color: #fff; }
+  .top .home { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: 19px; font-weight: 800; color: #fff; }
+  .button { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 28px; border-radius: 99px; background: var(--green); color: #fff !important; font-weight: 700; text-decoration: none; }
+  .button:hover { filter: brightness(1.14); } .button svg { flex: none; width: 20px; height: 20px; }
+  .top .button { min-height: 42px; padding: 0 20px; font-weight: 700; }
+  .shelf { position: relative; isolation: isolate; overflow: hidden; }
+  .shelf::before { --tall: 640px; --long: calc(var(--tall) * 2400 / 660); content: ""; position: absolute; z-index: -2; inset: 0 auto 0 0; width: calc(100% + var(--long)); background: url(assets/shelf.webp) 0 0 / var(--long) var(--tall); opacity: .55; animation: drift 150s linear infinite; }
+  .shelf::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(rgb(0 0 0 / .55), rgb(0 0 0 / .45) 60%, #000), linear-gradient(90deg, rgb(0 0 0 / .75), transparent 80%); }
+  @keyframes drift { to { transform: translateX(calc(var(--long) * -1)); } }
+  @media (prefers-reduced-motion: reduce) { .shelf::before { animation: none; } }
+  .open { padding: clamp(56px, 8vw, 120px) var(--pad); }
+  .open p { margin-top: 16px; max-width: 58ch; font-size: clamp(19px, 1.6vw, 22px); color: #e4eae8; text-shadow: 0 2px 20px #000; }
+  h1 { font-size: clamp(40px, 6vw, 80px); line-height: 1.05; letter-spacing: -.03em; font-weight: 800; }
+  .page { display: grid; grid-template-columns: 250px minmax(0, 820px); gap: 40px clamp(32px, 6vw, 96px); padding: 24px var(--pad) 72px; }
+  nav.toc { position: sticky; top: 84px; align-self: start; max-height: calc(100vh - 100px); overflow: auto; }
+  nav.toc h2 { margin: 0; font-size: 16px; } nav.toc ol { list-style: none; padding: 0; margin-top: 8px; }
+  nav.toc a { display: block; padding: 7px 0; color: var(--soft); text-decoration: none; font-size: 16px; line-height: 1.35; } nav.toc a:hover, nav.toc a.now { color: var(--mint); }
+  main h2 { margin-top: 64px; font-size: clamp(27px, 3vw, 38px); line-height: 1.15; letter-spacing: -.02em; } main h2:first-child { margin-top: 0; }
+  main h3 { margin-top: 36px; font-size: 22px; line-height: 1.3; }
+  main h2, main h3 { scroll-margin-top: 84px; }
+  main p, main ul, main ol, main pre, .table { margin-top: 16px; }
+  main ul, main ol { padding-left: 1.3em; } main li + li { margin-top: 9px; } li::marker { color: var(--mint); }
+  code { font: 500 .88em/1.5 "Cascadia Code", Consolas, "Roboto Mono", monospace; color: #dff3ea; background: var(--raised); padding: .15em .4em; border-radius: 6px; overflow-wrap: anywhere; }
+  pre { padding: 18px 20px; border-radius: 16px; background: var(--card); border: 1px solid #1f2425; overflow-x: auto; }
+  pre code { background: none; padding: 0; font-size: 15px; line-height: 1.6; overflow-wrap: normal; }
+  .table { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
+  th { text-align: left; color: var(--text); } th, td { padding: 12px 18px 12px 0; vertical-align: top; border-bottom: 1px solid #24282a; } td:first-child { min-width: 150px; }
+  .end { padding: clamp(72px, 9vw, 130px) var(--pad); text-align: center; } .end h2 { font-size: clamp(30px, 3.6vw, 50px); line-height: 1.1; } .end .button { margin-top: 26px; }
+  footer { border-top: 1px solid #1b1e20; padding: 40px var(--pad); font-size: 15px; color: var(--muted); }
+  footer p + p { margin-top: 10px; }
+  @media (max-width: 940px) { .page { grid-template-columns: minmax(0, 1fr); } nav.toc { position: static; max-height: none; padding: 18px 20px; border-radius: 16px; background: var(--card); } .top a:not(.home, .button) { display: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="home" href="./"><img src="assets/logo.svg" alt="" width="34" height="34">FlickMaster</a>
+  <a href="./#watch">Movies &amp; TV</a><a href="./#live">Live TV</a><a href="./#add-ons">How add-ons work</a><a href="./#install">Install</a>
+  <a class="button" data-apk href="./#install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span>Download</span></a>
+</header>
+<div class="open shelf">
+<h1>Make an add-on</h1>
+<p>An add-on answers questions from FlickMaster, such as "what can you play for this title?" You can write one as a small JavaScript package that runs on the device, or host one on your own web server.</p>
+<p>New here? See <a href="./#add-ons">how add-ons work</a> first.</p>
+<p>Only share add-ons for content you have the right to offer.</p>
+</div>
+<div class="page">
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#your-first-add-on">Your first add-on</a></li><li><a href="#the-manifest">The manifest</a></li><li><a href="#video">Video</a></li><li><a href="#subtitles">Subtitles</a></li><li><a href="#catalogues-and-title-info">Catalogues and title info</a></li><li><a href="#live-tv">Live TV</a></li><li><a href="#ratings-and-parents-guide">Ratings and parents guide</a></li><li><a href="#tools-your-code-can-use">Tools your code can use</a></li><li><a href="#web-pages">Web pages</a></li><li><a href="#add-ons-on-a-web-server">Add-ons on a web server</a></li><li><a href="#add-ons-that-need-each-other">Add-ons that need each other</a></li><li><a href="#publish-and-update">Publish and update</a></li></ol></nav>
+<main>
+<h2 id="your-first-add-on">Your first add-on</h2>
+<p>This one plays a single free film.</p>
+<ol><li><p>Make a folder with two files.</p>
+<p><code>manifest.json</code></p>
+<pre tabindex="0"><code>{
+  "id": "yourname.first",
+  "name": "My first add-on",
+  "version": "1.0.0",
+  "description": "Plays one free film",
+  "kind": "package",
+  "entry": "main.js",
+  "types": ["movie"],
+  "resources": ["stream"],
+  "permissions": { "hosts": [] }
+}</code></pre>
+<p><code>main.js</code></p>
+<pre tabindex="0"><code>export default {
+  async streams(media) {
+    if (util.normalizeTitle(media.title) !== "my film") return [];
+    return [{ name: "My first add-on", quality: "1080p", url: "https://example.com/my-film.mp4" }];
+  },
+};</code></pre></li><li>Change the title and the link to a film you're allowed to share. Write the title in lower case without punctuation.</li><li>Zip the two files.</li><li>In FlickMaster, open <b>Account → Video sources → Upload a .zip file</b> and choose the zip.</li><li>Open the film's page and press Play.</li></ol>
+<p>If it doesn't work, open the add-on's page and read <b>Recent activity</b>. Anything you write with <code>log.info(...)</code> appears there.</p>
+<h2 id="the-manifest">The manifest</h2>
+<p><code>manifest.json</code> describes the add-on.</p>
+<pre tabindex="0"><code>{
+  "id": "yourname.my-server",
+  "name": "My Server",
+  "version": "1.0.0",
+  "description": "Plays movies from my home server",
+  "author": "Your name",
+  "kind": "package",
+  "entry": "main.js",
+  "types": ["movie", "series"],
+  "resources": ["stream"],
+  "idPrefixes": [],
+  "permissions": { "hosts": ["setting:server", "api.example.com"] },
+  "settings": [
+    { "key": "server", "label": "Server address", "type": "url", "required": true },
+    { "key": "password", "label": "Password", "type": "password" },
+    { "key": "hdr", "label": "Prefer HDR", "type": "boolean", "default": true }
+  ]
+}</code></pre>
+<div class="table" tabindex="0"><table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>A unique name: letters, digits, <code>.</code>, <code>_</code> and <code>-</code>. Never change it once people use the add-on.</td></tr><tr><td><code>kind</code></td><td><code>package</code> for JavaScript on the device, <code>remote</code> for a web server</td></tr><tr><td><code>types</code></td><td><code>movie</code>, <code>series</code> or both</td></tr><tr><td><code>resources</code></td><td>What it can do (next table)</td></tr><tr><td><code>idPrefixes</code></td><td>Only ask about titles with these ids. <code>["tt"]</code> means titles with an IMDb id. Empty means any title.</td></tr><tr><td><code>primary</code></td><td><code>true</code> if it should come first among add-ons that do the same job. FlickMaster then ticks <b>Make primary</b> when someone installs or updates it; they can untick it. Files on the device still come before it. Leave it out for add-ons that are only a backup.</td></tr><tr><td><code>minAppVersion</code></td><td>The oldest FlickMaster version your add-on works with, such as <code>"0.1.110"</code>. On an older version, FlickMaster asks people to update the app first instead of installing it. Leave it out if it works everywhere.</td></tr><tr><td><code>permissions.hosts</code></td><td>The only sites its code may contact</td></tr><tr><td><code>settings</code></td><td>What the user can fill in. FlickMaster builds the settings page for you.</td></tr></tbody></table></div>
+<div class="table" tabindex="0"><table><thead><tr><th>In <code>resources</code></th><th>You write</th><th>It provides</th></tr></thead><tbody><tr><td><code>stream</code></td><td><code>streams(media)</code>, and <code>resolve(candidate)</code> if needed</td><td>Video</td></tr><tr><td><code>subtitles</code></td><td><code>subtitles(media)</code>, and <code>resolveSubtitle(track)</code> if needed</td><td>Subtitles</td></tr><tr><td><code>catalog</code></td><td><code>catalog(request)</code></td><td>Rows to browse and search</td></tr><tr><td><code>meta</code></td><td><code>meta(request)</code></td><td>Details of titles from your own catalogue</td></tr><tr><td><code>ratings</code></td><td><code>ratings(media)</code></td><td>Scores</td></tr><tr><td><code>parents_guide</code></td><td><code>parentsGuide(media)</code></td><td>What's in a title</td></tr><tr><td><code>live</code></td><td><code>channels()</code>, and <code>resolveChannel(channel)</code> if needed</td><td>Live TV channels, with a guide</td></tr></tbody></table></div>
+<h3 id="hosts">Hosts</h3>
+<p>Write hosts as <code>api.example.com</code>, <code>*.example.com</code> or <code>192.168.1.*</code>. Use <code>setting:server</code> for the address the user typed in the setting called <code>server</code>. <code>*</code> allows every site; avoid it, because people will trust your add-on less.</p>
+<h3 id="settings">Settings</h3>
+<div class="table" tabindex="0"><table><thead><tr><th><code>type</code></th><th>Shown as</th><th>Your code gets</th></tr></thead><tbody><tr><td><code>text</code>, <code>password</code>, <code>url</code></td><td>A text box</td><td>Text</td></tr><tr><td><code>number</code></td><td>A number box</td><td>A number</td></tr><tr><td><code>boolean</code></td><td>A switch</td><td><code>true</code> or <code>false</code></td></tr><tr><td><code>select</code></td><td>Buttons side by side for a few short options, otherwise a list; pick one</td><td>The chosen <code>value</code></td></tr><tr><td><code>multiselect</code></td><td>A list, pick any</td><td>An array of chosen <code>value</code>s</td></tr></tbody></table></div>
+<p><code>select</code> and <code>multiselect</code> need <code>"options": [{ "value": "en", "label": "English" }]</code>. You can add a <code>description</code>, a <code>default</code>, and <code>"required": true</code> to any setting. Descriptions are always shown in full, so write as much as people need.</p>
+<p>To sort settings into sections, put those that belong together inside a group. All settings share one card, and each group gets its own heading in it:</p>
+<pre tabindex="0"><code>"settings": [
+  { "key": "firstOnly", "label": "Stop at the first server that works", "type": "boolean", "default": true },
+  {
+    "group": "Servers",
+    "description": "Switch off the ones you don't want to use.",
+    "settings": [
+      { "key": "serverA", "label": "Server A", "type": "boolean", "default": true },
+      { "key": "serverB", "label": "Server B", "type": "boolean", "default": true }
+    ]
+  }
+]</code></pre>
+<p>The group's <code>description</code> is optional. Your code gets every setting by its <code>key</code> as usual, such as <code>ctx.settings.serverA</code>, whichever group it's in. Settings without a group come first, and a group can't contain another group.</p>
+<p>If you change a setting's type in an update, for example from <code>select</code> with "on" and "off" to <code>boolean</code>, people who already saved it keep the old value until they press <b>Save</b> again. Make your code accept both.</p>
+<p>Groups need a FlickMaster version newer than 0.1.106. Older versions can't install an add-on that has them. Those versions don't know <code>minAppVersion</code> either, so they show a general error instead of asking for an update.</p>
+<h2 id="video">Video</h2>
+<p>There are two steps:</p>
+<ol><li><b><code>streams(media, ctx)</code></b> runs when a title's page opens. Return what you can play.</li><li><b><code>resolve(candidate, ctx)</code></b> runs just before playback. Use it for links that expire quickly or take work to make. You don't need it if <code>streams</code> already gave a <code>url</code>.</li></ol>
+<pre tabindex="0"><code>export default {
+  async streams(media, ctx) {
+    const found = await http.getJson(ctx.settings.server + "/search", { query: { q: media.title, year: media.year } });
+    return found.files.map((f) =&gt; ({ id: f.id, name: "My Server", quality: f.quality, data: { file: f.id } }));
+  },
+
+  async resolve(candidate, ctx) {
+    const r = await http.postJson(ctx.settings.server + "/play/" + candidate.data.file, {});
+    return { url: r.url, expiresAt: r.expires };
+  },
+};</code></pre>
+<h3 id="what-you-receive">What you receive</h3>
+<p><code>media</code> describes the title:</p>
+<pre tabindex="0"><code>{
+  "type": "series",
+  "title": "Example Show",
+  "originalTitle": "Example Show",
+  "alternativeTitles": [],
+  "year": 2020,
+  "imdbId": "tt0000000",
+  "tmdbId": 12345,
+  "season": 1,
+  "episode": 2,
+  "episodeTitle": "The Second One",
+  "releaseDate": "2020-01-08"
+}</code></pre>
+<p>Any of the ids can be missing, and movies have no season or episode. For titles from your own catalogue, <code>id</code> and <code>episodeId</code> hold your ids.</p>
+<p><code>ctx</code> holds <code>settings</code> (what the user filled in), <code>addon</code> (your id, name and version) and <code>app</code> (the app's name, version and platform).</p>
+<h3 id="what-you-return-from-streams">What you return from <code>streams</code></h3>
+<p>Every field is optional, but each result needs a <code>url</code> or some <code>data</code> for <code>resolve</code>.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>A name for this result that stays the same each time</td></tr><tr><td><code>name</code>, <code>title</code></td><td>A short label, and a longer one such as the file name</td></tr><tr><td><code>quality</code></td><td><code>2160p</code>, <code>1080p</code>, <code>720p</code> or <code>480p</code></td></tr><tr><td><code>url</code></td><td>The video</td></tr><tr><td><code>data</code></td><td>Anything you want back in <code>resolve</code></td></tr><tr><td><code>needsResolve</code></td><td><code>true</code> if <code>resolve</code> must run even though there is a <code>url</code></td></tr><tr><td><code>headers</code></td><td>Request headers the video needs, such as <code>Authorization</code></td></tr><tr><td><code>mimeType</code></td><td>For example <code>application/x-mpegURL</code> for HLS</td></tr><tr><td><code>sizeBytes</code>, <code>videoCodec</code>, <code>audioCodec</code>, <code>audioChannels</code>, <code>hdr</code>, <code>language</code></td><td>Details that help people choose</td></tr><tr><td><code>subtitles</code></td><td>Subtitles that belong to this video</td></tr><tr><td><code>chapters</code></td><td><code>[{ "title": "Opening", "startMs": 0 }]</code></td></tr><tr><td><code>expiresAt</code></td><td>When the link stops working, in seconds since 1970</td></tr></tbody></table></div>
+<p><code>resolve</code> returns the link as text, or an object with <code>url</code> and any of <code>headers</code>, <code>subtitles</code>, <code>mimeType</code>, <code>chapters</code> and <code>expiresAt</code>.</p>
+<p>If a link stops working, FlickMaster may ask you for a new one, so give each result a steady <code>id</code>.</p>
+<h2 id="subtitles">Subtitles</h2>
+<pre tabindex="0"><code>export default {
+  async subtitles(media) {
+    return [{ url: "https://example.com/film.en.srt", language: "en", label: "English", format: "srt" }];
+  },
+};</code></pre>
+<p>If making a link uses up a daily limit, leave out <code>url</code> and return <code>needsResolve: true</code> with your own <code>data</code>. <b><code>resolveSubtitle(track)</code></b> is then called only for the subtitle the user picks. Return the link, or <code>{ url, format }</code>.</p>
+<h2 id="catalogues-and-title-info">Catalogues and title info</h2>
+<p>List your catalogues in the manifest:</p>
+<pre tabindex="0"><code>{
+  "resources": ["catalog", "meta", "stream"],
+  "idPrefixes": ["myserver:"],
+  "catalogs": [
+    { "id": "recent", "name": "Recently added", "type": "movie", "extra": ["skip"] },
+    { "id": "all", "name": "My movies", "type": "movie", "extra": ["search", "genre", "skip"],
+      "genres": ["Action", "Family"], "showOnHome": false }
+  ]
+}</code></pre>
+<p><code>extra</code> says what the catalogue supports: searching, picking a genre, and loading more (<code>skip</code>).</p>
+<p><b><code>catalog(request)</code></b> receives <code>{ id, type, skip, search, genre }</code> and returns titles:</p>
+<pre tabindex="0"><code>[{ "id": "myserver:123", "type": "movie", "name": "Safari Trip", "year": 2021,
+   "poster": "https://example.com/poster.jpg", "background": "https://example.com/wide.jpg",
+   "rating": 7.5, "genres": ["Travel"] }]</code></pre>
+<p>Add <code>imdbId</code> or <code>tmdbId</code> if you know them, and FlickMaster fills in the title's page. Otherwise it calls <b><code>meta({ type, id })</code></b>:</p>
+<pre tabindex="0"><code>{ "id": "myserver:7", "type": "series", "name": "Family Holidays", "description": "Our trips.",
+  "poster": "https://example.com/7.jpg", "year": 2020, "runtime": 45,
+  "cast": [{ "name": "Alex", "character": "Self" }],
+  "videos": [{ "id": "myserver:7:1:1", "title": "The Coast", "season": 1, "episode": 1,
+               "overview": "Day one.", "released": "2020-12-24" }] }</code></pre>
+<p><code>videos</code> lists the episodes of a series.</p>
+<h2 id="live-tv">Live TV</h2>
+<p><code>channels(_, ctx)</code> returns all your channels at once. FlickMaster keeps them for a few hours and shows them under <b>Live TV</b>, together with the person's own playlists. The page, the guide and the player are the app's.</p>
+<pre tabindex="0"><code>async function channels() {
+  return {
+    channels: [
+      {
+        name: "City News",
+        id: "city-news",
+        url: "https://example.org/city.m3u8",
+        logo: "https://example.org/city.png",
+        categories: ["News"],
+        languages: ["en"],
+        countries: ["KE"],
+        guideId: "city.example",
+      },
+    ],
+    guides: ["https://example.org/guide.xml.gz"],
+  };
+}</code></pre>
+<ul><li>Only <code>name</code>, <code>id</code> and a <code>url</code> are needed. Keep the <code>id</code> the same between calls, because favourites depend on it.</li><li><code>languages</code> and <code>countries</code> let people choose channels by them. <code>headers</code> and <code>number</code> are optional too.</li><li><code>guides</code> are XMLTV files, plain or gzipped. <code>guideId</code> is the channel's id in them; without it, the channel's name is used. An id that ends in its country (<code>CNN.us</code>) keeps channels of the same name in other countries apart.</li><li>An add-on can bring only guides (<code>channels: []</code>): they fill in what's on for the channels people already have.</li><li>Already have an M3U playlist? Return <code>playlist: "https://example.org/channels.m3u"</code> instead of listing the channels.</li><li>A channel that is also in one of the person's own playlists is shown once, as theirs.</li><li>If links expire, give the channel <code>needsResolve: true</code> and anything you need in <code>data</code>. <code>resolveChannel(channel)</code> runs each time someone watches it, and returns <code>{ url, headers }</code>.</li></ul>
+<h2 id="ratings-and-parents-guide">Ratings and parents guide</h2>
+<p><b><code>ratings(media)</code></b> returns scores. <code>score</code> is from 0 to 1.</p>
+<pre tabindex="0"><code>[{ "source": "My Film Club", "value": "8.1/10", "score": 0.81, "votes": 240, "url": "https://example.com/film" }]</code></pre>
+<p><b><code>parentsGuide(media)</code></b> returns what to expect. <code>severity</code> is <code>none</code>, <code>mild</code>, <code>moderate</code> or <code>severe</code>.</p>
+<pre tabindex="0"><code>{ "certification": "PG-13", "source": "My Film Club",
+  "categories": [{ "name": "Violence &amp; gore", "severity": "mild", "items": ["A short sword fight"] }] }</code></pre>
+<h2 id="tools-your-code-can-use">Tools your code can use</h2>
+<p>Use <code>await</code> with all of these except <code>log</code> and <code>util.normalizeTitle</code>.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody><tr><td><code>http.getJson(url, opts)</code>, <code>http.postJson(url, json, opts)</code></td><td>Fetches JSON; fails on an HTTP error</td></tr><tr><td><code>http.get(url, opts)</code>, <code>http.post(url, body, opts)</code>, <code>http.request(opts)</code></td><td>Any request. Gives <code>{ status, ok, url, headers, body, text(), json(), header(name) }</code></td></tr><tr><td><code>storage.get(key)</code>, <code>storage.set(key, value)</code>, <code>storage.remove(key)</code></td><td>Remembers things between calls, such as a sign-in</td></tr><tr><td><code>html.select(html, selector, baseUrl)</code>, <code>html.selectFirst(...)</code></td><td>Finds elements in HTML. Each has <code>tag</code>, <code>text</code>, <code>html</code>, <code>attrs</code>, <code>href</code> and <code>src</code></td></tr><tr><td><code>util.normalizeTitle(text)</code></td><td><code>"Amélie &amp; Co.!"</code> becomes <code>"amelie and co"</code>, for comparing titles</td></tr><tr><td><code>util.base64Encode</code>, <code>util.base64Decode</code>, <code>util.md5</code>, <code>util.sha1</code>, <code>util.sha256</code></td><td>Encoding and hashes</td></tr><tr><td><code>util.sleep(ms)</code></td><td>Waits</td></tr><tr><td><code>log.info(...)</code>, <code>log.warn(...)</code>, <code>log.error(...)</code></td><td>Writes to <b>Recent activity</b></td></tr></tbody></table></div>
+<p><code>opts</code> can hold <code>headers</code>, <code>query</code>, <code>json</code>, <code>form</code>, <code>body</code>, <code>timeoutMs</code>, <code>followRedirects</code> and <code>throwOnError</code>.</p>
+<p>You can split your code into files and import them: <code>import { search } from "./api.js"</code>. Data works too: <code>import films from "./films.json"</code>.</p>
+<p><b>Limits.</b> Each call has 30 seconds and 64 MB of memory, and starts fresh, so keep anything you need later in <code>storage</code>. There is no access to files, other add-ons, or sites missing from <code>permissions.hosts</code>. If your code throws an error, FlickMaster shows it on your add-on's page and carries on with the others.</p>
+<h2 id="web-pages">Web pages</h2>
+<p>Some sites build their content with JavaScript, so <code>http.get</code> finds nothing useful. An add-on with <code>"webview": true</code> in <code>permissions</code> can open a page in a hidden browser and read it. FlickMaster mentions this when someone opens the zip to install it, so say why in your description.</p>
+<pre tabindex="0"><code>const titles = await web.use("https://example.com/films", async (page) =&gt; {
+  await page.waitFor(".film");
+  return page.evaluate(() =&gt; [...document.querySelectorAll(".film h2")].map((e) =&gt; e.textContent));
+});</code></pre>
+<ul><li><code>page.waitFor(selector)</code> waits for an element.</li><li><code>page.evaluate(fn, ...args)</code> runs in the page. Return text or plain data, not elements.</li><li><code>page.click(selector)</code> clicks something.</li><li><code>page.html()</code>, <code>page.title()</code> and <code>page.url()</code> read the page.</li></ul>
+<p>List every host the page's scripts come from, or they are blocked. Use <code>http</code> when you can: it is much faster.</p>
+<h2 id="add-ons-on-a-web-server">Add-ons on a web server</h2>
+<p>A remote add-on is a web server, or just a folder of files, that answers these addresses:</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Request</th><th>Answer</th></tr></thead><tbody><tr><td><code>GET /manifest.json</code></td><td>The manifest, with <code>"kind": "remote"</code></td></tr><tr><td><code>GET /stream/{type}/{id}.json</code></td><td><code>{ "streams": [...] }</code></td></tr><tr><td><code>POST /resolve</code> with <code>{ "media", "candidate" }</code></td><td><code>{ "url": "..." }</code></td></tr><tr><td><code>GET /subtitles/{type}/{id}.json</code></td><td><code>{ "subtitles": [...] }</code></td></tr><tr><td><code>GET /catalog/{type}/{catalogId}.json</code></td><td><code>{ "metas": [...] }</code></td></tr><tr><td><code>GET /meta/{type}/{id}.json</code></td><td><code>{ "meta": {...} }</code></td></tr><tr><td><code>GET /ratings/{type}/{id}.json</code></td><td><code>{ "ratings": [...] }</code></td></tr><tr><td><code>GET /parents_guide/{type}/{id}.json</code></td><td><code>{ "guide": {...} }</code></td></tr><tr><td><code>GET /channels.json</code></td><td><code>{ "channels": [...], "playlist": "...", "guides": [...] }</code></td></tr><tr><td><code>POST /resolve-channel</code> with the channel</td><td><code>{ "url": "..." }</code></td></tr></tbody></table></div>
+<p>The lists hold the same objects as above. For streams, subtitles, ratings and the parents guide, the address also carries what is known about the title: <code>?title=&amp;year=&amp;imdb=&amp;tmdb=&amp;season=&amp;episode=</code>, plus <code>id</code> and <code>episodeId</code> for titles from a catalogue add-on. Catalogues get <code>skip</code>, <code>search</code> and <code>genre</code>.</p>
+<p><code>{id}</code> is the first id that matches your <code>idPrefixes</code>: <code>tt1727587</code> for a movie, <code>tt0903747:1:2</code> for season 1, episode 2. Answer <b>404</b> when you have nothing.</p>
+<p>Install it with the address of its <code>manifest.json</code>.</p>
+<h2 id="add-ons-that-need-each-other">Add-ons that need each other</h2>
+<p>If your video add-on relies on another add-on's catalogue, say so. When someone opens a playlist shared with them, FlickMaster lists the add-ons it needs, including these.</p>
+<pre tabindex="0"><code>{
+  "id": "yourname.myserver-video",
+  "resources": ["stream"],
+  "idPrefixes": ["myserver:"],
+  "requires": [
+    { "id": "yourname.myserver-catalog", "name": "My Server",
+      "url": "https://example.com/myserver/manifest.json", "reason": "Lists the titles" }
+  ]
+}</code></pre>
+<p>In the catalogue add-on, add <code>"providesIdPrefixes": ["myserver:"]</code>. Use <code>worksWith</code> in place of <code>requires</code> for add-ons that are only a good match.</p>
+<h2 id="publish-and-update">Publish and update</h2>
+<ul><li><b>Share a zip.</b> Put it online and give people the address, or send them the file.</li><li><b>Share a manifest.</b> Put <code>manifest.json</code> online with <code>"packageUrl"</code> set to the zip's address. People install from the address of the manifest.</li><li><b>Update.</b> Raise <code>version</code>, keep the same <code>id</code>, and replace the file at the same address. Tell people a new version is out: installing it again replaces the old one. A remote add-on's answers change as soon as your server's do.</li></ul>
+<p>To keep others from reading your files, install the add-on in FlickMaster, tap the share button on its page, switch on <b>Lock the shared file</b> and tap <b>Share</b>. The shared .zip installs as usual but can't be opened, and stays locked when passed on. It isn't a safe for secrets: never put passwords or private keys in an add-on. Keep your own unlocked copy.</p>
+<p>Before you share it, check that:</p>
+<ul><li>it works on a phone and a TV</li><li><code>permissions.hosts</code> lists only what it needs</li><li>your zip contains no passwords or private keys</li><li>the description says plainly what it does</li></ul>
+</main>
+</div>
+<div class="end shelf"><h2>Try yours in the app</h2><a class="button" data-apk href="./#install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span>Download FlickMaster</span></a></div>
+<footer>
+<p><a href="./">FlickMaster</a> &nbsp; <a href="https://github.com/flickmaster-app/FlickMaster/blob/HEAD/docs/ADDONS.md">This guide on GitHub</a></p>
+<p>Pictures from Blender Foundation films (CC BY) and public domain posters: see the <a href="./">front page</a>.</p>
+</footer>
+<script>
+(() => {
+  fetch("https://api.github.com/repos/" + document.documentElement.dataset.repo + "/releases/latest").then((r) => r.ok ? r.json() : null).then((latest) => {
+    const apk = latest && latest.assets.find((f) => f.name.endsWith(".apk"));
+    if (apk) document.querySelectorAll("[data-apk]").forEach((a) => { a.href = apk.browser_download_url; });
+  }).catch(() => {});
+  // Where the reader is, in the list at the side.
+  const links = new Map([...document.querySelectorAll(".toc a")].map((a) => [a.hash.slice(1), a])), heads = [...document.querySelectorAll("main h2")];
+  const mark = () => { let at = heads[0]; for (const h of heads) if (h.getBoundingClientRect().top < 140) at = h; links.forEach((a, id) => a.classList.toggle("now", id === at.id)); };
+  addEventListener("scroll", mark, { passive: true }); mark();
+})();
+</script>
+</body>
+</html>
