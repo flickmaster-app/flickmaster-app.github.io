@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact FlickMaster: Questions, Ideas and Complaints</title>
+<meta name="description" content="Write to FlickMaster with a question, an idea for the app or a copyright complaint.">
+<link rel="canonical" href="https://flickmaster.pages.dev/contact">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<style>
+  :root { --green: #07855a; --mint: #35c78e; --raised: #17191a; --card: #0c0d0d; --text: #f2f5f4; --soft: #bec6c3; --muted: #939c99; }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: #000; color-scheme: dark; }
+  body { max-width: 860px; margin: 0 auto; padding: 32px 22px 72px; color: var(--soft); font: 400 19px/1.6 Roboto, "Segoe UI", system-ui, -apple-system, sans-serif; }
+  a { color: var(--mint); } b, h1, h2, h3 { color: var(--text); }
+  :focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  header a { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-size: 20px; font-weight: 800; text-decoration: none; }
+  h1 { margin-top: 48px; font-size: clamp(38px, 6.4vw, 64px); line-height: 1.06; letter-spacing: -.03em; text-wrap: balance; }
+  h2 { margin-top: 60px; font-size: clamp(27px, 3.6vw, 36px); line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+  h3 { margin-top: 28px; font-size: 21px; line-height: 1.3; }
+  p { margin-top: 14px; } .lead { margin-top: 20px; font-size: 23px; line-height: 1.45; }
+  ol { margin-top: 18px; padding-left: 1.3em; display: grid; gap: 14px; } li::marker { color: var(--mint); font-weight: 700; }
+  ul { margin-top: 18px; padding-left: 1.3em; display: grid; gap: 10px; } li::marker { color: var(--mint); }
+  .card { margin-top: 32px; padding: clamp(22px, 4vw, 34px); border-radius: 24px; background: var(--card); }
+  .card > :first-child { margin-top: 0; } .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  .button { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border: 0; border-radius: 99px; background: var(--green); color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+  .button.quiet { background: #2a2f31; } .button:hover { filter: brightness(1.14); }
+  .mail { color: var(--text); font-size: clamp(19px, 4.6vw, 28px); font-weight: 700; overflow-wrap: anywhere; }
+  .fine { font-size: 16px; color: var(--muted); } [hidden] { display: none !important; }
+  footer { margin-top: 72px; padding-top: 28px; border-top: 1px solid #1b1e20; color: var(--muted); font-size: 15px; }
+  @media (max-width: 600px) { .button { width: 100%; } }
+</style>
+</head>
+<body>
+<header><a href="./"><img src="assets/logo.svg" alt="" width="40" height="40">FlickMaster</a></header>
+<main>
+  <h1>Write to us</h1>
+  <p class="lead">A question, something that doesn't work, an idea for the app, or a complaint: it all goes to the same address.</p>
+
+  <div class="card" id="contact" data-key="0x4AAAAAAHDm5Jx-XrqWOeIQ" data-from="https://flickmaster-stats.flickmaster.workers.dev/contact">
+    <p id="say" role="status">The address is behind a quick check, so that bots don't fill the mailbox.</p>
+    <div class="row" id="ask"><button class="button" type="button">Show the email address</button></div>
+    <div class="row" id="check" hidden></div>
+    <div id="got" hidden>
+      <p class="mail" id="mail"></p>
+      <div class="row"><a class="button" id="write" href="#contact">Write an email</a><button class="button quiet" id="copy" type="button">Copy the address</button></div>
+    </div>
+    <noscript><p>This needs JavaScript. The address is also in the app: Account, About.</p></noscript>
+  </div>
+  <p class="fine">The check is Cloudflare Turnstile. It only loads when you press the button, and we don't store anything about you.</p>
+
+  <h2>Something doesn't work</h2>
+  <p>Tell us your device, the app's version (Account, About) and what you did just before. In the app, Account, Diagnostics has an error log you can attach.</p>
+
+  <h2>Copyright and other complaints</h2>
+  <p>FlickMaster is a player. It doesn't host, upload or sell films or channels. If something in the app, on this website or in an add-on that comes with the app infringes your rights, write to us with:</p>
+  <ul>
+    <li>what your work is, and that you own it or act for the owner</li>
+    <li>exactly where you found it: the add-on, title or channel, and the link if you have it</li>
+    <li>your name and how to reach you</li>
+  </ul>
+  <p>We look into it and remove or change what we supply where that's called for.</p>
+  <p>The included Public Channels add-on reads the list kept by the volunteers of the <a href="https://github.com/iptv-org/iptv">iptv-org</a> project. If a channel is taken off that list, it also goes from the app when the list is read again, so please report it to them too.</p>
+  <p>Add-ons made by others belong to their makers. We can't remove those or anything on their servers, so please write to whoever runs them.</p>
+</main>
+<footer><p><a href="./">FlickMaster</a> &nbsp; <a href="terms.html">Terms of use</a> &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="contact.html">Contact</a> &nbsp; <a href="add-ons.html">Make an add-on</a></p></footer>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id), box = $("contact");
+  const INSTEAD = " The address is also in the app: Account, About.";
+  const show = (id) => ["ask", "check", "got"].forEach((x) => { $(x).hidden = x !== id; });
+  const failed = (why) => { $("say").textContent = why + INSTEAD; show("ask"); };
+  async function passed(answer) {
+    try {
+      const r = await fetch(box.dataset.from, { method: "POST", body: new URLSearchParams({ answer }) }), mail = (await r.text()).trim();
+      if (!r.ok || !/^[\w.+-]+@[\w.-]+$/.test(mail)) throw 0;
+      $("say").textContent = "Here it is:"; $("mail").textContent = mail; $("write").href = "mailto:" + mail; show("got"); $("write").focus();
+    } catch { failed("That didn't work. Please try again."); }
+  }
+  let widget;
+  function draw() {
+    if (widget !== undefined) turnstile.remove(widget);
+    widget = turnstile.render("#check", { sitekey: box.dataset.key, theme: "dark", callback: passed, "error-callback": () => { failed("The check didn't load."); return true; } });
+  }
+  $("ask").firstElementChild.addEventListener("click", () => {
+    $("say").textContent = "One moment, checking that you're a person."; show("check");
+    if (window.turnstile) return draw();
+    const s = document.createElement("script"); s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    s.onload = draw; s.onerror = () => { s.remove(); failed("The check didn't load."); };
+    document.head.append(s);
+  });
+  $("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("mail").textContent); $("copy").textContent = "Copied"; } catch { getSelection().selectAllChildren($("mail")); }
+  });
+})();
+</script>
+</body>
+</html>
