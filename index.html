@@ -54,9 +54,8 @@
   @media (prefers-reduced-motion: reduce) { .shelf::before { animation: none; } }
 
   .stage { padding: clamp(56px, 7vw, 104px) var(--pad); text-align: center; }
-  .stage h2, .stage > p { text-shadow: 0 2px 24px #000; }
-  .stage > p { margin: 14px auto 0; max-width: 46ch; font-size: clamp(18px, 1.6vw, 22px); color: #e4eae8; }
-  .stage .chips { justify-content: center; margin-top: 28px; }
+  .stage h2, .stage .under { text-shadow: 0 2px 24px #000; }
+  .stage .under { margin: 14px auto 0; max-width: 46ch; font-size: clamp(18px, 1.6vw, 22px); color: #e4eae8; }
   .chips.solid button:not([aria-pressed=true]) { background: rgb(23 25 26 / .86); }
   .duo { position: relative; margin: 32px auto 0; max-width: 1120px; padding-right: 9%; }
   .duo .tv, .duo .phone { box-shadow: 0 30px 80px rgb(0 0 0 / .75), 0 0 0 1px rgb(255 255 255 / .1); }
@@ -64,15 +63,77 @@
   .phone { padding: 6px; border-radius: 26px; background: #1d2022; }
   .phone img { display: block; width: 100%; height: auto; border-radius: 20px; }
   .turn { position: relative; } .turn img:not(:first-child) { position: absolute; inset: 0; height: 100%; }
-  /* The new one fades in over the old, which goes once it is covered. */
-  .turn img { opacity: 0; transition: opacity 0s .7s; } .turn img.now { z-index: 1; opacity: 1; transition: opacity .7s; }
-  .stage .said { min-height: 3.2em; margin-top: clamp(40px, 6vw, 84px); font-size: 19px; color: #fff; }
+  .turn img { opacity: 0; } .turn img.now { z-index: 1; opacity: 1; }
+  .turn canvas { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; border-radius: 10px; } .phone .turn canvas { border-radius: 20px; }
+  /* Movie night plays like a film: its pages slide by as mosaic, and one bar runs through the chapters. */
+  .stage .reel, .player { max-width: max(660px, min(1240px, 108vh)); }   /* pages, words and bar together on one screen */
+  .reel { touch-action: pan-y; } .reel .phone { bottom: 14px; }
+  .said { min-height: 6.4em; margin-top: 30px; padding-right: 8%; transition: opacity .25s; } .said.away { opacity: 0; }
+  .said h3 { text-wrap: balance; font-size: clamp(26px, 2.6vw, 38px); font-weight: 800; line-height: 1.1; } .said p { margin: 8px auto 0; max-width: 52ch; font-size: 19px; color: #e4eae8; text-wrap: balance; }
+  .n { white-space: nowrap; }
+  .stage .fine { max-width: 80ch; margin: 34px auto 0; }
+  #live.blur::before { opacity: .34; }
+  /* Live TV has a dial in place of the bar: the channels go by under the red line, and the one on it is on. */
+  .dial { position: relative; flex: 1; min-width: 0; height: 104px; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+  .tape { position: absolute; left: 0; bottom: 0; display: flex; will-change: transform; }
+  .tape button { flex: none; width: 236px; height: 74px; padding: 0 6px 0 0; display: grid; grid-template: 1fr 1fr / 46px 1fr; align-items: end; text-align: left; color: var(--soft); background: linear-gradient(rgb(255 255 255 / .1), rgb(255 255 255 / .1)) 0 0 / calc(100% - 6px) 100% no-repeat; border-radius: 14px; }
+  .tape b { grid-row: 1 / 3; align-self: center; text-align: center; font-size: 24px; font-weight: 800; } .tape span { font-weight: 700; color: #fff; } .tape small { align-self: start; font-size: 14px; } .tape span, .tape small { overflow: hidden; margin-right: 12px; text-overflow: ellipsis; white-space: nowrap; line-height: 1.35; }
+  .tape [aria-current=true] { background: var(--fill, none) 0 0, linear-gradient(var(--green), var(--green)); background-clip: padding-box; border-right: 6px solid transparent; padding-right: 0; color: #fff; }
+  .needle { position: absolute; left: 50%; top: 0; height: 40px; width: 4px; margin-left: -2px; border-radius: 4px; background: #e5383b; box-shadow: 0 0 18px #e5383b; pointer-events: none; font-style: normal; }
+  .needle b { position: absolute; top: 0; left: 50%; translate: -50% 0; padding: 1px 12px 2px 26px; border-radius: 99px; background: #e5383b; color: #fff; font-size: 14px; line-height: 21px; }
+  .needle b::before { content: ""; position: absolute; left: 11px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: onair 1.4s ease-in-out infinite; } @keyframes onair { 50% { opacity: .25; } }
+
+  /* Two rows going past each other. */
+  .all { padding: clamp(64px, 8vw, 120px) 0; overflow: hidden; } .all h2 { padding: 0 var(--pad); text-align: center; font-size: clamp(34px, 5vw, 74px); }
+  .rows { display: grid; gap: 18px; margin-top: clamp(28px, 4vw, 56px); }
+  .row { display: flex; gap: 18px; width: max-content; max-width: none; margin: 0; padding: 0 0 0 18px; will-change: transform; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; } .row.held { cursor: grabbing; } .row img { pointer-events: none; }
+  .all .row li { position: relative; isolation: isolate; flex: none; width: clamp(240px, 25vw, 380px); aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: flex-end; padding: 18px 20px; border: 0; border-radius: 22px; overflow: hidden; background: var(--raised); }
+  .row img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; } .row li::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(transparent 20%, rgb(0 0 0 / .82)); }
+  .all .row .tiled { background: linear-gradient(rgb(0 0 0 / .25), rgb(0 0 0 / .25)), var(--fill, none), var(--green); } .row .tiled::before { background: none; }
+  .row h3 { font-size: clamp(23px, 2.2vw, 34px); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; } .row p { margin-top: 4px; color: #e4eae8; font-size: clamp(15px, 1.2vw, 18px); line-height: 1.35; }
+
+  .everywhere { position: relative; isolation: isolate; min-height: min(96vh, 940px); padding: clamp(64px, 8vw, 120px) var(--pad) 0; text-align: center; overflow: hidden; }
+  #crowd, #pull { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
+  .everywhere h2 { font-size: clamp(38px, 6vw, 92px); } .everywhere p { max-width: 56ch; margin: 16px auto 0; font-size: clamp(18px, 1.6vw, 22px); color: #e4eae8; text-wrap: balance; }
+
+  .order { padding: clamp(64px, 8vw, 120px) var(--pad) clamp(40px, 5vw, 72px); text-align: center; } .order h2 { font-size: clamp(34px, 5vw, 74px); }
+  .order > p { margin: 14px auto 0; } .order > p:not(.fine, .more-link) { max-width: 50ch; font-size: clamp(18px, 1.6vw, 22px); color: #e4eae8; text-wrap: balance; } .order .more-link a { color: var(--mint); }
+  .ask { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: clamp(20px, 3vw, 52px); align-items: center; max-width: 1320px; margin: clamp(56px, 6vw, 84px) auto 0; }
+  .team { position: relative; aspect-ratio: 3 / 1.22; }
+  .buddy { position: absolute; left: calc(var(--at) * 33.333%); top: 0; width: 33.333%; padding: 0; border: 0; background: none; color: #fff; font: inherit; cursor: pointer; transition: left .6s cubic-bezier(.3, 1.4, .5, 1); container-type: inline-size; }
+  .buddy canvas { display: block; width: 100%; height: auto; opacity: .5; transition: opacity .3s; transform-origin: 40% 90%; } .buddy b { display: block; font-size: clamp(13px, 1.5vw, 21px); line-height: 1.2; color: var(--soft); transition: color .3s; }
+  .eyes { position: absolute; left: 25%; top: 0; width: 32cqw; height: 0; } .eyes::before, .eyes::after { content: ""; position: absolute; left: 0; top: 37cqw; width: 14.5cqw; height: 14.5cqw; border-radius: 50%; background: radial-gradient(circle at 58% 52%, #04130d 27%, #fff 30%); animation: blink 4.6s infinite; } .eyes::after { left: 17cqw; }
+  .buddy:nth-child(2) .eyes::before, .buddy:nth-child(2) .eyes::after { animation-delay: -1.7s; } .buddy:nth-child(3) .eyes::before, .buddy:nth-child(3) .eyes::after { animation-delay: -3.1s; } @keyframes blink { 0%, 95%, 100% { transform: none; } 97.500% { transform: scaleY(.1); } }
+  .buddy em { position: absolute; left: 41%; bottom: calc(100% - 14cqw); padding: 6px 14px; border-radius: 99px; background: #f2f5f4; color: #000; font-style: normal; font-weight: 750; font-size: clamp(14px, 1.3vw, 18px); line-height: 1.3; white-space: nowrap; opacity: 0; transform: translate(-50%, 10px) scale(.7); transition: .25s cubic-bezier(.3, 1.6, .5, 1); }
+  .buddy.asked canvas { opacity: 1; } .buddy.asked b { color: #fff; } .buddy.asked em { opacity: 1; transform: translate(-50%, 0); }
+  .buddy.no canvas, .buddy.no .eyes { animation: nope .6s; } .buddy.yes em { background: var(--mint); } .buddy.yes canvas, .buddy.yes .eyes { animation: yay .55s 3; }
+  @keyframes nope { 25%, 75% { transform: translateX(-4%); } 50% { transform: translateX(4%); } } @keyframes yay { 40% { transform: translateY(-9cqw); } }
+  .screen { position: relative; overflow: hidden; border-radius: 10px; background: #000; } .screen img { filter: blur(14px) brightness(.32); transform: scale(1.06); transition: filter .7s, transform .7s; } .playing .screen img { filter: none; transform: none; }
+  .screen span { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px; border-radius: 50%; border: 5px solid rgb(255 255 255 / .2); border-top-color: var(--mint); animation: round 1s linear infinite; transition: opacity .3s; } .playing .screen span { opacity: 0; } @keyframes round { to { transform: rotate(1turn); } }
+  .sorts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px 12px; max-width: 1320px; margin: clamp(48px, 6vw, 88px) auto 34px; }
+  .sorts li { padding: 0; border: 0; } .sorts svg { display: block; width: 68px; height: 68px; margin: 0 auto 12px; padding: 17px; border-radius: 22px; background: var(--fill, none), var(--green); color: #fff; } .sorts b, .sorts span { display: block; line-height: 1.3; } .sorts b { font-size: clamp(16px, 1.4vw, 20px); } .sorts span { font-size: 15px; color: var(--soft); }
+
+  .pull { position: relative; isolation: isolate; padding: clamp(110px, 13vw, 200px) var(--pad); text-align: center; overflow: hidden; }
+  .pull img { display: block; width: clamp(170px, 19vw, 290px); height: auto; margin: 0 auto 26px; animation: float 9s ease-in-out infinite; } .pull h2 { font-size: clamp(36px, 5.4vw, 84px); } .pull h2, .pull p { text-shadow: 0 2px 24px #000; }
+  .pull p { margin: 14px auto 0; max-width: 44ch; font-size: clamp(18px, 1.6vw, 22px); color: #e4eae8; } .pull .actions { justify-content: center; }
+  @media (prefers-reduced-motion: reduce) { .pull img, .needle b::before { animation: none; } .rows { overflow-x: auto; } .row { touch-action: auto; } .buddy.no canvas, .buddy.no .eyes, .buddy.yes canvas, .buddy.yes .eyes, .eyes::before, .eyes::after, .screen span { animation: none; } }
+  .player { display: flex; align-items: flex-start; gap: 16px; margin: 10px auto 0; }
+  .player button { border: 0; background: none; color: var(--soft); font: inherit; cursor: pointer; }
+  .hold { flex: none; width: 48px; height: 48px; margin-top: -4px; padding: 11px; border-radius: 50%; color: #fff; } .hold:hover { background: rgb(255 255 255 / .1); } .hold svg { display: block; width: 26px; height: 26px; }
+  .hold .go, .hold.held .ii { display: none; } .hold.held .go { display: block; }
+  .bar { position: relative; flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); }
+  .bar button { position: relative; z-index: 1; min-height: 76px; padding: 40px 6px 8px; font-size: clamp(16px, 1.4vw, 20px); font-weight: 600; transition: color .2s; } .bar button:hover, .bar [aria-current=true] { color: #fff; }
+  .bar [aria-current=true] { font-weight: 800; } .bar button + button { box-shadow: none; }
+  .track { position: absolute; left: 0; right: 0; top: 13px; height: 14px; overflow: hidden; border-radius: 99px; background: rgb(255 255 255 / .2);
+           -webkit-mask: linear-gradient(90deg, transparent 2px, #000 2px calc(100% - 2px), transparent 0) 0 0 / 16.6667% 100%; mask: linear-gradient(90deg, transparent 2px, #000 2px calc(100% - 2px), transparent 0) 0 0 / 16.6667% 100%; }
+  .fill { display: block; width: 0; height: 100%; background: #12a56e var(--fill, none); }
+  .knob { position: absolute; z-index: 1; left: 0; top: 8px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: #fff; box-shadow: 0 2px 12px #000; pointer-events: none; }
   .band { padding: clamp(80px, 11vw, 170px) var(--pad); text-align: center; }
   .band h2, .band p { text-shadow: 0 2px 24px #000; }
   .band p { margin: 14px auto 0; max-width: 44ch; font-size: clamp(18px, 1.6vw, 22px); color: #e4eae8; }
   .band .actions { justify-content: center; } .band .fine { font-size: 15px; color: var(--soft); min-height: 1.5em; }
 
-  .hero { position: relative; min-height: calc(92vh - 62px); min-height: calc(92svh - 62px); padding: 48px var(--pad); display: grid;
+  .hero { position: relative; min-height: calc(100vh - 62px); min-height: calc(100svh - 62px); padding: 32px var(--pad); display: grid;
           grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 32px; }
   #mosaic { position: absolute; inset: 0; width: 100%; height: 100%; }
   .words, .mark { position: relative; z-index: 1; }
@@ -99,6 +160,7 @@
             background: var(--green) var(--fill, none); color: #fff; font-weight: 700; font-size: 19px; text-decoration: none; transition: filter .15s; }
   .button:hover { filter: brightness(1.14); }
   .button svg { flex: none; width: 22px; height: 22px; }
+  .both { flex-basis: 100%; display: flex; gap: 28px; }
   .plain { font-weight: 600; text-underline-offset: 5px; text-decoration-color: var(--muted); padding: 10px 0; }
   .plain:hover { text-decoration-color: currentColor; }
   .fine { margin-top: 18px; font-size: 15px; color: var(--muted); }
@@ -141,7 +203,7 @@
 
   .guide { padding: clamp(56px, 7vw, 112px) var(--pad); }
   .guide h3 { font-size: clamp(22px, 2vw, 28px); font-weight: 700; line-height: 1.25; }
-  .guide h3 + p, .wideP { margin-top: 12px; max-width: 60ch; font-size: clamp(18px, 1.5vw, 21px); }
+  .guide h3 + p, .part h2 + p, .wideP { margin-top: 12px; max-width: 60ch; font-size: clamp(18px, 1.5vw, 21px); }
   .part { margin-top: clamp(36px, 4vw, 56px); }
   .part + .part { margin-top: clamp(56px, 6vw, 88px); }
   .guide a { color: var(--mint); }
@@ -179,12 +241,29 @@
   footer p { max-width: 76ch; }
 
   @media (max-width: 1000px) { .top a:not(.home, .button, .keep) { display: none; } }
+  @media (min-width: 761px) and (max-height: 520px) { .hero { padding-block: 10px; } h1.brand { font-size: 54px; } .hero .lead { margin-top: 6px; font-size: 18px; } .hero .actions { margin-top: 14px; gap: 4px; } .hero .button { min-height: 50px; } .hero .fine { margin-top: 4px; } .mark { width: min(100%, 100svh - 100px); } }
+  @media (max-width: 340px) { .stage .said p { font-size: 14px; } }
+  @media (max-width: 760px) and (max-height: 719px) { .stage#watch .one { --reel: clamp(300px, 100svh - 208px, 620px); } #watch .under { display: none; } #live .said h3 { font-size: 19px !important; } #live .said p { font-size: 14.5px; } }
   @media (max-width: 760px) {
     .top { gap: 16px; padding-block: 8px; } .top .home span { display: none; } .top .button { width: auto; padding: 0 16px; }
     .duo { padding-right: 0; padding-bottom: 14%; } .duo .phone { width: 27%; right: 2%; bottom: 0; padding: 4px; border-radius: 16px; } .phone img { border-radius: 12px; }
-    .stage .said { margin-top: 24px; } .shelf::before { --tall: 560px; } .stage.shelf::before { opacity: .6; }
-    .hero { min-height: calc(88svh - 58px); grid-template-columns: 1fr; align-content: center; gap: 12px; padding-block: 28px 44px; }
-    .mark { order: -1; width: min(78vw, 44vh); }
+    .turn canvas { border-radius: 6px; } .phone .turn canvas { border-radius: 14px; }
+    /* On a phone Movie night and Live TV are one screen each: the TV from edge to edge, the phone and the words under it, the bar. */
+    .stage { padding-block: 0; } #live { padding-bottom: 40px; }
+    .one { --reel: clamp(300px, 100svh - 262px, 620px); --hand: min(var(--reel) - 44px, 106vw); display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 58px); padding-block: 12px 6px; }
+    #live .one { --reel: clamp(300px, 100svh - 292px, 620px); } #live .under { display: none; } #live .said h3 { font-size: clamp(19px, 5.7vw, 32px); } #live .hold { right: auto; left: calc(10px - var(--pad)); bottom: 11px; background: rgb(0 0 0 / .8); }
+    .one h2 { font-size: min(7.2vw, 46px); } .stage .under { margin-top: 6px; font-size: 16px; line-height: 1.4; }
+    .ask { grid-template-columns: minmax(0, 1fr); gap: 26px; margin-top: 64px; } .team { margin: 0 -10px; aspect-ratio: 3 / 1.4; } .ask .tv { margin: 0 calc(-1 * var(--pad)); padding: 4px 0; border-radius: 0; } .ask .screen, .ask .screen img { border-radius: 0; } .buddy b { font-size: min(3.5vw, 19px); white-space: nowrap; } .sorts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .dial { margin: 0 calc(-1 * var(--pad)); height: 92px; } .needle { height: 37px; } .tape button { width: 182px; height: 64px; grid-template-columns: 36px 1fr; } .tape b { font-size: 20px; } .tape span { font-size: 15px; } .tape small { font-size: 13px; }
+    .stage .reel { height: var(--reel); max-width: none; margin: 14px calc(-1 * var(--pad)) 0; padding: 0; }
+    .reel .tv { padding: 4px 0; border-radius: 0; } .reel .tv img, .reel .tv canvas { border-radius: 0; }
+    .stage .reel .phone { z-index: 3; right: var(--pad); bottom: 0; width: calc(var(--hand) * .467); padding: 5px; border-radius: 24px; } .reel .phone img, .reel .phone .turn canvas { border-radius: 19px; }
+    .said { position: absolute; left: var(--pad); right: calc(var(--hand) * .467 + var(--pad) + 14px); top: calc(56.25vw + 8px); bottom: 0; display: flex; flex-direction: column; justify-content: center; min-height: 0; margin: 0; padding: 0; text-align: left; } .said h3 { font-size: clamp(24px, 7.6vw, 38px); } .said p { margin: 6px 0 0; font-size: 16px; line-height: 1.38; text-wrap: pretty; }
+    .player { position: relative; margin-top: 14px; width: 100%; } .hold { position: absolute; z-index: 4; right: calc(12px - var(--pad)); bottom: calc(100% + var(--reel) - 42px); width: 44px; height: 44px; margin: 0; padding: 10px; background: rgb(0 0 0 / .6); } .hold svg { width: 24px; height: 24px; } .bar button { min-height: 64px; padding: 36px 0 6px; font-size: clamp(12.5px, 3.55vw, 15px); white-space: nowrap; }
+    .shelf::before { --tall: 560px; } .stage.shelf::before { opacity: .6; }
+    /* The whole opening is one screen: the logo takes the room the words leave. */
+    .hero { min-height: calc(100svh - 58px); grid-template-columns: 1fr; align-content: center; gap: 14px; padding-block: 12px 16px; }
+    .mark { order: -1; width: clamp(110px, 100svh - 446px, 78vw); } .hero .lead { margin-top: 8px; font-size: clamp(18px, 5.2vw, 21px); } .hero .actions { margin-top: 22px; gap: 8px; } main .actions .button { padding: 0 16px; white-space: nowrap; } .hero .fine { margin-top: 8px; }
     .four, .of3, .of4, .flow, .intro, .feature, .wide.flip, .specs, .more .specs { grid-template-columns: minmax(0, 1fr); }
     .specs { gap: 24px; margin-top: 36px; }
     .flip .tv { order: 0; }
@@ -195,6 +274,89 @@
     .chips button { flex: 1 1 40%; padding: 0 12px; }
     .button { width: 100%; justify-content: center; }
   }
+
+  /* Every section fits one screen: what it can't show at a glance is made smaller or swiped sideways. */
+  section[id] { scroll-margin-top: 62px; }
+  .everywhere, .pull { min-height: calc(100svh - 62px); }
+  .pull { padding-block: 24px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .pull img { width: clamp(120px, 100svh - 460px, 300px); margin-bottom: 18px; } .pull .actions { margin-top: 26px; }
+  .sound, .more, .feature, .guide, .order, .all { padding-block: clamp(24px, 6svh, 96px); } .band { padding-block: clamp(32px, 9svh, 130px); }
+  .part { margin-top: clamp(16px, 3svh, 40px); } .part:first-child { margin-top: 0; }
+  .shot { width: min(100%, 400px, (100svh - 142px) * .637); }
+  .sorts { gap: 16px 24px; } .sorts li { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; text-align: left; } .sorts svg { grid-row: 1 / 3; width: 46px; height: 46px; margin: 0; padding: 11px; border-radius: 15px; } .sorts b { align-self: end; font-size: 17px; } .sorts span { align-self: start; font-size: 14px; }
+  @media (min-width: 761px) {
+    .stage { display: grid; align-content: center; min-height: calc(100svh - 62px); padding-block: 0; } .stage .stay { min-width: 0; } .one { padding-block: 14px; }
+    .stage .under { max-width: none; margin-top: 8px; font-size: clamp(17px, 1.5vw, 21px); }
+    /* The TV with the phone on its corner, and the words beside them. */
+    .stage .reel { --wide: min(56vw, (100svh - 62px - var(--rest, 262px)) * 1.777, 1120px); max-width: none; margin-top: 20px; padding: 0; display: grid; grid-template-columns: var(--wide) minmax(0, 380px); column-gap: calc(var(--wide) * .1 + 32px); justify-content: center; align-items: center; } #live .reel { --rest: 306px; }
+    .stage .reel .tv { grid-area: 1 / 1; } .stage .reel .phone { grid-area: 1 / 1; position: relative; z-index: 3; justify-self: end; align-self: end; right: auto; bottom: -8px; width: calc(var(--wide) * .2); margin-right: calc(var(--wide) * -.1); }
+    .stage .said { grid-area: 1 / 2; min-height: 0; margin: 0; padding: 0; text-align: left; } .said h3 { font-size: clamp(26px, 2.7vw, 44px); } .said p { margin: 12px 0 0; font-size: clamp(17px, 1.5vw, 21px); }
+    .player { max-width: 1240px; margin-top: 22px; }
+    .order > p:not(.fine, .more-link) { max-width: none; } .ask { grid-template-columns: minmax(0, 1fr) min(46%, (100svh - 62px - 432px) * 1.777); margin-top: clamp(48px, 7svh, 80px); } .team { width: min(100%, 60svh); margin: auto; }
+    .sorts { grid-template-columns: repeat(6, auto); justify-content: space-between; margin: clamp(26px, 5svh, 60px) auto 0; } .order .fine { margin-top: 18px; } .order .more-link { margin-top: 6px; font-size: 17px; }
+    .demo { margin-top: clamp(16px, 3svh, 40px); padding: clamp(16px, 2.6svh, 36px) clamp(20px, 3vw, 40px); } #wave { height: clamp(110px, 100svh - 540px, 320px); margin-top: 16px; } .demo .fine { min-height: 0; margin-top: 10px; font-size: 16px; } .sound .more-link { margin-top: 14px; font-size: 17px; }
+    .wide .tv { max-width: calc((100svh - 130px) * 1.777); } .feature ul { margin-top: 16px; } .feature ul li { padding: clamp(7px, 1.3svh, 13px) 0; }
+    .steps { gap: 20px clamp(18px, 2vw, 32px); margin-top: 18px; } .steps h4 { margin-top: 12px; } .pic svg { max-height: calc(100svh - 440px); }
+    .faq details summary { padding: clamp(9px, 1.7svh, 18px) 0; } .specs { margin-top: clamp(20px, 4svh, 48px); }
+  }
+  @media (min-width: 761px) and (max-width: 1080px) { .sorts { grid-template-columns: repeat(3, auto); } }
+  @media (max-width: 760px) {
+    section[id] { scroll-margin-top: 58px; } .everywhere, .pull { min-height: calc(100svh - 58px); } .everywhere { padding-top: 32px; } .everywhere p { font-size: 17px; }
+    .sound, .more, .feature, .guide, .order, .all { padding-block: 22px; } section h2, .order h2 { font-size: min(7.4vw, 40px); } .everywhere h2, .pull h2 { font-size: min(9.6vw, 52px); }
+    .pull .actions { gap: 6px; } .pull p { font-size: 17px; } .pull { padding-block: 12px; } .all { padding-block: 40px; }
+    #live { padding-bottom: 0; }
+    .order > p:not(.fine, .more-link) { margin-top: 6px; font-size: 16px; line-height: 1.4; } .ask { gap: 10px; margin-top: 40px; } .team { width: min(100%, 48svh); margin: 0 auto; aspect-ratio: 3 / 1.2; }
+    .ask .tv { justify-self: center; width: min(100vw, (100svh - 58px - 452px) * 1.777); margin: 0 calc(-1 * var(--pad)); }
+    .sorts { gap: 10px 8px; margin: 16px auto 0; } .sorts li { column-gap: 7px; } .sorts svg { grid-row: 1; width: 32px; height: 32px; padding: 7px; border-radius: 10px; } .sorts b { align-self: center; font-size: min(3.6vw, 15px); line-height: 1.15; } .sorts span { display: none; }
+    .order .fine { margin-top: 12px; font-size: 13.5px; line-height: 1.35; } .order .more-link { margin-top: 6px; font-size: 15px; }
+    .specs, .more .specs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; margin-top: 20px; } dt { font-size: 17px; line-height: 1.2; } dd { font-size: 15px; line-height: 1.4; margin-top: 4px; } .guide .lead { margin-top: 8px; font-size: 18px; }
+    #real-app .specs { grid-template-columns: minmax(0, 1fr); gap: 12px; } #real-app .faq { margin-top: 12px; } .wideP, .part h2 + p, .guide h3 + p { margin-top: 8px; font-size: 16px; line-height: 1.4; }
+    .intro { gap: 8px; } .intro p, .feature p { font-size: 16px; line-height: 1.4; } .demo { margin: 14px calc(8px - var(--pad)) 0; padding: 14px; border-radius: 22px; } .demo .button { min-height: 50px; } .controls { gap: 10px; } .chips { gap: 8px; width: 100%; } .chips button { min-height: 44px; font-size: 16px; }
+    #wave { height: clamp(76px, 100svh - 590px, 240px); margin-top: 12px; } .scene { margin-top: 4px; font-size: 13.5px; } .demo .fine { min-height: 2.8em; margin-top: 8px; font-size: 14px; line-height: 1.4; } .more-link { margin-top: 10px; font-size: 15px; }
+    .feature { gap: 16px; } .feature .tv { justify-self: center; width: min(100%, (100svh - 500px) * 1.777); } .feature p { margin-top: 6px; } .feature ul { margin-top: 8px; } .feature ul li { padding: 5px 0; font-size: 15px; line-height: 1.32; }
+    .shot { width: min(74%, 320px); height: clamp(150px, 100svh - 58px - 400px, 460px); overflow: hidden; padding: 7px 7px 0; border-radius: 30px 30px 0 0; } .shot img { border-radius: 24px 24px 0 0; }
+    /* Steps go by sideways, with the next one peeking in. */
+    .part { margin-top: 12px; } .part .steps { display: flex; gap: 12px; margin: 14px calc(-1 * var(--pad)) 0; padding: 0 var(--pad) 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; } .steps::-webkit-scrollbar { display: none; }
+    .part .steps li { flex: none; width: min(80vw, (100svh - 350px) * 1.15); } .steps h4 { margin-top: 10px; font-size: 18px; } .steps p { margin-top: 4px; font-size: 15px; line-height: 1.4; } .part .fine { margin-top: 10px; font-size: 14px; line-height: 1.4; }
+    .faq { margin-top: 14px; } .faq summary { padding: 11px 0; font-size: 17px; } .faq p { padding-bottom: 14px; font-size: 16px; }
+    .band { padding-block: 28px; } .band .actions { margin-top: 22px; gap: 10px; } .band p { font-size: 17px; } .band .fine { margin-top: 8px; }
+    footer { padding-block: 20px; gap: 7px; font-size: 12.5px; line-height: 1.42; }
+  }
+  @media (max-width: 760px) and (max-height: 719px) { .order .fine { display: none; } }
+
+  /* The player: a progress line with its own buttons under it. */
+  #best .bar { grid-template-columns: repeat(7, 1fr); } #best .bar button svg { display: block; width: 28px; height: 28px; margin: 0 auto 4px; } #best .bar [aria-current=true] svg { color: var(--mint); } #best.blur::before { opacity: .6; }
+  .said .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; max-width: none; } .said .tags li { padding: 7px 14px; border: 0; border-radius: 99px; background: rgb(255 255 255 / .12); color: #fff; font-size: clamp(14px, 1.15vw, 17px); font-weight: 600; line-height: 1.3; }
+  .all12 { margin-top: clamp(24px, 5svh, 56px); }
+  @media (min-width: 761px) { #best h2 { font-size: clamp(28px, 3vw, 48px); } #best .reel { --rest: 312px; column-gap: clamp(28px, 4vw, 64px); } .all12 { grid-template-columns: repeat(4, 1fr); gap: clamp(22px, 5svh, 48px) 28px; margin-inline: 0; max-width: none; } .all12 svg { width: 60px; height: 60px; padding: 15px; border-radius: 19px; } .all12 b { font-size: 20px; } .all12 span { font-size: 16px; } }
+  @media (min-width: 761px) and (max-width: 1080px) { .all12 { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 760px) {
+    #best .one { --reel: clamp(320px, 100svh - 274px, 600px); } #best h2 { font-size: min(5.9vw, 40px); } #best .under { display: none; } #best .hold { right: auto; left: calc(12px - var(--pad)); }
+    #best .said { right: var(--pad); } #best .said h3 { font-size: clamp(21px, 6.2vw, 34px); } #best .said p { font-size: 15.5px; max-width: none; } .said .tags { gap: 6px; margin-top: 10px; } .said .tags li { padding: 4px 11px; font-size: 13.5px; }
+    #best .bar { margin: 0 -8px; } #best .bar button { padding: 32px 0 4px; font-size: clamp(10.5px, 3vw, 13.5px); } #best .bar button svg { width: 24px; height: 24px; }
+    .all12 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; } .all12 li { column-gap: 10px; } .all12 svg { grid-row: 1 / 3; width: 42px; height: 42px; padding: 10px; border-radius: 13px; } .all12 b { align-self: end; font-size: 15.5px; } .all12 span { display: block; font-size: 13.5px; line-height: 1.25; }
+  }
+  @media (max-width: 760px) and (max-height: 719px) { #best .reel .tv { width: 80vw; margin: 0 auto; border-radius: 10px; } #best .said { top: calc(45vw + 12px); } #best .said h3 { font-size: 5.4vw; } #best .said p { margin-top: 4px; font-size: 15px; } #best .said .tags { margin-top: 8px; } .all12 { gap: 9px 8px; } .all12 svg { width: 36px; height: 36px; padding: 8px; } .all12 b { font-size: 14.5px; } .all12 span { font-size: 12.5px; } #around { padding-block: 14px; } }
+
+  /* The legend: a title card. The logo in the dark, the name as wide as it goes, a slow light passing over it, and the line under it. */
+  .legend { position: relative; isolation: isolate; overflow: hidden; min-height: calc(100svh - 62px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 16px var(--pad); text-align: center; background: #000; }
+  #embers { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
+  .legend .actions { justify-content: center; margin-top: clamp(40px, 8.5svh, 88px); } .legend .fine { min-height: 1.5em; margin-top: 10px; }
+  .legend img { width: min(62vw, 38svh); height: auto; animation: float 9s ease-in-out infinite; }
+  .legend .name { margin-top: 6px; font-size: clamp(26px, 2.6vw, 38px); font-weight: 800; line-height: 1.2; letter-spacing: -.04em; }
+  .legend .verse { margin-top: clamp(10px, 2.4svh, 30px); font-size: clamp(19px, min(2.700vw, 4.600svh), 46px); font-weight: 700; line-height: 1.32; letter-spacing: -.015em; text-wrap: initial; color: var(--soft); }
+  .verse b { color: #fff; font-weight: 800; } .verse span { transition: opacity 1.1s, transform 1.1s cubic-bezier(.2, .7, .2, 1); display: inline-block; } .verse span:last-child b { color: var(--mint); }
+  .legend.wait .verse span { opacity: 0; transform: translateY(18px); } .verse span:nth-of-type(2) { transition-delay: .35s; } .verse span:nth-of-type(3) { transition-delay: .7s; } .verse span:nth-of-type(4) { transition-delay: 1.05s; }
+  /* The buttons rise in after the words; then a light runs over Download now and then. */
+  .legend .actions > * { transition: opacity .8s, translate .9s cubic-bezier(.2, 1.3, .4, 1), scale .25s, filter .15s; transition-delay: 1.6s, 1.6s, 0s, 0s; } .legend .actions > :nth-child(2) { transition-delay: 1.8s, 1.8s, 0s, 0s; } .legend .actions > :nth-child(3) { transition-delay: 2s, 2s, 0s, 0s; }
+  .legend.wait .actions > * { opacity: 0; translate: 0 34px; } .legend .actions > :hover { scale: 1.04; } .legend .actions > :active { scale: .97; }
+  .legend .button[data-apk] { position: relative; overflow: hidden; animation: breathe 3.6s ease-in-out infinite; } .legend .button[data-apk]::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / .5) 50%, transparent 58%); transform: translateX(-100%); animation: shine 3.6s ease-in-out infinite; }
+  @keyframes breathe { 50% { box-shadow: 0 0 34px rgb(53 199 142 / .55); } } @keyframes shine { 0%, 45% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }
+  .legend.wait .verse span, .legend.wait .actions > * { transition: none; }
+  .band h2 { max-width: 24ch; margin: 0 auto; }
+  @media (max-width: 760px) { .legend { min-height: calc(100svh - 58px); } .legend .verse { font-size: min(5.500vw, 4svh, 30px); } .legend .verse span { display: block; } .legend .verse br { display: none; } .legend img { width: clamp(100px, 100svh - 500px, 74vw); } .legend .verse { margin-top: 6px; } .legend .actions { gap: 10px; margin-top: clamp(30px, 6svh, 56px); } .legend .button { min-height: 52px; } .legend .plain { padding: 6px 0; } .legend .fine { margin-top: 0; min-height: 0; } }
+  @media (prefers-reduced-motion: reduce) { .legend img, .legend .button[data-apk], .legend .button[data-apk]::after { animation: none; } }
+  main [tabindex="-1"]:focus { outline: none; }
 </style>
 </head>
 <body>
@@ -213,8 +375,7 @@
         <a class="button" id="download" data-to="releases/latest" href="#install">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg>
           <span>Download APK</span></a>
-        <a class="plain" href="#watch">See it in action</a>
-        <a class="plain" href="#install">How to install</a>
+        <span class="both"><a class="plain" href="#watch">See it in action</a> <a class="plain" href="#install">How to install</a></span>
       </div>
       <p class="fine">Free, for Android phones and Android TV</p>
       <noscript><p class="fine">Turn on JavaScript for the download button, or open Releases in our GitHub repository.</p></noscript>
@@ -223,33 +384,85 @@
   </section>
 
   <section class="stage shelf" id="watch">
+    <div class="stay"><div class="one">
     <h2>Movie night starts here</h2>
-    <p>Movies, TV series and live channels, on posters you can browse. Not folders.</p>
-    <div class="chips solid" role="group" aria-label="What to show" id="steps">
-      <button type="button" aria-pressed="true" data-say="Open the app and there's something to watch. Flick through movies and shows, or search with your voice.">Browse</button><button type="button" aria-pressed="false" data-say="Read what it's about, save it for later, or see more like it.">Choose</button><button type="button" aria-pressed="false" data-say="Press Play. Your add-ons find somewhere to play it, and it starts.">Watch</button><button type="button" aria-pressed="false" data-say="Or see what's on right now: your teams, your shows, news and films.">Live TV</button>
+    <p class="under">Movies, TV series and live channels, on posters you can browse. Not folders.</p>
+    <div class="duo reel">
+      <div class="tv"><div class="turn" data-as="0 1 2 2 3 4"><img src="assets/tv-home.webp" alt="FlickMaster's Home on a TV: a featured film with a Watch button, above a row of film posters" width="1280" height="720" class="now"><img src="assets/tv-details.webp" alt="A film on a TV: its picture, story and a Play button" width="1280" height="720" loading="lazy"><img src="assets/tv-player.webp" alt="A film playing on a TV, with the controls over it" width="1280" height="720" loading="lazy"><img src="assets/tv-live.webp" alt="Live TV on a TV: cards with the games and films that are on now" width="1280" height="720" loading="lazy"><img src="assets/tv-guide.webp" alt="The TV guide: channels, and what is on now and next" width="1280" height="720" loading="lazy"></div></div>
+      <div class="phone"><div class="turn" data-as="0 1 1 3 2 2"><img src="assets/phone-home.webp" alt="Home on a phone" width="540" height="1171" class="now" loading="lazy"><img src="assets/phone-details.webp" alt="The same film on a phone" width="540" height="1171" loading="lazy"><img src="assets/phone-live.webp" alt="Live TV on a phone" width="540" height="1171" loading="lazy"><img src="assets/phone-remote.webp" alt="The phone as a remote for the film on the TV: its picture, a seek bar, pause and skip buttons" width="540" height="1171" loading="lazy"></div></div>
+      <div class="said" aria-live="off"><h3>Browse</h3><p>Open the app and there's something to watch. Flick through movies and shows, or search with your voice.</p></div>
     </div>
-    <div class="duo">
-      <div class="tv"><div class="turn"><img src="assets/tv-home.webp" alt="FlickMaster's Home on a TV: a featured film with a Watch button, above a row of film posters" width="1280" height="720" class="now"><img src="assets/tv-details.webp" alt="A film on a TV: its picture, story and a Play button" width="1280" height="720" loading="lazy"><img src="assets/tv-player.webp" alt="A film playing on a TV, with the controls over it" width="1280" height="720" loading="lazy"><img src="assets/tv-live.webp" alt="Live TV on a TV: cards with the games and films that are on now" width="1280" height="720" loading="lazy"></div></div>
-      <div class="phone"><div class="turn" data-as="0 1 1 2"><img src="assets/phone-home.webp" alt="Home on a phone" width="540" height="1171" class="now" loading="lazy"><img src="assets/phone-details.webp" alt="The same film on a phone" width="540" height="1171" loading="lazy"><img src="assets/phone-live.webp" alt="Live TV on a phone" width="540" height="1171" loading="lazy"></div></div>
+    <div class="player">
+      <button type="button" class="hold" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="ii" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="go" d="M8 4.500v15l12-7.500z"/></svg></button>
+      <div class="bar stops" role="group" aria-label="Chapters"><i class="track" aria-hidden="true"><i class="fill"></i></i><i class="knob" aria-hidden="true"></i>
+        <button type="button" aria-current="true" data-say="Open the app and there's something to watch. Flick through movies and shows, or search with your voice.">Browse</button>
+        <button type="button" aria-current="false" data-say="Read what it's about, save it for later, or see more like it.">Choose</button>
+        <button type="button" aria-current="false" data-say="Press Play. Your add-ons find somewhere to play it, and it starts.">Watch</button>
+        <button type="button" aria-current="false" data-say="Started on your phone? Tap To TV. It carries on from the same second, with your phone as the remote.">To TV</button>
+        <button type="button" aria-current="false" data-say="Your teams, your shows, the news and films, on cards that show what's on right now.">Live TV</button>
+        <button type="button" aria-current="false" data-say="See what's on next on your channels, and pick something for later.">Guide</button>
+      </div>
     </div>
-    <p class="said" id="said" aria-live="off">Open the app and there's something to watch. Flick through movies and shows, or search with your voice.</p>
-    <dl class="specs four" style="text-align:left">
-      <div><dt>Movies</dt><dd>Browse, search and keep a watchlist. Pick up where you stopped.</dd></div>
-      <div><dt>TV series</dt><dd>Seasons and episodes in order, with your place kept in each show.</dd></div>
-      <div><dt>Documentaries</dt><dd>Clear voice brings the narrator forward over music and effects.</dd></div>
-      <div><dt>Your own files too</dt><dd>MKV, MP4, AVI, MOV, WebM and more, from the device, a USB drive or your Jellyfin server.</dd></div>
-    </dl>
+    </div></div>
+  </section>
+  <section class="all" id="everything">
+    <h2>Everything in one place</h2>
+    <div class="rows">
+      <ul class="row"><li><img src="assets/card-movies.webp" alt="" width="640" height="360" loading="lazy"><h3>Movies</h3><p>Browse, search and keep a watchlist</p></li><li class=tiled><h3>TV series</h3><p>Your place kept in every show</p></li><li><img src="assets/card-docs.webp" alt="" width="640" height="360" loading="lazy"><h3>Documentaries</h3><p>Clear voice brings the narrator forward</p></li><li><img src="assets/card-cartoons.webp" alt="" width="640" height="360" loading="lazy"><h3>Cartoons</h3><p>For the kids, with the rest behind a PIN</p></li><li><img src="assets/card-classics.webp" alt="" width="640" height="360" loading="lazy"><h3>Film classics</h3><p>Free, from the first day</p></li></ul>
+      <ul class="row back"><li><img src="assets/card-files.webp" alt="" width="640" height="360" loading="lazy"><h3>Your own files</h3><p>MKV, MP4, AVI, MOV, WebM and more</p></li><li class=tiled><h3>Live TV</h3><p>Your channels, with a full guide</p></li><li><img src="assets/card-usb.webp" alt="" width="640" height="360" loading="lazy"><h3>USB drives</h3><p>Plug it in and press Play</p></li><li class=tiled><h3>Your playlists</h3><p>M3U, by link or by file</p></li><li><img src="assets/card-server.webp" alt="" width="640" height="360" loading="lazy"><h3>Your Jellyfin server</h3><p>All of it, on every screen</p></li></ul>
+    </div>
   </section>
 
-  <section class="guide" id="best">
-    <h2>The best streaming, IPTV, local file and add-on player in the world</h2>
-    <p class="lead">Four players. One app. Nothing else comes close.</p>
-    <dl class="specs four">
-      <div><dt>Streaming player</dt><dd>Press Play. If one source fails, it tries the next.</dd></div>
-      <div><dt>IPTV player</dt><dd>Add your M3U playlist and get your channels with a full TV guide.</dd></div>
-      <div><dt>Local file player</dt><dd>MKV, MP4, AVI and more, from your device, USB drive or Jellyfin.</dd></div>
-      <div><dt>Add-on player</dt><dd>Install on your phone, send to your TV, share with friends.</dd></div>
-    </dl>
+  <section class="stage blur" id="live" style="--film:url(assets/blur-meadow.webp)">
+    <div class="stay"><div class="one">
+      <h2>Your IPTV, without the endless list</h2>
+      <p class="under">Live TV opens on what's on now: your teams, your shows, sport and news. Pick a card and watch.</p>
+      <div class="duo reel">
+        <div class="tv"><div class="turn"><img src="assets/tv-ch-nature.webp" alt="Rivers of the North on Kingfisher Nature, live on a TV" width="1280" height="720" class="now" loading="lazy"><img src="assets/tv-ch-cinema.webp" alt="Tears of Steel on Cinema One, live on a TV" width="1280" height="720" loading="lazy"><img src="assets/tv-ch-kids.webp" alt="Caminandes on Little Lions, live on a TV" width="1280" height="720" loading="lazy"><img src="assets/tv-ch-cartoon.webp" alt="Big Buck Bunny on Cartoon Corner, live on a TV" width="1280" height="720" loading="lazy"><img src="assets/tv-ch-short.webp" alt="Elephants Dream on Short Film Club, live on a TV" width="1280" height="720" loading="lazy"><img src="assets/tv-ch-fantasy.webp" alt="Sintel on Fantasy Hour, live on a TV" width="1280" height="720" loading="lazy"></div></div>
+        <div class="phone"><div class="turn"><img src="assets/phone-ch-nature.webp" alt="Kingfisher Nature on a phone, above the list of channels" width="540" height="1171" class="now" loading="lazy"><img src="assets/phone-ch-cinema.webp" alt="Cinema One on a phone, above the list of channels" width="540" height="1171" loading="lazy"><img src="assets/phone-ch-kids.webp" alt="Little Lions on a phone, above the list of channels" width="540" height="1171" loading="lazy"><img src="assets/phone-ch-cartoon.webp" alt="Cartoon Corner on a phone, above the list of channels" width="540" height="1171" loading="lazy"><img src="assets/phone-ch-short.webp" alt="Short Film Club on a phone, above the list of channels" width="540" height="1171" loading="lazy"><img src="assets/phone-ch-fantasy.webp" alt="Fantasy Hour on a phone, above the list of channels" width="540" height="1171" loading="lazy"></div></div>
+        <div class="said" aria-live="off"><h3>Bring your own channels</h3><p>An M3U playlist, by link or file. Type the link on your phone and it shows up on your TV.</p></div>
+      </div>
+      <div class="player"><button type="button" class="hold" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="ii" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="go" d="M8 4.500v15l12-7.500z"/></svg></button>
+        <div class="dial"><div class="tape stops" role="group" aria-label="Channels">
+          <button type="button" aria-current="true" data-head="Bring your own channels" data-say="An M3U playlist, by link or file. Type the link on your phone and it shows up on your TV."><b>1</b><span>Kingfisher Nature</span><small>Rivers of the North</small></button>
+          <button type="button" aria-current="false" data-head="A real TV guide" data-say="What's on now and later, channel by channel. Works with XMLTV guides."><b>2</b><span>Cinema One</span><small>Tears of Steel</small></button>
+          <button type="button" aria-current="false" data-head="Never miss the game" data-say="Follow a team or a show. With the app open, it reminds you, or switches channel when it starts."><b>3</b><span>Little Lions</span><small>Caminandes</small></button>
+          <button type="button" aria-current="false" data-head="Only the channels you want" data-say="Pick by group, language or country, then keep favourites and collections of your own."><b>4</b><span>Cartoon Corner</span><small>Big Buck Bunny</small></button>
+          <button type="button" aria-current="false" data-head="Made for the remote" data-say="Change channel with CH+ and CH-, or slide the guide up while you keep watching."><b>5</b><span>Short Film Club</span><small>Elephants Dream</small></button>
+          <button type="button" aria-current="false" data-head="The same sound and picture" data-say="Clear voice, zoom and the picture modes work on live channels too."><b>6</b><span>Fantasy Hour</span><small>Sintel</small></button>
+        </div><i class="needle" aria-hidden="true"><b>Live</b></i></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="everywhere" id="add-ons">
+    <canvas id="crowd" aria-hidden="true"></canvas>
+    <h2><span class="n">Add-ons,</span> <span class="n">add-ons</span> everywhere</h2>
+    <p>They bring in your content and make FlickMaster work the way you want. Movies, channels, subtitles, ratings: add as many as you like.</p>
+  </section>
+
+  <!-- What add-ons do, played out: they're asked for the film one after the other, in your order. -->
+  <section class="order" id="order">
+    <h2>Add-ons, in your order</h2>
+    <p>Press Play, and they're asked one by one until someone has it. Tap one to put it first.</p>
+    <div class="ask">
+      <div class="team" role="group" aria-label="Who is asked first">
+        <button type="button" class="buddy" data-look="3"><canvas width="340" height="340" aria-hidden="true"></canvas><i class="eyes" aria-hidden="true"></i><em aria-hidden="true"></em><b>My server</b></button>
+        <button type="button" class="buddy" data-look="1"><canvas width="340" height="340" aria-hidden="true"></canvas><i class="eyes" aria-hidden="true"></i><em aria-hidden="true"></em><b>Internet Archive</b></button>
+        <button type="button" class="buddy" data-look="2" data-has><canvas width="340" height="340" aria-hidden="true"></canvas><i class="eyes" aria-hidden="true"></i><em aria-hidden="true"></em><b>Open Movies</b></button>
+      </div>
+      <div class="tv"><div class="screen"><img src="assets/tv-player.webp" alt="The film playing on the TV, from the first add-on that has it" width="1280" height="720" loading="lazy"><span aria-hidden="true"></span></div></div>
+    </div>
+    <ul class="sorts">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 12h7v8h-7zM4 16h7v4H4z"/></svg><b>Catalogue</b><span>What to browse</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg><b>Video</b><span>Where it plays</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM7 11h4M13 11h4M7 15h7"/></svg><b>Subtitles</b><span>In your languages</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500l2.600 5.500 6 .8-4.400 4.200 1.100 6-5.300-2.900L6.700 20l1.100-6-4.400-4.200 6-.8z"/></svg><b>Ratings</b><span>What others think</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg><b>Parents guide</b><span>Before the kids watch</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 7.800v.01"/></svg><b>Title info</b><span>Plot, cast, episodes</span></li>
+    </ul>
+    <p class="fine">Already in the app: free films, subtitles, public channels, a TV guide and your own Jellyfin server.</p>
+    <p class="more-link"><a href="add-ons.html">Want to make one? Read the add-on guide</a></p>
   </section>
 
   <section class="feature wide">
@@ -260,30 +473,35 @@
     </div>
   </section>
 
-  <section class="guide blur" id="live" style="--film:url(assets/blur-meadow.webp)">
-    <div class="intro">
-      <h2>Your IPTV, without the endless list</h2>
-      <p>Live TV opens on what's on now: your teams, your shows, sport and news. Pick a card and watch.</p>
-    </div>
-    <div class="duo">
-      <div class="tv"><img src="assets/tv-guide.webp" alt="The TV guide over a film that keeps playing" width="1280" height="720" loading="lazy"></div>
-      <div class="phone"><img src="assets/phone-live.webp" alt="Live TV on a phone: games and films that are on now" width="540" height="1171" loading="lazy"></div>
-    </div>
-    <dl class="specs">
-      <div><dt>Bring your own channels</dt><dd>An M3U playlist by link or file, or a single channel. Type the link on your phone and it shows up on your TV.</dd></div>
-      <div><dt>A real TV guide</dt><dd>See what's on now and later, channel by channel. Works with XMLTV guides.</dd></div>
-      <div><dt>Never miss the game</dt><dd>Follow a team or show. With the app open, get a reminder, or have it switch channel when it starts.</dd></div>
-      <div><dt>Only the channels you want</dt><dd>Choose by group, language or country, then keep favourites and collections of your own.</dd></div>
-      <div><dt>Made for the remote</dt><dd>Change channel with CH+ and CH-, or slide the guide up while you keep watching.</dd></div>
-      <div><dt>The same sound and picture</dt><dd>Clear voice, zoom and the picture modes work on live channels too.</dd></div>
-    </dl>
-    <p class="fine">The included Public Channels add-on reads the list kept by the iptv-org project. Those channels are run by others, and some work only in certain countries. Use playlists and add-ons you have the right to watch.</p>
-  </section>
-
-  <section class="band shelf">
+  <section class="pull" id="get">
+    <canvas id="pull" aria-hidden="true"></canvas>
+    <img src="assets/logo-glitter.svg" alt="" width="400" height="400" loading="lazy">
     <h2>Pick something for tonight</h2>
     <p>One app for your phone and your TV. Free, and ready in a couple of minutes.</p>
     <div class="actions"><a class="button" data-apk data-to="releases/latest" href="#install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span data-version>Download APK</span></a><a class="plain" href="#install">How to install</a></div>
+  </section>
+
+  <!-- The player, with its own buttons as chapters. -->
+  <section class="stage blur" id="best" style="--film:url(assets/blur-cosmos.webp)">
+    <div class="stay"><div class="one">
+      <h2>The best streaming, IPTV, local file and <span class="n">add-on</span> player in the world</h2>
+      <p class="under">Four players. One app. Nothing else comes close.</p>
+      <div class="duo reel">
+        <div class="tv"><div class="turn"><img src="assets/tv-sound.webp" alt="On a TV: sound profiles, voice boost and Tame loud moments, open beside the video" width="1280" height="720" class=now loading="lazy"><img src="assets/tv-picture.webp" alt="On a TV: picture mode, fit and aspect ratio, open beside the video" width="1280" height="720" loading="lazy"><img src="assets/tv-subs.webp" alt="On a TV: subtitle settings with a live preview, open beside the video" width="1280" height="720" loading="lazy"><img src="assets/tv-timing.webp" alt="On a TV: the sound as a wave, with the subtitle lines under it to slide into place" width="1280" height="720" loading="lazy"><img src="assets/tv-sources.webp" alt="On a TV: the places a film can play from, with quality and add-on" width="1280" height="720" loading="lazy"><img src="assets/tv-speed.webp" alt="On a TV: speeds from half to double, with 1.25 picked" width="1280" height="720" loading="lazy"><img src="assets/tv-buffer.webp" alt="On a TV: next episode and resume settings, open beside the video" width="1280" height="720" loading="lazy"></div></div>
+        <div class="said" aria-live="off"><h3>Shape the sound as you watch</h3><p>Nudge a slider with the remote and hear it straight away.</p><ul class="tags"><li>Clear voice</li><li>Night</li><li>Max dialogue</li><li>10-band equalizer</li><li>Volume boost</li><li>Surround passthrough</li></ul></div>
+      </div>
+      <div class="player"><button type="button" class="hold" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="ii" d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z"/><path class="go" d="M8 4.500v15l12-7.500z"/></svg></button>
+        <div class="bar stops" role="group" aria-label="The player's buttons"><i class="track" aria-hidden="true"><i class="fill"></i></i><i class="knob" aria-hidden="true"></i>
+          <button type="button" aria-current="true" data-head="Shape the sound as you watch" data-say="Nudge a slider with the remote and hear it straight away." data-tags="Clear voice|Night|Max dialogue|10-band equalizer|Volume boost|Surround passthrough"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14v5M10 9v10M15 4v15M20 11v8"/></svg>Sound</button>
+          <button type="button" aria-current="false" data-head="Tune the picture like a good TV" data-say="Start from Standard, Vivid or Cinema, then make it yours." data-tags="Brightness &amp; contrast|Colour &amp; warmth|Sharpness|Fit, fill or stretch|Rotate &amp; level|Zoom up to 10×"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3z M6 16l4-5 3 3.500 2-2 3 3.500"/></svg>Picture</button>
+          <button type="button" aria-current="false" data-head="Subtitles you can actually read" data-say="See every change in a live preview. None in the video? They're found in your language." data-tags="Size, font &amp; colour|Outline or shadow|Dark or solid box|Higher or lower"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z M10 10.500a2 2 0 1 0 0 3M16 10.500a2 2 0 1 0 0 3"/></svg>Subtitles</button>
+          <button type="button" aria-current="false" data-head="Words that land on the voices" data-say="Subtitles early or late? See the sound as a wave and slide the words until they match." data-tags="Hold until you hear it|Nudge sooner or later|Fix the speed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2M21 12h.01"/></svg>Timing</button>
+          <button type="button" aria-current="false" data-head="Switch source, keep your place" data-say="If one source fails, the next is tried by itself. Or pick your own, mid-film." data-tags="Best for your connection|Highest quality limit|Your favourite first|2K &amp; 4K unlock with one ad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Sources</button>
+          <button type="button" aria-current="false" data-head="Faster or slower, same voices" data-say="From half speed to double, and voices keep their pitch." data-tags="0.5× to 2×|Your own skip step|Double-tap to skip|Swipe for volume &amp; brightness"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.600 18.500a9 9 0 1 1 12.800 0 M12 13l3.600-4.400 M11.200 13a.8 .8 0 1 0 1.600 0a.8 .8 0 1 0-1.600 0"/></svg>Speed</button>
+          <button type="button" aria-current="false" data-head="Ready for slow internet" data-say="Load further ahead, and a patchy connection pauses less." data-tags="Resume instantly|Next episode by itself|Keeps what's loaded|Start over or carry on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h9M17 6h3M13 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M4 12h2M10 12h10M6 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M4 18h9M17 18h3M13 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></svg>Playback</button>
+        </div>
+      </div>
+    </div></div>
   </section>
 
   <section class="sound" id="sound">
@@ -303,6 +521,10 @@
       <p class="fine" aria-live="polite">Press play, then switch profiles while it runs. This is the app's real sound, not an imitation.</p>
     </div>
     <p class="more-link"><a href="quiet-dialogue.html">Why is dialogue so quiet and action so loud?</a></p>
+  </section>
+
+  <section class="more" id="sound-more">
+    <h2>Make the sound yours</h2>
     <dl class="specs">
       <div><dt>Fine-tune the compressor</dt><dd>Threshold, ratio, make-up gain and ceiling, or one simple slider.</dd></div>
       <div><dt>Mix the channels</dt><dd>Separate levels for voices, surround and bass. Save your own profiles.</dd></div>
@@ -313,42 +535,22 @@
     </dl>
   </section>
 
-  <section class="feature wide blur" style="--film:url(assets/blur-forest.webp)">
-    <div class="tv"><img src="assets/tv-sound.webp" alt="On a TV: sound profiles, voice boost and Tame loud moments, open beside the video" width="1280" height="720" loading="lazy"></div>
-    <div>
-      <h2>All from the sofa</h2>
-      <p>The controls open beside the film. Nudge a slider with the remote and hear it straight away.</p>
-    </div>
-  </section>
-
-  <section class="feature wide flip blur" style="--film:url(assets/blur-cosmos.webp)">
-    <div class="tv"><img src="assets/tv-picture.webp" alt="On a TV: picture fit, aspect ratio and rotation, open beside the video" width="1280" height="720" loading="lazy"></div>
-    <div>
-      <h2>Tune the picture like a good TV</h2>
-      <p>Start from Standard, Vivid or Cinema, then make it yours.</p>
-      <ul>
-        <li>Brightness, contrast, saturation, warmth, tint and sharpness</li>
-        <li>Fit, fill or stretch, with 16:9, 4:3, 21:9 and 2.35:1</li>
-        <li>Rotate by quarter turns, or level a tilted video by the degree</li>
-        <li>Zoom up to 10×, or pinch into any part while it plays</li>
-        <li>Set the highest quality to play, and which source goes first</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="feature">
-    <div class="shot"><img src="assets/subtitles.webp" alt="Subtitle settings with a live preview, text colour, font, size, edge and background" width="720" height="1130" loading="lazy"></div>
-    <div>
-      <h2>Subtitles you can actually read</h2>
-      <p>See every change in a live preview before you press Play.</p>
-      <ul>
-        <li>Text colour, font and four sizes</li>
-        <li>Outline or shadow, with a dark or solid box behind</li>
-        <li>Place them higher or lower on the picture</li>
-        <li>Shift the timing when they run early or late</li>
-        <li>Found in your language when a video has none</li>
-      </ul>
-    </div>
+  <section class="more" id="around">
+    <h2>And everything around it</h2>
+    <ul class="sorts all12">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h6l2 2h10v10H3z"/></svg><b>Your own files</b><span>Phone, TV or USB drive</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M11 18h2"/></svg><b>Phone as remote</b><span>Send it to the TV, keep control</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M4 12h10M4 18h6M15 14l6 3.500-6 3.500z"/></svg><b>Up next</b><span>Queue films one after another</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h7M17 14v7M13.500 17.500h7"/></svg><b>Playlists</b><span>And My list, for later</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4z M9 5v14M15 5v14"/></svg><b>Chapters</b><span>Jump straight to the scene</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0 M12 8v4l3 2"/></svg><b>Continue watching</b><span>Right where you stopped</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9a10 10 0 0 1 14 0M8 12.500a6 6 0 0 1 8 0M12 17h.01"/></svg><b>Wi-Fi sync</b><span>History, lists and add-ons</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11h10a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Parental controls</b><span>Behind a PIN, or hidden</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg><b>Reviews</b><span>Read them beside the film</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0 M4 12h16M12 4c2.500 2.500 2.500 13.500 0 16M12 4c-2.500 2.500-2.500 13.500 0 16"/></svg><b>Your languages</b><span>Sound and subtitles, picked for you</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0 M9 10h.01M15 10h.01M9 15c1.500 1 4.500 1 6 0"/></svg><b>Your look</b><span>Accent colours and true black</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v6H4zM4 13h16v6H4zM7 8h.01M7 16h.01"/></svg><b>Your own server</b><span>Jellyfin, on every screen</span></li>
+    </ul>
   </section>
 
   <section class="guide" id="install">
@@ -361,8 +563,11 @@
         <li><div class="pic"><svg viewBox="0 0 300 210" aria-hidden="true" focusable="false"><rect x="58" y="14" width="184" height="240" rx="26" class="shell"/><rect x="65" y="21" width="170" height="240" rx="20" class="screen"/><rect x="130" y="27" width="40" height="5" rx="2.5" class="chip"/><rect x="74" y="52" width="152" height="138" rx="18" class="card"/><image href="assets/logo.svg" x="84" y="62" width="34" height="34"/><text x="124" y="84" class="t" text-anchor="start" font-size="13" font-weight="700">FlickMaster</text><text x="86" y="116" class="s" text-anchor="start" font-size="12" font-weight="500">Do you want to</text><text x="86" y="132" class="s" text-anchor="start" font-size="12" font-weight="500">install this app?</text><text x="112" y="172" class="s" text-anchor="middle" font-size="12" font-weight="700">Cancel</text><rect x="150" y="152" width="64" height="32" rx="16.0" class="go"/><text x="182.0" y="172.2" class="w" text-anchor="middle" font-size="12" font-weight="700">Install</text><rect x="146.5" y="148.5" width="71" height="39" rx="19.5" class="ring"/></svg></div><h4>Install</h4><p>Tap <b>Install</b>, then open FlickMaster.</p></li>
       </ol>
     </div>
-    <div class="part" id="tv">
-      <h3>Then send it to your TV</h3>
+  </section>
+
+  <section class="guide" id="tv">
+    <div class="part">
+      <h2>Then send it to your TV</h2>
       <p>No USB stick and no typing addresses with a remote. A free app called Send files to TV passes the file across your Wi-Fi.</p>
       <ol class="steps of4">
         <li><div class="pic"><svg viewBox="0 0 300 210" aria-hidden="true" focusable="false"><rect x="10" y="34" width="186" height="112" rx="10" class="shell"/><rect x="15" y="39" width="176" height="102" rx="6" class="screen"/><rect x="68" y="152" width="70" height="5" rx="2.5" class="shell"/><rect x="98" y="146" width="10" height="8" rx="0" class="shell"/><g transform="translate(83 56)"><rect x="0" y="0" width="40" height="40" rx="9.6" class="tile"/><g transform="translate(20.0 20.0) scale(1.5384615384615385)"><path d="M0 6V-6M-5-1 0-6 5-1" class="line"/></g></g><text x="103" y="116" class="t" text-anchor="middle" font-size="12" font-weight="700">Send files to TV</text><rect x="206" y="48" width="84" height="168" rx="16" class="shell"/><rect x="211" y="53" width="74" height="168" rx="12" class="screen"/><g transform="translate(231 76)"><rect x="0" y="0" width="34" height="34" rx="8.16" class="tile"/><g transform="translate(17.0 17.0) scale(1.3076923076923077)"><path d="M0 6V-6M-5-1 0-6 5-1" class="line"/></g></g><text x="248" y="130" class="t" text-anchor="middle" font-size="11" font-weight="700">Send files</text><text x="248" y="144" class="t" text-anchor="middle" font-size="11" font-weight="700">to TV</text><rect x="220" y="158" width="56" height="26" rx="13.0" class="go"/><text x="248.0" y="175.2" class="w" text-anchor="middle" font-size="11" font-weight="700">Install</text></svg></div><h4>Get Send files to TV</h4><p>Install <a href="https://play.google.com/store/apps/details?id=com.yablio.sendfilestotv" target="_blank" rel="noopener">Send files to TV</a> from the Play Store on both your phone and your TV.</p></li>
@@ -371,35 +576,6 @@
         <li><div class="pic"><svg viewBox="0 0 300 210" aria-hidden="true" focusable="false"><rect x="14" y="20" width="272" height="160" rx="12" class="shell"/><rect x="20" y="26" width="260" height="148" rx="7" class="screen"/><rect x="100" y="192" width="100" height="5" rx="2.5" class="shell"/><rect x="144" y="180" width="12" height="13" rx="0" class="shell"/><rect x="62" y="44" width="176" height="112" rx="14" class="card"/><image href="assets/logo.svg" x="72" y="52" width="38" height="38"/><text x="116" y="76" class="t" text-anchor="start" font-size="14" font-weight="700">FlickMaster</text><text x="76" y="108" class="s" text-anchor="start" font-size="11" font-weight="500">Do you want to install this?</text><rect x="80" y="120" width="64" height="28" rx="14.0" class="chip"/><text x="112.0" y="138.2" class="t" text-anchor="middle" font-size="12" font-weight="700">Cancel</text><rect x="154" y="120" width="70" height="28" rx="14.0" class="go"/><text x="189.0" y="138.2" class="w" text-anchor="middle" font-size="12" font-weight="700">Install</text><rect x="150.5" y="116.5" width="77" height="35" rx="17.5" class="ring"/></svg></div><h4>TV: install it</h4><p>Open the file on the TV and choose <b>Install</b>. If it asks, allow Send files to TV to install apps.</p></li>
       </ol>
       <p class="fine">Lost the file? In FlickMaster on your phone, open Account, <b>Share app</b>, <b>Send to TV</b>, then <b>Save the app file</b>.</p>
-    </div>
-  </section>
-
-  <section class="guide" id="add-ons">
-    <h2>How add-ons work</h2>
-    <p class="wideP">FlickMaster is the player. Add-ons are small extras that tell it what to show and where to play it from. You choose which ones to use.</p>
-    <ol class="flow">
-      <li><b>You press Play</b><span>on a movie or episode</span></li>
-      <li><b>Your first add-on is asked</b><span>It doesn't have this one</span></li>
-      <li><b>The next one is asked</b><span>It has it</span></li>
-      <li class="end"><b>The film starts</b><span>You did nothing else</span></li>
-    </ol>
-    <dl class="specs">
-      <div><dt>Catalogue</dt><dd>The movies and shows you browse and search.</dd></div>
-      <div><dt>Video</dt><dd>Finds somewhere to play what you picked.</dd></div>
-      <div><dt>Subtitles</dt><dd>Finds subtitles in your languages.</dd></div>
-      <div><dt>Ratings</dt><dd>Adds scores from other sites.</dd></div>
-      <div><dt>Parents guide</dt><dd>Tells you what's in a title before the kids watch.</dd></div>
-      <div><dt>Title info</dt><dd>Fills in the plot, cast and episodes.</dd></div>
-    </dl>
-    <p class="fine">Free films from the Internet Archive and Open Movies, your own Jellyfin server, and two subtitle add-ons are already included, with public channels and a TV guide.</p>
-    <p class="more-link"><a href="add-ons.html">Want to make one? Read the add-on guide</a></p>
-  </section>
-
-  <section class="feature wide flip">
-    <div class="tv"><img src="assets/tv-addons.webp" alt="On a TV: the add-ons page, with the default video source and its fallbacks" width="1280" height="720" loading="lazy"></div>
-    <div>
-      <h2>Add-ons, in your order</h2>
-      <p>Choose your own catalogues, video sources and subtitles. If the first source has nothing, the next one is tried.</p>
     </div>
   </section>
 
@@ -415,15 +591,6 @@
       </ol>
       <p class="fine">Already have add-ons on your phone? Copy them all at once with <b>Sync with TV</b>, in Account. Only install add-ons from people you trust.</p>
     </div>
-  </section>
-
-  <section class="more">
-    <h2>And everything around it</h2>
-    <dl class="specs">
-      <div><dt>Wi-Fi sync</dt><dd>Copy your history, lists and add-ons to another device.</dd></div>
-      <div><dt>Parental controls</dt><dd>Lock titles above an age rating behind a PIN, or hide them.</dd></div>
-      <div><dt>Slow internet</dt><dd>Choose how far ahead to buffer, so patchy connections pause less.</dd></div>
-    </dl>
   </section>
 
   <section class="guide" id="real-app">
@@ -451,9 +618,11 @@
     </div>
   </section>
 
-  <section class="band shelf">
-    <h2>One App to rule them All, One App to find Them. One App to bring them All and in the binge consume Them</h2>
-    <p>Get FlickMaster, then send it to someone who's always reaching for the volume.</p>
+  <section class="legend" id="legend">
+    <canvas id="embers" aria-hidden="true"></canvas>
+    <img src="assets/logo-glitter.svg" alt="" width="540" height="540" loading="lazy">
+    <p class="name brand" aria-label="FlickMaster"><span>Flick</span><span>Master</span></p>
+    <h2 class="verse"><span><b>One App</b> to Rule Them All,</span> <span><b>One App</b> to Find Them.</span><br> <span><b>One App</b> to Bring Them All</span> <span>And in the Binge <b>Consume Them</b></span></h2>
     <div class="actions"><a class="button" data-apk data-to="releases/latest" href="#install"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span data-version>Download APK</span></a><button class="button" type="button" id="share" style="--fill:none;--green:#2a2f31">Share with a friend</button>
       <a class="plain" id="whatsapp" href="https://wa.me/" target="_blank" rel="noopener">Send on WhatsApp</a></div>
     <p class="fine" id="shared" role="status"></p>
@@ -461,6 +630,7 @@
 </main>
 
 <footer>
+  <p>The included Public Channels add-on reads the list kept by the iptv-org project. Those channels are run by others, and some work only in certain countries. Use playlists and add-ons you have the right to watch.</p>
   <p>FlickMaster doesn't host any videos or channels. What you can play depends on your add-ons and playlists, so use ones you have the right to watch from.</p>
   <p>This product uses the TMDB API but is not endorsed or certified by TMDB. Public Channels and TV Guide use the lists kept by the volunteers of the <a href="https://github.com/iptv-org">iptv-org</a> project. Films come from the <a href="https://archive.org">Internet Archive</a> and the Blender Foundation, subtitles from SubDL, SubSource and OpenSubtitles. None of them is connected with FlickMaster.</p>
   <p>The sound demo is a scene from <a href="https://mango.blender.org">Tears of Steel</a>. The app pictures show it with <a href="https://durian.blender.org">Sintel</a>, <a href="https://peach.blender.org">Big Buck Bunny</a>, <a href="https://gooseberry.blender.org">Cosmos Laundromat</a> and Caminandes (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), Elephants Dream and Spring (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), all by the Blender Foundation, cropped to fit and in places blurred. The older posters are in the public domain in the United States. Channels, teams and programmes in the pictures are made up, apart from the films.</p>
@@ -515,10 +685,10 @@
   root.style.setProperty("--fill", tile([7, 133, 90], 30, 17, 11));
   root.style.setProperty("--silver", tile([216, 224, 234], 24, 36, 21));
   root.style.setProperty("--sea", tile([38, 184, 128], 24, 40, 22));
-  document.querySelector(".brand").classList.add("tiled");
+  document.querySelectorAll(".brand").forEach((b) => b.classList.add("tiled"));
 
   // Sharing: the phone's own share sheet where there is one, otherwise the link is copied.
-  const page = location.href.split(/[?#]/)[0], pitch = "FlickMaster: One App to Rule them All. It makes voices clear and tames loud explosions, on Android and TV.";
+  const page = location.href.split(/[?#]/)[0], pitch = "FlickMaster: One App to Rule Them All. It makes voices clear and tames loud explosions, on Android and TV.";
   document.getElementById("whatsapp").href = "https://wa.me/?text=" + encodeURIComponent(pitch + " " + page);
   document.getElementById("share").addEventListener("click", async () => {
     const told = document.getElementById("shared");
@@ -531,21 +701,269 @@
     }
   });
 
-  // Browse, choose, watch: the TV and the phone go through it by themselves until someone picks a step.
-  const steps = [...document.querySelectorAll("#steps button")], said = document.getElementById("said"), stage = document.getElementById("watch");
-  let step = 0, picked = false, inView = false;
-  function show(i) {
-    step = i;
-    steps.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
-    stage.querySelectorAll(".turn").forEach((t) => {
-      const at = t.dataset.as ? +t.dataset.as.split(" ")[i] : i;
-      [...t.children].forEach((p, k) => { p.loading = "eager"; p.classList.toggle("now", k === at); });
+  // Gentle scrolling. Links glide to their section, a mouse wheel glides too. A finger or a trackpad is left to the device,
+  // and touching the page or a key stops any glide at once. Scrolling that comes to rest close to a big section eases into place on it;
+  // further away it stays where it was left, and a section that was just left never pulls back.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let glide = 0, aim = null;
+    const stop = () => { cancelAnimationFrame(glide); glide = 0; aim = null; };
+    const to = (y) => scrollTo({ top: y, behavior: "instant" }), end = () => document.documentElement.scrollHeight - innerHeight;
+    const big = ["watch", "live", "add-ons", "get", "best", "sound", "legend"].map((id) => document.getElementById(id));
+    const place = (el) => Math.max(0, Math.min(end(), scrollY + el.getBoundingClientRect().top - parseFloat(getComputedStyle(el).scrollMarginTop)));
+    let seat = null, hand = false, finger = false, start = 0, rest = 0, soft = 170;
+    /** The big section that scrolling to y nearly reached, going that way: a little ahead, or only just passed. */
+    const near = (y, way) => {
+      let best = null, least = Infinity;
+      for (const el of big) { const d = place(el) - y, far = Math.abs(d); if (el !== seat && far < innerHeight * (d * way >= 0 ? .24 : .1) && far < least) { best = el; least = far; } }
+      return best;
+    };
+    const settle = () => {
+      if (finger || glide || !hand) return; hand = false;
+      const el = near(scrollY, Math.sign(scrollY - start)); if (!el) return; seat = el;
+      const from = scrollY, d = place(el) - from, time = Math.min(1300, 600 + Math.abs(d) * 3.5); if (Math.abs(d) < 2) return;
+      let begun = 0; const step = (ms) => { begun ||= ms; const p = Math.min(1, (ms - begun) / time); to(from + d * (1 - Math.cos(Math.PI * p)) / 2); glide = p < 1 ? requestAnimationFrame(step) : 0; };
+      glide = requestAnimationFrame(step);
+    };
+    const wait = () => { clearTimeout(rest); rest = setTimeout(settle, 150); };
+    addEventListener("scroll", () => { if (seat && Math.abs(place(seat) - scrollY) > innerHeight * .3) seat = null; if (hand && !glide) wait(); }, { passive: true });
+    addEventListener("touchstart", () => { finger = true; hand = false; start = scrollY; }, { passive: true });
+    ["touchend", "touchcancel"].forEach((n) => addEventListener(n, (e) => { finger = e.touches.length > 0; if (!finger && Math.abs(scrollY - start) > 4) { hand = true; wait(); } }, { passive: true }));
+    addEventListener("keydown", () => { hand = false; clearTimeout(rest); });
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[href^='#']"); if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+      const goal = document.getElementById(a.getAttribute("href").slice(1)); if (!goal) return;
+      e.preventDefault(); stop(); hand = false; clearTimeout(rest); seat = big.includes(goal) ? goal : null; const from = scrollY, spot = () => goal.id === "top" ? 0 : Math.max(0, Math.min(end(), scrollY + goal.getBoundingClientRect().top - parseFloat(getComputedStyle(goal).scrollMarginTop)));
+      const time = Math.min(2600, 1100 + Math.abs(spot() - from) * .15); let begun = 0;
+      const step = (ms) => {
+        begun ||= ms; const p = Math.min(1, (ms - begun) / time), k = (1 - Math.cos(Math.PI * p)) / 2;
+        to(from + (spot() - from) * k); if (p < 1) glide = requestAnimationFrame(step); else { glide = 0; try { history.pushState(null, "", "#" + goal.id); } catch { } goal.tabIndex = -1; goal.focus({ preventScroll: true }); }
+      };
+      glide = requestAnimationFrame(step);
     });
-    said.textContent = steps[i].dataset.say;
+    addEventListener("wheel", (e) => {
+      const lines = e.deltaMode === 1, y = lines ? e.deltaY * 34 : e.deltaY;
+      if (e.ctrlKey || e.deltaX || !e.cancelable || (!lines && (Math.abs(y) < 90 || y % 1))) { if (aim === null) { stop(); if (!e.ctrlKey && y) { if (!hand) start = scrollY; hand = true; wait(); } } return; }
+      e.preventDefault(); if (aim === null) { stop(); aim = scrollY; } aim = Math.max(0, Math.min(end(), aim + y * .8)); soft = 170; hand = false;
+      clearTimeout(rest); rest = setTimeout(() => { const el = aim === null ? null : near(aim, Math.sign(y)); if (el) { seat = el; aim = place(el); soft = 300; } }, 130);
+      let last = 0, at = scrollY; cancelAnimationFrame(glide);
+      const step = (ms) => { const dt = last ? Math.min(ms - last, 50) : 16; last = ms; at += (aim - at) * (1 - Math.exp(-dt / soft)); if (Math.abs(aim - at) < .6) { to(aim); stop(); return; } to(at); glide = requestAnimationFrame(step); };
+      glide = requestAnimationFrame(step);
+    }, { passive: false });
+    ["touchstart", "pointerdown", "keydown"].forEach((n) => addEventListener(n, stop, { passive: true }));
   }
-  steps.forEach((b, i) => b.addEventListener("click", () => { picked = true; said.setAttribute("aria-live", "polite"); show(i); }));
-  new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: .3 }).observe(stage);
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => { if (!picked && inView && !document.hidden) show((step + 1) % steps.length); }, 4500);
+
+  // Movie night runs like a film with chapters, Live TV goes through its channels. From one to the next, the pages slide past as mosaic.
+  // The mosaic is drawn from the pictures themselves on a canvas over each screen, which is only there meanwhile.
+  const plays = (stage, CHAPTER) => {
+    const part = (q) => stage.querySelector(q), reel = part(".reel"), said = part(".said"), hold = part(".hold"), fill = part(".fill"), knob = part(".knob"), tape = part(".tape");
+    const steps = [...stage.querySelectorAll(".stops button")], many = steps.length, around = (i) => ((i % many) + many) % many;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, SLIDE = 1000;
+    let at = 0, shown = 0, step = 0, held = calm, inView = false, last = 0, frame = 0;
+    const clamp = (x) => Math.min(1, Math.max(0, x)), ease = (x) => x < .5 ? 4 * x * x * x : 1 - (2 - 2 * x) ** 3 / 2;
+    const screens = [...stage.querySelectorAll(".turn")].map((turn, n) => {
+      const c = document.createElement("canvas"); c.hidden = true; c.setAttribute("aria-hidden", "true");
+      const pages = [...turn.children]; turn.append(c);
+      return { turn, pages, c, g: c.getContext("2d"), late: n * 130, across: n ? 7 : 18, as: turn.dataset.as?.split(" ").map(Number), now: 0, run: null };
+    });
+    const three = (g, t, k, x) => { g.moveTo(x + t.x + (t.p[0] - t.x) * k, t.y + (t.p[1] - t.y) * k); g.lineTo(x + t.x + (t.p[2] - t.x) * k, t.y + (t.p[3] - t.y) * k); g.lineTo(x + t.x + (t.p[4] - t.x) * k, t.y + (t.p[5] - t.y) * k); g.closePath(); };
+    /** The screen cut into triangles like the logo's, for its size now. */
+    function cut(s) {
+      const d = Math.min(devicePixelRatio || 1, 2), W = Math.round(s.turn.clientWidth * d), H = Math.round(s.turn.clientHeight * d);
+      if (s.W === W && s.H === H) return;
+      const a = W / s.across, rows = Math.round(H / (a * .866)), b = H / rows;
+      Object.assign(s, { W, H, a, b, rows, mosaics: [], tiles: [] }); s.c.width = W; s.c.height = H;
+      for (let y = 0; y < rows; y++) for (let i = 0; i <= s.across * 2; i++) {
+        const l = (i - 1) * a / 2, up = (i + y) % 2, t = y * b, u = t + b;
+        s.tiles.push({ kind: i % 2, r: Math.random(), x: l + a / 2, y: up ? t + b * .64 : t + b * .36, p: up ? [l, u, l + a / 2, t, l + a, u] : [l, t, l + a, t, l + a / 2, u] });
+      }
+    }
+    /** A page in one colour for each triangle. */
+    function mosaic(s, n) {
+      if (s.mosaics[n]) return s.mosaics[n];
+      const { W, H, a, b, rows, across } = s, out = document.createElement("canvas"), g = out.getContext("2d"); out.width = W; out.height = H;
+      const tiny = document.createElement("canvas"), q = tiny.getContext("2d"); tiny.width = across + 1; tiny.height = rows; q.imageSmoothingQuality = "high";
+      for (const kind of [0, 1]) {
+        const from = kind ? 0 : -a / 2;   // every other triangle's box starts half a side earlier
+        q.drawImage(s.pages[n], 0, 0, across + 1, rows); q.drawImage(s.pages[n], -from / a, 0, across, rows);
+        g.save(); g.beginPath(); s.tiles.forEach((t) => { if (t.kind === kind) three(g, t, 1.02, 0); }); g.clip();
+        g.imageSmoothingEnabled = false; g.drawImage(tiny, from, 0, (across + 1) * a, rows * b); g.restore();
+      }
+      s.tiles.forEach((t) => { g.beginPath(); three(g, t, 1, 0); g.fillStyle = t.r > .8 ? `rgb(53 199 142 / ${t.r * .42})` : t.r > .5 ? `rgb(255 255 255 / ${(t.r - .5) * .4})` : `rgb(0 0 0 / ${(.5 - t.r) * .5})`; g.fill(); });
+      return s.mosaics[n] = out;
+    }
+    function draw(s, p) {
+      const { g, W, H, run } = s, way = run.way, air = Math.sin(Math.PI * p), go = ease(p), seam = way > 0 ? W * (1 - go) : W * go;
+      g.fillStyle = "#000"; g.fillRect(0, 0, W, H);
+      for (const [n, x, old] of [[run.from, -way * W * go, true], [run.to, way * W * (1 - go), false]]) {
+        if (x >= W || x <= -W) continue;
+        g.drawImage(s.pages[n], x, 0, W, H);
+        // The leaving page turns to mosaic from the side the new one comes in at; the new one clears up the same way.
+        const on = s.tiles.filter((t) => { const u = way > 0 ? t.x / W : 1 - t.x / W; return old ? p > (1 - u) * .3 + t.r * .1 : p < .6 + u * .26 + t.r * .13; });
+        g.beginPath(); on.forEach((t) => three(g, t, 1.03, x)); g.fill();
+        g.save(); g.beginPath(); on.forEach((t) => three(g, t, clamp(Math.abs(t.x + x - seam) / (W * .3 * air + 1) + t.r * .7 - .15) * (1 - air * .06), x)); g.clip();
+        g.drawImage(mosaic(s, n), x, 0); g.restore();
+      }
+    }
+    const ready = (img) => img.complete && img.naturalWidth;
+    function show(i, way) {
+      step = i;
+      stage.querySelectorAll(".stops button").forEach((b, k) => b.setAttribute("aria-current", k % many === i));
+      screens.forEach((s) => {
+        const to = s.as ? s.as[i] : i, from = s.now;
+        if (to === from) return;
+        s.now = to; s.pages.forEach((p, k) => p.classList.toggle("now", k === to));
+        if (calm || !inView || !ready(s.pages[to]) || !ready(s.pages[from])) { s.run = null; s.c.hidden = true; return; }
+        cut(s); s.run = { from, to, way, start: performance.now() + s.late }; draw(s, 0); s.c.hidden = false;
+      });
+      said.classList.add("away");
+      setTimeout(() => { said.children[0].textContent = steps[step].dataset.head || steps[step].textContent; said.children[1].textContent = steps[step].dataset.say; if (said.children[2]) said.children[2].replaceChildren(...steps[step].dataset.tags.split("|").map((t) => Object.assign(document.createElement("li"), { textContent: t }))); said.classList.remove("away"); }, calm ? 0 : 260);
+    }
+    const jump = (i) => {
+      said.setAttribute("aria-live", "polite"); let way = i > step ? 1 : -1;
+      if (tape) { i += Math.floor(at / many) * many; if (i - at > many / 2) i -= many; if (at - i > many / 2) i += many; way = i > at ? 1 : -1; }
+      at = i; if (around(i) !== step) show(around(i), way); if (calm) { shown = at; paint(); } wake();
+    };
+    // The dial has its channels several times over, so there are always some on both sides.
+    let copies = 0, cell = 0;
+    function lay() {
+      if (!tape) return; cell = steps[0].offsetWidth; const need = 2 * Math.ceil(tape.parentNode.clientWidth / (cell * many)) + 1;
+      while (copies < need - 1) { steps.forEach((b, i) => { const c = b.cloneNode(true); c.tabIndex = -1; c.setAttribute("aria-hidden", "true"); c.addEventListener("click", () => jump(i)); tape.append(c); }); copies++; }
+      paint();
+    }
+    function paint() {
+      if (tape) { const on = calm ? step + .5 : shown; tape.style.transform = `translate3d(${tape.parentNode.clientWidth / 2 - (around(on) + many * (copies / 2)) * cell}px,0,0)`; return; }
+      const w = (calm ? step + 1 : shown) / many * 100 + "%"; fill.style.width = w; knob.style.left = w;
+    }
+    function tick(ms) {
+      frame = 0; const dt = Math.min(ms - last, 60); last = ms;
+      if (!held) { at += dt / CHAPTER; if (at >= many && !tape) at = 0; const i = around(Math.floor(at)); if (i !== step) show(i, 1); }
+      shown = Math.abs(at - shown) > .03 ? shown + (at - shown) * Math.min(1, dt / 110) : at; paint();
+      screens.forEach((s) => { if (!s.run) return; const p = (ms - s.run.start) / SLIDE; if (p >= 1) { s.run = null; s.c.hidden = true; } else draw(s, clamp(p)); });
+      if (!held || shown !== at || screens.some((s) => s.run)) wake();
+    }
+    function wake() { if (!frame && inView && !calm) { frame = requestAnimationFrame((ms) => { if (ms - last > 200) last = ms; tick(ms); }); } }
+    steps.forEach((b, i) => b.addEventListener("click", () => jump(i)));
+    hold.hidden = calm; hold.addEventListener("click", () => { held = !held; hold.classList.toggle("held", held); hold.setAttribute("aria-label", held ? "Play" : "Pause"); wake(); });
+    let down = null;
+    reel.addEventListener("touchstart", (e) => { down = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null; }, { passive: true });
+    reel.addEventListener("touchend", (e) => {
+      if (!down) return; const x = e.changedTouches[0].clientX - down[0], y = e.changedTouches[0].clientY - down[1]; down = null;
+      if (Math.abs(x) < 45 || Math.abs(x) < Math.abs(y) * 1.4) return;
+      const i = step + (x < 0 ? 1 : -1); if (tape) jump(around(i)); else if (steps[i]) jump(i);
+    }, { passive: true });
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) screens.forEach((s) => s.pages.forEach((p) => { p.loading = "eager"; })); }, { rootMargin: "600px" }).observe(stage);
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; wake(); }, { threshold: .35 }).observe(reel);
+    if (tape) new ResizeObserver(lay).observe(tape.parentNode); else paint();
+  };
+  plays(document.getElementById("watch"), 2800); plays(document.getElementById("live"), 3400); plays(document.getElementById("best"), 3800);
+
+  // Two rows going past each other. Drag or flick one and it follows, then picks up its own way again.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll(".row").forEach((row, n) => {
+    for (let k = 0; k < 2; k++) [...row.children].slice(0, 5).forEach((c) => { const d = c.cloneNode(true); d.setAttribute("aria-hidden", "true"); row.append(d); });
+    const own = n ? 34 : -34; let x = 0, v = own, held = null, moved = 0, on = false, last = 0, seen = [];
+    const step = (ms) => {
+      if (!on) return; const dt = Math.min(ms - last, 50) / 1000, turn = (row.scrollWidth - 18) / 3; last = ms;
+      if (!held) { v += (own - v) * Math.min(1, dt * 1.6); x += v * dt; }
+      x = ((x % turn) - turn) % turn; row.style.transform = `translate3d(${x}px,0,0)`; requestAnimationFrame(step);
+    };
+    new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) requestAnimationFrame((ms) => { last = ms; step(ms); }); }).observe(row.parentNode);
+    row.addEventListener("pointerdown", (e) => { if (e.button) return; held = { id: e.pointerId, x: e.clientX }; seen = [[e.timeStamp, e.clientX]]; row.setPointerCapture(e.pointerId); row.classList.add("held"); });
+    row.addEventListener("pointermove", (e) => { if (!held || e.pointerId !== held.id) return; x += e.clientX - held.x; held.x = e.clientX; seen = [...seen.filter((s) => e.timeStamp - s[0] < 90), [e.timeStamp, e.clientX]]; });
+    const drop = (e) => {
+      if (!held || e.pointerId !== held.id) return; held = null; row.classList.remove("held");
+      const a = seen[0], b = seen[seen.length - 1]; v = b[0] - a[0] > 8 && e.timeStamp - b[0] < 80 ? Math.max(-2600, Math.min(2600, (b[1] - a[1]) / (b[0] - a[0]) * 1000)) : 0;
+    };
+    row.addEventListener("pointerup", drop); row.addEventListener("pointercancel", drop);
+  });
+
+  // A canvas that's drawn while it's on screen: draw(context, width, height, seconds).
+  const scene = (id, draw) => {
+    const c = document.getElementById(id), g = c.getContext("2d"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches; let on = false, W = 0, H = 0;
+    const once = (ms) => { g.clearRect(0, 0, W, H); draw(g, W, H, ms / 1000); };
+    const step = (ms) => { if (!on) return; once(ms); requestAnimationFrame(step); };
+    new ResizeObserver(() => { const d = Math.min(devicePixelRatio || 1, 2); W = c.clientWidth; H = c.clientHeight; c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); once(calm ? 0 : performance.now()); }).observe(c);
+    if (!calm) new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) requestAnimationFrame(step); }).observe(c);
+  };
+
+  // Add-ons, add-ons everywhere: a crowd of jigsaw pieces, row behind row, looking about.
+  {
+    const piece = new Path2D("M5 7.5h2.6a2.7 2.7 0 1 1 4.6 0h2.6a1.5 1.5 0 0 1 1.5 1.5v2.6a2.7 2.7 0 1 1 0 4.6v2.8a1.5 1.5 0 0 1-1.5 1.5h-2.6a2.7 2.7 0 1 0-4.6 0H5a1.5 1.5 0 0 1-1.5-1.5v-2.8a2.7 2.7 0 1 0 0-4.6V9A1.5 1.5 0 0 1 5 7.5z");
+    const looks = [[7, 133, 90], [18, 165, 110], [53, 199, 142], [3, 92, 61], [150, 224, 194]], BIG = 340;
+    const pieces = looks.map((rgb, n) => {
+      const c = document.createElement("canvas"), g = c.getContext("2d"), rand = random(31 + n * 7); c.width = c.height = BIG; g.scale(BIG / 24, BIG / 24); g.clip(piece);
+      triangles(24, 24, 3, 2.6, (p) => { const f = (rand() - .45) * 62; g.fillStyle = `rgb(${rgb.map((v) => clamp(v + f)).join()})`; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(p[2], p[3]); g.lineTo(p[4], p[5]); g.fill(); });
+      return c;
+    });
+    // "Has anyone got this film?" Each is asked in turn; the first that has it plays it.
+    const ask = document.querySelector(".ask"), team = [...document.querySelectorAll(".buddy")], calm = matchMedia("(prefers-reduced-motion: reduce)").matches; let turn = 0, timer = 0, near = false;
+    let order = [...team]; const seat = () => order.forEach((b, i) => b.style.setProperty("--at", i));
+    team.forEach((b) => b.querySelector("canvas").getContext("2d").drawImage(pieces[b.dataset.look], 0, 0)); seat();
+    const clean = () => { team.forEach((b) => b.classList.remove("asked", "no", "yes")); ask.classList.remove("playing"); turn = 0; };
+    function next() {
+      clearTimeout(timer); if (!near) return;
+      if (ask.classList.contains("playing")) { clean(); timer = setTimeout(next, 900); return; }
+      const b = order[turn++], has = "has" in b.dataset; b.querySelector("em").textContent = has ? "Got it!" : "Not here"; b.classList.add("asked", has ? "yes" : "no");
+      if (has) { ask.classList.add("playing"); if (!calm) timer = setTimeout(next, 4200); } else timer = setTimeout(next, calm ? 0 : 1150);
+    }
+    team.forEach((b) => b.addEventListener("click", () => { order = [b, ...order.filter((o) => o !== b)]; seat(); clean(); clearTimeout(timer); near = true; timer = setTimeout(next, calm ? 0 : 800); }));
+    new IntersectionObserver(([e]) => { near = e.isIntersecting; clearTimeout(timer); if (near && !(calm && ask.classList.contains("playing"))) { if (ask.classList.contains("playing")) timer = setTimeout(next, 2500); else { clean(); timer = setTimeout(next, calm ? 0 : 700); } } }, { threshold: .4 }).observe(ask);
+    const names = ["Movies", "Live TV", "Subtitles", "Ratings", "TV guide", "Cartoons", "Parents guide", "Classics", "My server", "Title info"], ROWS = 9;
+    scene("crowd", (g, W, H, t) => {
+      const near = Math.max(170, Math.min(W * .2, 270)), text = document.querySelector(".everywhere p"), top = Math.min(H * .66, text.offsetTop + text.offsetHeight + 26);
+      for (let row = 0; row < ROWS; row++) {
+        const k = row / (ROWS - 1), size = near * (.17 + .83 * k ** 1.5), gap = size * .8, y = top + (H - top - near * .92) * k ** 1.35, slide = t * (row % 2 ? 1 : -1) * (5 + 16 * k), from = Math.floor(-slide / gap) - 1;
+        for (let i = from; i < from + W / gap + 3; i++) {
+          const id = Math.abs(i * 7 + row * 13), x = i * gap + slide + (row % 2 ? gap / 2 : 0), hop = Math.max(0, Math.sin(t * 2.2 - i * .55 + row * .9)) ** 6 * size * .16, lean = Math.sin(t * .9 + id) * .07;
+          g.save(); g.translate(x, y + size * .5 - hop); g.rotate(lean); g.globalAlpha = .28 + .72 * k; g.drawImage(pieces[id % 5], -size / 2, -size / 2, size, size); g.globalAlpha = 1;
+          if (k > .2) {
+            const e = size * .072, ex = Math.sin(t * .5 + id * 1.7) * e * .42, shut = Math.sin(t * .8 + id * 2.3) > .985 ? .12 : 1;
+            for (const side of [-1, 1]) { g.fillStyle = "#fff"; g.beginPath(); g.ellipse(-size * .09 + side * size * .085, -size * .055, e, e * shut, 0, 0, 7); g.fill(); if (shut === 1) { g.fillStyle = "#04130d"; g.beginPath(); g.arc(-size * .09 + side * size * .085 + ex, -size * .05, e * .5, 0, 7); g.fill(); } }
+          }
+          if (row === ROWS - 1) { g.font = `800 ${size * .074}px Roboto, "Segoe UI", system-ui, sans-serif`; g.textAlign = "center"; g.fillStyle = id % 5 === 4 || id % 5 === 2 ? "#04130d" : "#fff"; g.fillText(names[id % names.length], -size * .09, size * .11); }
+          g.restore();
+        }
+        g.fillStyle = `rgb(0 0 0 / ${.2 * (1 - k)})`; g.fillRect(0, top - 40, W, H);
+      }
+    });
+  }
+
+  // The legend: a few stars, and the verse lights up when it comes into view.
+  {
+    const legend = document.getElementById("legend");
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { legend.classList.add("wait"); new IntersectionObserver(([e], o) => { if (e.isIntersecting) { legend.classList.remove("wait"); o.disconnect(); } }, { threshold: .6 }).observe(legend.querySelector(".verse")); }
+    const rand = random(41), stars = Array.from({ length: 420 }, () => ({ x: rand(), y: rand(), s: .5 + rand() ** 4 * 1.5, w: rand() * 6.3, v: .4 + rand() * 1.6, c: rand() < .14 ? "#a9f3d2" : rand() < .2 ? "#cfe0ff" : "#fff" }));
+    scene("embers", (g, W, H, t) => {
+      const quiet = [...legend.querySelectorAll(".name, .verse")], top = quiet[0].offsetTop - 6, end = quiet[1].offsetTop + quiet[1].offsetHeight + 6, side = quiet[1].offsetWidth / 2 + 14;
+      const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#000"); sky.addColorStop(.55, "#03110f"); sky.addColorStop(1, "#05201a"); g.fillStyle = sky; g.fillRect(0, 0, W, H);
+      const many = Math.min(stars.length, W * H / 2100);
+      for (let i = 0; i < many; i++) {
+        const b = stars[i], x = (b.x + t * .0012) % 1 * W, y = b.y * H; if (y > top && y < end && Math.abs(x - W / 2) < side) continue;
+        const lit = .3 + .7 * (.5 + .5 * Math.sin(t * b.v + b.w)) ** 2;
+        g.globalAlpha = lit; g.fillStyle = b.c; g.beginPath(); g.arc(x, y, b.s, 0, 7); g.fill();
+        if (b.s > 1.45) { const l = b.s * 5 * lit; g.globalAlpha = lit * .5; g.fillRect(x - l, y - .4, l * 2, .8); g.fillRect(x - .4, y - l, .8, l * 2); }
+      }
+      // Now and then one falls.
+      const p = (t % 7) / 1.1, n = Math.floor(t / 7);
+      if (p < 1 && t) { const x = ((n * .37) % .6 + .3) * W - p * 260, y = ((n * .23) % .3 + .06) * H + p * 110, line = g.createLinearGradient(x, y, x + 110, y - 46); line.addColorStop(0, "#fff"); line.addColorStop(1, "rgb(255 255 255 / 0)"); g.globalAlpha = Math.sin(Math.PI * p); g.strokeStyle = line; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 110, y - 46); g.stroke(); }
+      g.globalAlpha = 1;
+    });
+  }
+
+  // Tonight: mosaic from all around is drawn into the logo.
+  {
+    const rand = random(97), shades = ["#07855a", "#12a56e", "#35c78e", "#035c3d", "#c9f2e0"], bits = Array.from({ length: 300 }, () => ({ a: rand() * 6.283, p: rand(), v: .05 + rand() * .07, s: 7 + rand() * 24, c: shades[Math.floor(rand() * 5)], r: rand() * 6 }));
+    scene("pull", (g, W, H, t) => {
+      const logo = document.querySelector(".pull img"), x = W / 2, y = logo.offsetTop + logo.offsetHeight / 2, far = Math.hypot(W / 2, Math.max(y, H - y)) * 1.1, glow = g.createRadialGradient(x, y, 0, x, y, Math.min(far, 560));
+      glow.addColorStop(0, "rgb(18 165 110 / .5)"); glow.addColorStop(1, "rgb(18 165 110 / 0)"); g.fillStyle = glow; g.fillRect(0, 0, W, H);
+      for (const b of bits) {
+        const p = (b.p + t * b.v) % 1, d = far * (1 - p) ** 1.25, a = b.a + p * p * 3.4, size = b.s * (.25 + .75 * (1 - p)), turn = b.r + t * (.6 + p * 3);
+        g.globalAlpha = Math.min(1, p * 5) * Math.min(1, (1 - p) * 7) * (Math.sin(a) * d > logo.offsetHeight * .5 && Math.abs(Math.cos(a) * d) < W * .36 ? .3 : .85); g.fillStyle = b.c; g.beginPath();
+        for (let k = 0; k < 3; k++) g.lineTo(x + Math.cos(a) * d + Math.cos(turn + k * 2.094) * size, y + Math.sin(a) * d + Math.sin(turn + k * 2.094) * size);
+        g.fill();
+      }
+      g.globalAlpha = 1;
+    });
+  }
 
   // The night sky the logo floats in: stars, a faint cloud of mosaic around it, now and then a shooting star.
   const canvas = document.getElementById("mosaic"), g = canvas.getContext("2d"), mark = document.querySelector(".mark");
