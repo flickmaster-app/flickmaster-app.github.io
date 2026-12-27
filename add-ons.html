@@ -631,7 +631,7 @@ async function plain(source) {
 }</code></pre>
 <p><code>extra</code> says what the catalogue supports: searching, picking a genre, and loading more (<code>skip</code>).</p>
 <p><b><code>catalog(request)</code></b> receives <code>{ id, type, skip, search, genre }</code> and returns titles:</p>
-<pre tabindex="0"><code>[{ "id": "myserver:123", "type": "movie", "name": "Safari Trip", "year": 2021,
+<pre tabindex="0"><code>[{ "id": "myserver:123", "type": "movie", "name": "Summer Trip", "year": 2021,
    "poster": "https://example.com/poster.jpg", "background": "https://example.com/wide.jpg",
    "rating": 7.5, "genres": ["Travel"] }]</code></pre>
 <p>Add <code>imdbId</code> or <code>tmdbId</code> if you know them, and FlickMaster fills in the title's page. Otherwise it calls <b><code>meta({ type, id })</code></b>:</p>
