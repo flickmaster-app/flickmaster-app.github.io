@@ -49,6 +49,9 @@
   code { font: 500 .88em/1.5 "Cascadia Code", Consolas, "Roboto Mono", monospace; color: #dff3ea; background: var(--raised); padding: .15em .4em; border-radius: 6px; overflow-wrap: anywhere; }
   pre { padding: 18px 20px; border-radius: 16px; background: var(--card); border: 1px solid #1f2425; overflow-x: auto; }
   pre code { background: none; padding: 0; font-size: 15px; line-height: 1.6; overflow-wrap: normal; }
+  details { margin-top: 12px; border-radius: 16px; background: var(--card); border: 1px solid #1f2425; scroll-margin-top: 84px; } summary { padding: 15px 20px; cursor: pointer; font-weight: 700; color: var(--text); } summary::marker { color: var(--mint); }
+  details pre code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; }
+  details pre { margin: 0; border: 0; border-top: 1px solid #1f2425; border-radius: 0 0 16px 16px; max-height: 70vh; overflow: auto; }
   .table { overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5; }
   th { text-align: left; color: var(--text); } th, td { padding: 12px 18px 12px 0; vertical-align: top; border-bottom: 1px solid #24282a; } td:first-child { min-width: 150px; }
   .end { padding: clamp(72px, 9vw, 130px) var(--pad); text-align: center; } .end h2 { font-size: clamp(30px, 3.6vw, 50px); line-height: 1.1; } .end .button { margin-top: 26px; }
@@ -70,7 +73,7 @@
 <p>Only share add-ons for content you have the right to offer.</p>
 </div>
 <div class="page">
-<nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#your-first-add-on">Your first add-on</a></li><li><a href="#the-manifest">The manifest</a></li><li><a href="#video">Video</a></li><li><a href="#subtitles">Subtitles</a></li><li><a href="#catalogues-and-title-info">Catalogues and title info</a></li><li><a href="#live-tv">Live TV</a></li><li><a href="#ratings-and-parents-guide">Ratings and parents guide</a></li><li><a href="#tools-your-code-can-use">Tools your code can use</a></li><li><a href="#web-pages">Web pages</a></li><li><a href="#add-ons-on-a-web-server">Add-ons on a web server</a></li><li><a href="#add-ons-that-need-each-other">Add-ons that need each other</a></li><li><a href="#publish-and-update">Publish and update</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ol><li><a href="#your-first-add-on">Your first add-on</a></li><li><a href="#a-complete-example">A complete example</a></li><li><a href="#the-manifest">The manifest</a></li><li><a href="#video">Video</a></li><li><a href="#subtitles">Subtitles</a></li><li><a href="#catalogues-and-title-info">Catalogues and title info</a></li><li><a href="#live-tv">Live TV</a></li><li><a href="#ratings-and-parents-guide">Ratings and parents guide</a></li><li><a href="#tools-your-code-can-use">Tools your code can use</a></li><li><a href="#web-pages">Web pages</a></li><li><a href="#add-ons-on-a-web-server">Add-ons on a web server</a></li><li><a href="#add-ons-that-need-each-other">Add-ons that need each other</a></li><li><a href="#publish-and-update">Publish and update</a></li></ol></nav>
 <main>
 <h2 id="your-first-add-on">Your first add-on</h2>
 <p>This one plays a single free film.</p>
@@ -95,6 +98,435 @@
   },
 };</code></pre></li><li>Change the title and the link to a film you're allowed to share. Write the title in lower case without punctuation.</li><li>Zip the two files.</li><li>In FlickMaster, open <b>Account → Video sources → Upload a .zip file</b> and choose the zip.</li><li>Open the film's page and press Play.</li></ol>
 <p>If it doesn't work, open the add-on's page and read <b>Recent activity</b>. Anything you write with <code>log.info(...)</code> appears there.</p>
+<h2 id="a-complete-example">A complete example</h2>
+<p><b>Commons demo</b> is a working add-on that uses nearly everything on this page, with comments in the code at every step. It plays freely licensed films from <a href="https://commons.wikimedia.org">Wikimedia Commons</a>, which has an open API and needs no key. Copy it, and take out what you don't need.</p>
+<ul><li><a href="#example-manifestjson">manifest.json</a>: what it's called, can do and may contact, its settings and where updates come from. Each field is explained under <a href="#the-manifest">The manifest</a>.</li><li><a href="#example-mainjs">main.js</a>: the answers to FlickMaster's questions. Rows, search, title pages, video, subtitles, scores, a parents guide and a test channel, and it remembers what you played.</li><li><a href="#example-apijs">api.js</a>: getting links from an API, with caching and a second try when the server is busy.</li><li><a href="#example-showsjson">shows.json</a>: a list that comes with the add-on.</li></ul>
+<p>To try it, <a href="https://flickmaster.pages.dev/assets/commons-demo.zip">download the zip</a> and install it under <b>Account → Video sources → Upload a .zip file</b>. Then tap the cloud at the top of Home and pick <b>Commons demo</b>. Its update addresses are only examples: change them, and the <code>id</code>, before you share your own.</p>
+<details id="example-manifestjson"><summary>manifest.json</summary><pre tabindex="0"><code>{
+  "id": "demo.commons",
+  "name": "Commons demo",
+  "version": "1.0.0",
+  "description": "An example for people who write add-ons. Plays freely licensed films from Wikimedia Commons, remembers what you played, and shows one test channel if you switch it on.",
+  "author": "Your name",
+  "website": "https://commons.wikimedia.org/wiki/Commons:Welcome",
+  "whatsNew": "- First version\n- Cartoons and silent films, with subtitles\n- A row with what you played last",
+  "updateUrl": [
+    "https://example.com/commons-demo/manifest.json",
+    "https://example.org/commons-demo/manifest.json"
+  ],
+  "minAppVersion": "0.1.116",
+  "kind": "package",
+  "entry": "main.js",
+  "types": ["movie", "series"],
+  "resources": ["catalog", "meta", "stream", "subtitles", "ratings", "parents_guide", "live"],
+  "idPrefixes": ["commons:"],
+  "providesIdPrefixes": ["commons:"],
+  "permissions": { "hosts": ["commons.wikimedia.org"] },
+  "catalogs": [
+    { "id": "films", "name": "Commons: free films", "type": "movie", "extra": ["search", "genre", "skip"], "genres": ["Cartoons", "Short cartoons", "Silent films"] },
+    { "id": "again", "name": "Commons: played lately", "type": "movie" },
+    { "id": "shows", "name": "Commons: shows", "type": "series" }
+  ],
+  "settings": [
+    { "key": "row", "label": "What the first row shows", "type": "select", "default": "Cartoons",
+      "options": [
+        { "value": "Cartoons", "label": "Cartoons" },
+        { "value": "Short cartoons", "label": "Short cartoons" },
+        { "value": "Silent films", "label": "Silent films" }
+      ] },
+    { "key": "remember", "label": "Remember what I played", "type": "boolean", "default": true,
+      "description": "Kept on this device only, for the row \"played lately\". Switch it off and the list is erased the next time you play something." },
+    {
+      "group": "Playing",
+      "description": "Which versions of a film you're offered, and with which subtitles.",
+      "settings": [
+        { "key": "tallest", "label": "Highest quality", "type": "select", "default": "1080",
+          "options": [
+            { "value": "2160", "label": "4K" },
+            { "value": "1080", "label": "1080p" },
+            { "value": "720", "label": "720p" },
+            { "value": "480", "label": "480p" }
+          ] },
+        { "key": "languages", "label": "Subtitle languages", "type": "multiselect", "default": [],
+          "description": "Pick none to see them all.",
+          "options": [
+            { "value": "en", "label": "English" },
+            { "value": "fr", "label": "French" },
+            { "value": "de", "label": "German" },
+            { "value": "es", "label": "Spanish" },
+            { "value": "ar", "label": "Arabic" }
+          ] }
+      ]
+    },
+    {
+      "group": "Live TV",
+      "settings": [
+        { "key": "channel", "label": "Show the test channel", "type": "boolean", "default": false,
+          "description": "A test video that stands in for a channel, to try Live TV with." }
+      ]
+    }
+  ]
+}</code></pre></details>
+<details id="example-mainjs"><summary>main.js</summary><pre tabindex="0"><code>// Commons demo: one add-on that uses nearly everything an add-on can do. Copy it, and take out what you don't need.
+//
+// How it works: FlickMaster asks questions, and each function of the object below answers one. A function you don't write
+// is a question you don't answer; the manifest's "resources" says which ones you do. Every call starts fresh: a variable
+// you set in one is gone in the next, so what you want to keep goes in `storage` or `cache`.
+//
+// `http`, `storage`, `cache`, `html`, `util` and `log` are always there. Your other files are imported, also .json ones.
+import * as commons from "./api.js";
+import shows from "./shows.json";
+
+// Our ids look like "commons:179735223". The manifest's "idPrefixes" has "commons:", so we're only asked about our own
+// titles. To offer video for every film, leave idPrefixes out and compare media.title and media.year with what you have.
+const PREFIX = "commons:";
+const toId = (pageid) =&gt; PREFIX + pageid;
+
+/** The film a question is about. An episode has its own id, in `episodeId`. */
+const pageOf = (media) =&gt; Number(String(media.episodeId || media.id || "").slice(PREFIX.length)) || null;
+
+export default {
+  // ---------------------------------------------------------------- Rows to browse, and search ("catalog")
+  // request: { id, type, skip, search, genre }. `id` is one of the manifest's "catalogs". An empty list means no more.
+  async catalog(request, ctx) {
+    if (request.id === "shows") {
+      if (request.skip) return [];
+      return shows.map((s) =&gt; ({ id: s.id, type: "series", name: s.name, year: s.year, description: s.description }));
+    }
+    if (request.id === "again") return request.skip ? [] : (await playedBefore()).map(preview);
+    const found = request.search
+      ? await commons.search(request.search, request.skip)
+      : await commons.inCategory(request.genre || ctx.settings.row, request.skip);
+    return found.map(preview);
+  },
+
+  // ---------------------------------------------------------------- A title's page ("meta")
+  // Only asked for titles without an IMDb or TMDB id. If you know one, put it in the row above as `imdbId` or `tmdbId`:
+  // FlickMaster then fills in the page itself.
+  async meta({ type, id }) {
+    if (type === "series") {
+      const show = shows.find((s) =&gt; s.id === id);
+      if (!show) return null;
+      const files = await commons.byName(show.episodes.map((e) =&gt; e.file));
+      return {
+        id, type, name: show.name, year: show.year, description: show.description,
+        background: files[0] &amp;&amp; files[0].poster,
+        // Each episode's id comes back as media.episodeId when someone plays it.
+        videos: show.episodes.flatMap((e, i) =&gt; {
+          const film = files.find((f) =&gt; f.file === e.file);
+          return film ? [{ id: toId(film.pageid), title: e.title, season: 1, episode: i + 1, thumbnail: film.poster, overview: film.description }] : [];
+        }),
+      };
+    }
+    const film = await commons.film(pageOf({ id }));
+    if (!film) return null;
+    return {
+      ...preview(film),
+      runtime: film.minutes,
+      directors: film.artist ? [film.artist] : [],
+      // A free licence usually asks for the maker's name and the licence to be shown.
+      description: [film.description, "Licence: " + (film.licence || "see its page on Commons")].filter(Boolean).join("\n\n"),
+    };
+  },
+
+  // ---------------------------------------------------------------- Video ("stream")
+  // Step 1, when a title's page opens: what is there to play? Be quick here, and leave slow work for step 2.
+  async streams(media, ctx) {
+    const film = await commons.film(pageOf(media));
+    if (!film) return []; // nothing found is an empty list, not an error
+    const tallest = Number(ctx.settings.tallest) || 1080;
+    const fits = film.versions.filter((v) =&gt; v.height &lt;= tallest);
+    log.info(film.name + ": " + fits.length + " of " + film.versions.length + " versions fit the settings"); // see "Recent activity"
+    return fits
+      .sort((a, b) =&gt; b.height - a.height)
+      .map((v) =&gt; ({
+        id: film.pageid + ":" + v.key, // the same every time, so the app can ask for this one again
+        name: "Commons",
+        title: film.name + (v.key === "original" ? " (as uploaded)" : ""),
+        quality: v.height &gt;= 2160 ? "2160p" : v.height &gt;= 1080 ? "1080p" : v.height &gt;= 720 ? "720p" : v.height &gt;= 480 ? "480p" : v.height + "p",
+        videoCodec: /vp9/.test(v.type) ? "VP9" : undefined,
+        sizeBytes: v.size,
+        // No `url`, so step 2 is asked for one. `data` is ours: anything we want to know there.
+        data: { pageid: film.pageid, key: v.key },
+        // If you have the final link already, give `url: "https://…"` and leave step 2 out.
+      }));
+  },
+
+  // Step 2, just before it plays: the link itself. For links that expire, or that a server makes on request.
+  async resolve(candidate, ctx) {
+    const { pageid, key } = candidate.data;
+    const film = await commons.film(pageid, true); // past the cache: an old link may be gone
+    const version = film &amp;&amp; film.versions.find((v) =&gt; v.key === key);
+    if (!version) throw new Error("This version is no longer on Commons. Pick another one.");
+    try {
+      await rememberPlayed(film, ctx.settings.remember);
+    } catch (e) {
+      log.warn("Couldn't remember it:", e); // a full list is no reason not to play
+    }
+    return {
+      url: version.url,
+      mimeType: "video/webm",
+      headers: commons.NAMED, // sent with every request for the video: a name here, for others a sign-in or a Referer
+      // Also possible:
+      //   expiresAt: Math.floor(Date.now() / 1000) + 3600     the app asks for a new link after that
+      //   chapters: [{ title: "Opening", startMs: 0 }]
+      //   subtitles: [{ url, language: "en" }]                ones that belong to this very file
+    };
+  },
+
+  // ---------------------------------------------------------------- Subtitles ("subtitles")
+  async subtitles(media, ctx) {
+    const film = await commons.film(pageOf(media));
+    if (!film) return [];
+    const wanted = ctx.settings.languages || []; // a "multiselect" is a list
+    return (await commons.subtitlePages(film.file))
+      .filter((s) =&gt; !wanted.length || wanted.includes(s.language))
+      .map((s) =&gt; ({
+        language: s.language,
+        format: "srt",
+        releases: [film.name], // which version it was made for: helps the app pick the best one
+        // Only the one that's picked needs its link. Handy when each download counts towards a daily limit.
+        needsResolve: true,
+        data: { file: film.file, language: s.language },
+      }));
+  },
+  async resolveSubtitle(track) {
+    return { url: commons.subtitleUrl(track.data.file, track.data.language), format: "srt", headers: commons.NAMED };
+  },
+
+  // ---------------------------------------------------------------- Scores ("ratings")
+  // Commons has no scores, so this shows how often the page was viewed. With a real score, add `score` from 0 to 1.
+  async ratings(media) {
+    const pageid = pageOf(media);
+    const views = pageid ? await commons.views(pageid) : 0;
+    if (!views) return [];
+    return [{ source: "Commons views", value: String(views), url: "https://commons.wikimedia.org/?curid=" + pageid }];
+  },
+
+  // ---------------------------------------------------------------- What's in it ("parents_guide")
+  // Say only what you know. Here that's what people on Commons filed the film under; nothing filed means no answer.
+  async parentsGuide(media) {
+    const film = await commons.film(pageOf(media));
+    const filed = (film ? film.categories : []).filter((c) =&gt; /violence|nudity|smoking|alcohol|war|racis/i.test(c));
+    if (!filed.length) return null;
+    return { source: "Categories on Commons", categories: [{ name: "Worth knowing", severity: "mild", items: filed }] };
+  },
+
+  // ---------------------------------------------------------------- Live TV ("live")
+  // All channels at once; the app keeps them for a few hours. The page, the guide and the player are the app's.
+  async channels(_, ctx) {
+    if (!ctx.settings.channel) return { channels: [] };
+    return {
+      channels: [{
+        id: "test-channel", // never change it: favourites are kept by it
+        name: "Commons demo test",
+        categories: ["Test"],
+        languages: ["en"],
+        needsResolve: true, // like a stream without a url: resolveChannel is asked each time someone watches
+        data: { video: "x36xhzz" },
+      }],
+      // Have an M3U playlist already? `playlist: "https://…/channels.m3u"` in place of the list.
+      // Know what's on? `guides: ["https://…/guide.xml.gz"]`, and a `guideId` for each channel.
+    };
+  },
+  async resolveChannel(channel) {
+    // A public test video, made for trying players with. Only the sites your code asks have to be in permissions.hosts.
+    const id = channel.data.video;
+    return { url: "https://test-streams.mux.dev/" + id + "/" + id + ".m3u8", mimeType: "application/x-mpegURL" };
+  },
+};
+
+// ------------------------------------------------------------------ Shared by the functions above
+
+/** A film as a card in a row. */
+const preview = (film) =&gt; ({
+  id: toId(film.pageid), type: "movie", name: film.name, year: film.year,
+  poster: film.poster, background: film.poster, description: film.description,
+});
+
+// `storage` stays until you remove it, also when the add-on updates, and it goes when someone removes the add-on.
+// The number `v` is for later: if a new version of your add-on keeps the list differently, it can tell an old list by it.
+async function playedBefore() {
+  const kept = await storage.get("played");
+  return kept &amp;&amp; kept.v === 1 ? kept.films : [];
+}
+async function rememberPlayed(film, allowed) {
+  if (!allowed) return storage.remove("played");
+  const card = { pageid: film.pageid, name: film.name, year: film.year, poster: film.poster, description: film.description.slice(0, 200) };
+  const films = [card, ...(await playedBefore()).filter((f) =&gt; f.pageid !== film.pageid)].slice(0, 20);
+  await storage.set("played", { v: 1, films });
+}
+
+// A site without an API, that builds its pages with JavaScript? Add "webview": true to "permissions", and read the page in
+// a hidden browser. It's much slower than http, so use it only when nothing else works:
+//   const titles = await web.use("https://example.com/films", async (page) =&gt; {
+//     await page.waitFor(".film");
+//     return page.evaluate(() =&gt; [...document.querySelectorAll(".film h2")].map((e) =&gt; e.textContent));
+//   });</code></pre></details>
+<details id="example-apijs"><summary>api.js</summary><pre tabindex="0"><code>// Everything that talks to Wikimedia Commons is in this file, so main.js only deals with FlickMaster's questions.
+// The API is open, without a key: https://commons.wikimedia.org/w/api.php
+
+const API = "https://commons.wikimedia.org/w/api.php";
+const HOUR = 3600; // cache times are in seconds
+
+// Commons only answers programs that say who they are. Put your own add-on's name here, and a page where they can reach you.
+export const NAMED = { "User-Agent": "commons-demo-addon/1.0" };
+
+// The rows and genres in the manifest, and the Commons category behind each.
+const CATEGORIES = { "Cartoons": "Animated films", "Short cartoons": "Animated short films", "Silent films": "Silent films" };
+
+/** One question to the API. Every other function here goes through it, so headers and errors are handled in one place. */
+async function ask(query) {
+  const options = {
+    headers: NAMED,
+    query: { action: "query", format: "json", formatversion: 2, ...query },
+    timeoutMs: 12000, // a whole call to your add-on may take 30 seconds, so leave room for a second try
+  };
+  let answer = await http.get(API, options);
+  // 429 and 503 mean "too busy" or "you ask too often": wait once, then give up.
+  if (answer.status === 429 || answer.status === 503) {
+    log.warn("Commons is busy, trying once more");
+    await util.sleep(3000);
+    answer = await http.get(API, options);
+  }
+  // What you throw is what people read on your add-on's page, so write it for them.
+  if (!answer.ok) throw new Error("Wikimedia Commons didn't answer (" + answer.status + "). Try again in a minute.");
+  const json = answer.json();
+  if (json.error) throw new Error("Wikimedia Commons said: " + json.error.info);
+  return json.query || {};
+
+  // An API with a key? Ask for the key in a setting of the type "password", and send it along:
+  //   headers: { Authorization: "Bearer " + ctx.settings.key }
+  // An API that wants a sign-in first:
+  //   const { token } = await http.postJson("https://api.example.com/login", { user, password });
+  //   await storage.set("token", token);   // and sign in again when you get a 401
+}
+
+/** Films in a category, 20 at a time. The whole list of ids is cached, so the next pages cost one small request each. */
+export async function inCategory(genre, skip) {
+  const category = CATEGORIES[genre] || CATEGORIES.Cartoons;
+  const ids = await cache.use("ids:" + category, 24 * HOUR, async () =&gt; {
+    const found = await ask({ list: "categorymembers", cmtitle: "Category:" + category, cmtype: "file", cmlimit: 500 });
+    return found.categorymembers.filter((f) =&gt; /\.(webm|ogv)$/i.test(f.title)).map((f) =&gt; f.pageid);
+  });
+  return films(ids.slice(skip, skip + 20));
+}
+
+/** Films that match what someone typed. */
+export async function search(text, skip) {
+  // Any text can be a part of a key. A hash keeps it short and even.
+  const key = "search:" + (await util.sha256(util.normalizeTitle(text) + ":" + skip));
+  const ids = await cache.use(key, 6 * HOUR, async () =&gt; {
+    const found = await ask({ list: "search", srsearch: "filetype:video " + text, srnamespace: 6, srlimit: 20, sroffset: skip, srprop: "" });
+    return found.search.map((f) =&gt; f.pageid);
+  });
+  return films(ids);
+}
+
+/** Details of several films, in the order asked for. Only the ones that aren't cached yet are fetched, together. */
+export async function films(ids) {
+  const known = {};
+  for (const id of ids) known[id] = await cache.get("film:" + id);
+  const missing = ids.filter((id) =&gt; !known[id]);
+  if (missing.length) {
+    for (const film of await fetchFilms({ pageids: missing.join("|") })) {
+      known[film.pageid] = film;
+      await cache.set("film:" + film.pageid, film, 12 * HOUR);
+    }
+  }
+  return ids.map((id) =&gt; known[id]).filter(Boolean);
+}
+
+/** One film. `fresh` goes past the cache, for links that have to be the latest. */
+export async function film(pageid, fresh) {
+  return (fresh ? await fetchFilms({ pageids: pageid }) : await films([pageid]))[0];
+}
+
+/** Films by the name of their file: how shows.json names its episodes. */
+export async function byName(names) {
+  return cache.use("names:" + (await util.sha256(names.join("|"))), 24 * HOUR, () =&gt; fetchFilms({ titles: names.join("|") }));
+}
+
+async function fetchFilms(which) {
+  const found = await ask({
+    ...which, prop: "videoinfo", viprop: "url|size|mime|derivatives|extmetadata", viurlwidth: 640,
+    viextmetadatafilter: "ImageDescription|Artist|LicenseShortName|DateTimeOriginal|Categories",
+  });
+  const pages = (found.pages || []).filter((page) =&gt; page.videoinfo);
+  return Promise.all(pages.map(toFilm));
+}
+
+/** Keeps what we use of an answer. An add-on has 1 MB on the device, and whole answers would fill that quickly. */
+async function toFilm(page) {
+  const info = page.videoinfo[0];
+  const about = (field) =&gt; (info.extmetadata &amp;&amp; info.extmetadata[field] ? String(info.extmetadata[field].value) : "");
+  const name = page.title.replace(/^File:/, "").replace(/\.\w+$/, "");
+  const year = (name + " " + about("DateTimeOriginal")).match(/\b(18[89]\d|19\d\d|20[0-4]\d)\b/);
+  const versions = (info.derivatives || [])
+    .filter((v) =&gt; /\.webm$/.test(v.transcodekey || ""))
+    .map((v) =&gt; ({ key: v.transcodekey, height: v.height, url: clean(v.src), type: v.type }));
+  // The uploaded file itself, when a phone or TV can play it.
+  if (info.mime === "video/webm") versions.push({ key: "original", height: info.height, url: clean(info.url), type: info.mime, size: info.size });
+  return {
+    pageid: page.pageid,
+    file: page.title,
+    name: name.replace(/\s*\((18|19|20)\d\d\)/, "").trim(),
+    year: year ? Number(year[1]) : null,
+    poster: info.thumburl ? clean(info.thumburl) : null,
+    minutes: Math.max(1, Math.round((info.duration || 0) / 60)),
+    description: (await plain(about("ImageDescription"))).slice(0, 600),
+    artist: (await plain(about("Artist"))).slice(0, 80),
+    licence: about("LicenseShortName"),
+    categories: about("Categories").split("|").slice(0, 20),
+    versions,
+  };
+}
+
+/** The subtitles people wrote for a film: [{ language, page }]. They're pages named "TimedText:&lt;file&gt;.&lt;language&gt;.srt". */
+export async function subtitlePages(file) {
+  const start = file.replace(/^File:/, "") + ".";
+  return cache.use("subtitles:" + (await util.sha256(file)), 6 * HOUR, async () =&gt; {
+    const found = await ask({ list: "allpages", apnamespace: 102, apprefix: start, aplimit: 100 });
+    return found.allpages
+      .map((p) =&gt; ({ page: p.title, language: p.title.slice("TimedText:".length + start.length).replace(/\.srt$/, "") }))
+      .filter((s) =&gt; /^[a-z]{2,3}(-[a-z]+)?$/i.test(s.language));
+  });
+}
+
+/** Where the text of one of those is, as an .srt file. */
+export const subtitleUrl = (file, language) =&gt;
+  http.withQuery(API, { action: "timedtext", title: file, lang: language, trackformat: "srt" });
+
+/** How often a film's page was opened in the last two months. */
+export async function views(pageid) {
+  return cache.use("views:" + pageid, 24 * HOUR, async () =&gt; {
+    const page = ((await ask({ pageids: pageid, prop: "pageviews" })).pages || [])[0];
+    return Object.values((page &amp;&amp; page.pageviews) || {}).reduce((sum, day) =&gt; sum + (day || 0), 0);
+  });
+}
+
+// Commons adds "?utm_source=…" to its links. They work without.
+const clean = (url) =&gt; url.split("?")[0];
+
+// Descriptions come as HTML. html.select reads it like a browser would; `text` is what's left without the tags.
+async function plain(source) {
+  if (!source.includes("&lt;")) return source.trim();
+  const body = await html.selectFirst(source, "body");
+  return body ? body.text.trim() : "";
+}</code></pre></details>
+<details id="example-showsjson"><summary>shows.json</summary><pre tabindex="0"><code>[
+  {
+    "id": "commons:show:caminandes",
+    "name": "Caminandes",
+    "year": 2013,
+    "description": "A llama called Koro against the rest of Patagonia. Open films by the Blender Foundation.",
+    "episodes": [
+      { "title": "Llama Drama", "file": "File:Caminandes- Llama Drama - Short Movie.ogv" },
+      { "title": "Gran Dillama", "file": "File:Caminandes - Gran Dillama - Blender Foundation's new Open Movie.webm" },
+      { "title": "Llamigos", "file": "File:Caminandes 3 - Llamigos - Blender Animated Short.webm" }
+    ]
+  }
+]</code></pre></details>
 <h2 id="the-manifest">The manifest</h2>
 <p><code>manifest.json</code> describes the add-on.</p>
 <pre tabindex="0"><code>{
@@ -117,7 +549,7 @@
     { "key": "hdr", "label": "Prefer HDR", "type": "boolean", "default": true }
   ]
 }</code></pre>
-<div class="table" tabindex="0"><table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>A unique name: letters, digits, <code>.</code>, <code>_</code> and <code>-</code>. Never change it once people use the add-on.</td></tr><tr><td><code>kind</code></td><td><code>package</code> for JavaScript on the device, <code>remote</code> for a web server</td></tr><tr><td><code>types</code></td><td><code>movie</code>, <code>series</code> or both</td></tr><tr><td><code>resources</code></td><td>What it can do (next table)</td></tr><tr><td><code>idPrefixes</code></td><td>Only ask about titles with these ids. <code>["tt"]</code> means titles with an IMDb id. Empty means any title.</td></tr><tr><td><code>primary</code></td><td><code>true</code> if it should come first among add-ons that do the same job. FlickMaster then ticks <b>Make primary</b> when someone installs or updates it; they can untick it. Files on the device still come before it. Leave it out for add-ons that are only a backup.</td></tr><tr><td><code>minAppVersion</code></td><td>The oldest FlickMaster version your add-on works with, such as <code>"0.1.110"</code>. On an older version, FlickMaster asks people to update the app first instead of installing it. Leave it out if it works everywhere.</td></tr><tr><td><code>website</code></td><td>Your add-on's own web page, starting with <code>https://</code>, for help and news. FlickMaster shows it before installing and on the add-on's page, where people can open it, or scan it on a TV. It needs FlickMaster 0.1.116; older versions ignore it. Optional.</td></tr><tr><td><code>whatsNew</code></td><td>What this version brings, in a few plain lines (<code>\n</code> starts a new one). FlickMaster shows it when people update, and on the add-on's page. It needs FlickMaster 0.1.116. Optional.</td></tr><tr><td><code>updateUrl</code></td><td>Where new versions are, starting with <code>https://</code>: the address of your zip, or of a manifest with <code>packageUrl</code>. One address, or a list that's tried in order. See <a href="#publish-and-update">Publish and update</a>. It needs FlickMaster 0.1.116; older versions ignore it. Optional.</td></tr><tr><td><code>permissions.hosts</code></td><td>The only sites its code may contact</td></tr><tr><td><code>settings</code></td><td>What the user can fill in. FlickMaster builds the settings page for you.</td></tr></tbody></table></div>
+<div class="table" tabindex="0"><table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td><code>id</code></td><td>A unique name: letters, digits, <code>.</code>, <code>_</code> and <code>-</code>. Never change it once people use the add-on.</td></tr><tr><td><code>kind</code></td><td><code>package</code> for JavaScript on the device, <code>remote</code> for a web server</td></tr><tr><td><code>types</code></td><td><code>movie</code>, <code>series</code> or both</td></tr><tr><td><code>resources</code></td><td>What it can do (next table)</td></tr><tr><td><code>idPrefixes</code></td><td>Only ask about titles with these ids. <code>["tt"]</code> means titles with an IMDb id, <code>["tmdb:"]</code> titles with a TMDB id, and <code>["tmdb:", "tt"]</code> either one. Your code finds them in <code>media.imdbId</code> and <code>media.tmdbId</code>. Empty means any title.</td></tr><tr><td><code>primary</code></td><td><code>true</code> if it should come first among add-ons that do the same job. FlickMaster then ticks <b>Make primary</b> when someone installs or updates it; they can untick it. Files on the device still come before it. Leave it out for add-ons that are only a backup.</td></tr><tr><td><code>minAppVersion</code></td><td>The oldest FlickMaster version your add-on works with, such as <code>"0.1.110"</code>. On an older version, FlickMaster asks people to update the app first instead of installing it. Leave it out if it works everywhere.</td></tr><tr><td><code>website</code></td><td>Your add-on's own web page, starting with <code>https://</code>, for help and news. FlickMaster shows it before installing and on the add-on's page, where people can open it, or scan it on a TV. It needs FlickMaster 0.1.116; older versions ignore it. Optional.</td></tr><tr><td><code>whatsNew</code></td><td>What this version brings, in a few plain lines (<code>\n</code> starts a new one). FlickMaster shows it when people update, and on the add-on's page. It needs FlickMaster 0.1.116. Optional.</td></tr><tr><td><code>updateUrl</code></td><td>Where new versions are, starting with <code>https://</code>: the address of your zip, or of a manifest with <code>packageUrl</code>. One address, or a list that's tried in order. See <a href="#publish-and-update">Publish and update</a>. It needs FlickMaster 0.1.116; older versions ignore it. Optional.</td></tr><tr><td><code>permissions.hosts</code></td><td>The only sites its code may contact</td></tr><tr><td><code>settings</code></td><td>What the user can fill in. FlickMaster builds the settings page for you.</td></tr></tbody></table></div>
 <div class="table" tabindex="0"><table><thead><tr><th>In <code>resources</code></th><th>You write</th><th>It provides</th></tr></thead><tbody><tr><td><code>stream</code></td><td><code>streams(media)</code>, and <code>resolve(candidate)</code> if needed</td><td>Video</td></tr><tr><td><code>subtitles</code></td><td><code>subtitles(media)</code>, and <code>resolveSubtitle(track)</code> if needed</td><td>Subtitles</td></tr><tr><td><code>catalog</code></td><td><code>catalog(request)</code></td><td>Rows to browse and search</td></tr><tr><td><code>meta</code></td><td><code>meta(request)</code></td><td>Details of titles from your own catalogue</td></tr><tr><td><code>ratings</code></td><td><code>ratings(media)</code></td><td>Scores</td></tr><tr><td><code>parents_guide</code></td><td><code>parentsGuide(media)</code></td><td>What's in a title</td></tr><tr><td><code>live</code></td><td><code>channels()</code>, and <code>resolveChannel(channel)</code> if needed</td><td>Live TV channels, with a guide</td></tr></tbody></table></div>
 <h3 id="hosts">Hosts</h3>
 <p>Write hosts as <code>api.example.com</code>, <code>*.example.com</code> or <code>192.168.1.*</code>. Use <code>setting:server</code> for the address the user typed in the setting called <code>server</code>. <code>*</code> allows every site; avoid it, because people will trust your add-on less.</p>
@@ -275,9 +707,25 @@
 <p><b>Your add-on is yours.</b> You keep the copyright and decide how others may use it and pass it on. You're also responsible for what it does and for having the rights it needs. Add a licence or a line in the description if you want to say what's allowed.</p>
 <ul><li><b>Share a zip.</b> Put it online and give people the address, or send them the file.</li><li><b>Share a manifest.</b> Put <code>manifest.json</code> online with <code>"packageUrl"</code> set to the zip's address. People install from the address of the manifest.</li><li><b>Update.</b> Raise <code>version</code>, keep the same <code>id</code>, and replace the file at the same address. Installing it again always replaces the old one. A remote add-on's answers change as soon as your server's do.</li></ul>
 <h3 id="let-it-update-by-itself">Let it update by itself</h3>
-<p>Set <code>updateUrl</code> in your manifest to the address of your zip, or of an online <code>manifest.json</code> with <code>packageUrl</code>. A manifest is better: FlickMaster then only downloads the zip when there's a new version. It works however people got your add-on, also from a friend's file.</p>
-<p>Each version says where the next one is. To move, put out a version at the old address with the new address in its <code>updateUrl</code>; FlickMaster looks there from then on. Keep the old address up for a while, for people who open the app rarely.</p>
-<p><code>updateUrl</code> can also be a list. FlickMaster tries the addresses in order and goes to the next when one can't be reached or has something else on it. Put your add-on on two different sites, and each new version on both, so it can still update if one goes down.</p>
+<p>Set <code>updateUrl</code> in your manifest to the address of an online <code>manifest.json</code>, or of your zip. It works however people got your add-on, also from a friend's file.</p>
+<p><b>With an online manifest.</b> This is the better way: the daily look only downloads a tiny file, and the zip only when there's a new version. There are two manifests, each with its own job.</p>
+<p>The one <b>inside the zip</b> is the add-on itself, with all its fields. Its <code>updateUrl</code> says where to look:</p>
+<pre tabindex="0"><code>"version": "1.0.0",
+"updateUrl": "https://example.com/films/manifest.json"</code></pre>
+<p>The one <b>online</b>, always at that address, says what's newest and where its zip is. It needs only these fields:</p>
+<pre tabindex="0"><code>{
+  "id": "yourname.films",
+  "name": "My films",
+  "version": "1.1.0",
+  "kind": "package",
+  "packageUrl": "https://example.com/films/films-1.1.0.zip"
+}</code></pre>
+<p>Add <code>minAppVersion</code> there too if you use it. <code>packageUrl</code> is one address, not a list. For each new version:</p>
+<ol><li>Raise <code>version</code> inside the zip, and write <code>whatsNew</code> there.</li><li>Put the new zip online, under any name.</li><li>Last, change <code>version</code> and <code>packageUrl</code> in the online manifest. Use the same <code>version</code> as in the zip: if only the online one is higher, the zip is downloaded each day and never installed.</li></ol>
+<p><b>With only a zip.</b> Set <code>updateUrl</code> to the zip's own address and replace the zip there for each new version. Its address must stay the same, so leave the version out of its name. The whole zip is downloaded at each look, so this suits small add-ons.</p>
+<p>Either way, the address must give the file itself, not a page with a download button. The address can end in anything: FlickMaster looks at what's in the file, not at its name. Only an add-on on a web server needs the name <code>manifest.json</code>.</p>
+<p>Only the <code>updateUrl</code> inside the installed add-on counts, so each version says where the next one is. To move, put out a version at the old address with the new address in its <code>updateUrl</code>; FlickMaster looks there from then on. Keep the old address up for a while, for people who open the app rarely.</p>
+<p><code>updateUrl</code> can also be a list. FlickMaster tries the addresses in order and goes to the next when one can't be reached or has something else on it. Put an online manifest on two different sites, each with a <code>packageUrl</code> to the zip on its own site: if the manifest or the zip of the first can't be downloaded, the second is used. Put each new version on both, because a site that still has the old one counts as nothing new.</p>
 <p>From version 0.1.116, FlickMaster looks once a day, when it opens. If the <code>version</code> there is higher and the <code>id</code> is the same, it installs it and keeps the user's settings. It asks the user first if the new version has more in <code>resources</code> or <code>permissions.hosts</code>, or now uses <code>webview</code>, or if either address doesn't start with <code>https://</code>. People can switch this off on the add-on's page.</p>
 <p>Without <code>updateUrl</code>, FlickMaster looks at the address the add-on was installed from. One installed from a file then stays as it is.</p>
 <p>To keep others from reading your files, install the add-on in FlickMaster, tap the share button on its page, switch on <b>Lock the shared file</b> and tap <b>Share</b>. The shared .zip installs as usual but can't be opened, and stays locked when passed on. It isn't a safe for secrets: never put passwords or private keys in an add-on. Keep your own unlocked copy.</p>
@@ -296,6 +744,10 @@
   const { repo, backup } = document.documentElement.dataset, newest = (url) => document.querySelectorAll("[data-apk]").forEach((a) => { a.href = url; });
   fetch("https://api.github.com/repos/" + repo + "/releases/latest").then((r) => r.ok ? r.json() : null).then((latest) => newest(latest.assets.find((f) => f.name.endsWith(".apk")).browser_download_url))
     .catch(() => backup && fetch(backup + "/latest.json").then((r) => r.json()).then((l) => newest(backup + "/" + l.file))).catch(() => {});
+  // A link to one of the example's files also opens it.
+  const unfold = () => { const d = location.hash.startsWith("#example-") && document.getElementById(location.hash.slice(1)); if (d) { d.open = true; d.scrollIntoView(); } };
+  addEventListener("hashchange", unfold); unfold();
+  document.querySelectorAll('a[href^="#example-"]').forEach((a) => a.addEventListener("click", () => setTimeout(unfold)));
   // Where the reader is, in the list at the side.
   const links = new Map([...document.querySelectorAll(".toc a")].map((a) => [a.hash.slice(1), a])), heads = [...document.querySelectorAll("main h2")];
   const mark = () => { let at = heads[0]; for (const h of heads) if (h.getBoundingClientRect().top < 140) at = h; links.forEach((a, id) => a.classList.toggle("now", id === at.id)); };
