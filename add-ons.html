@@ -556,6 +556,7 @@ async function plain(source) {
 <h3 id="settings">Settings</h3>
 <div class="table" tabindex="0"><table><thead><tr><th><code>type</code></th><th>Shown as</th><th>Your code gets</th></tr></thead><tbody><tr><td><code>text</code>, <code>password</code>, <code>url</code></td><td>A text box</td><td>Text</td></tr><tr><td><code>number</code></td><td>A number box</td><td>A number</td></tr><tr><td><code>boolean</code></td><td>A switch</td><td><code>true</code> or <code>false</code></td></tr><tr><td><code>select</code></td><td>Buttons side by side for a few short options, otherwise a list; pick one</td><td>The chosen <code>value</code></td></tr><tr><td><code>multiselect</code></td><td>A list, pick any</td><td>An array of chosen <code>value</code>s</td></tr></tbody></table></div>
 <p><code>select</code> and <code>multiselect</code> need <code>"options": [{ "value": "en", "label": "English" }]</code>. You can add a <code>description</code>, a <code>default</code>, and <code>"required": true</code> to any setting. Descriptions are always shown in full, so write as much as people need.</p>
+<p>Long keys and addresses are no trouble on a TV: people can press <b>Type it on your phone</b>, scan a code, and paste them there. You don't have to do anything for it.</p>
 <p>To sort settings into sections, put those that belong together inside a group. All settings share one card, and each group gets its own heading in it:</p>
 <pre tabindex="0"><code>"settings": [
   { "key": "firstOnly", "label": "Stop at the first server that works", "type": "boolean", "default": true },
