@@ -259,7 +259,7 @@
     .reel .tv { padding: 4px 0; border-radius: 0; } .reel .tv img, .reel .tv canvas { border-radius: 0; }
     .stage .reel .phone { z-index: 3; right: var(--pad); bottom: 0; width: calc(var(--hand) * .467); padding: 5px; border-radius: 24px; } .reel .phone img, .reel .phone .turn canvas { border-radius: 19px; }
     .said { position: absolute; left: var(--pad); right: calc(var(--hand) * .467 + var(--pad) + 14px); top: calc(56.25vw + 8px); bottom: 0; display: flex; flex-direction: column; justify-content: center; min-height: 0; margin: 0; padding: 0; text-align: left; } .said h3 { font-size: clamp(24px, 7.6vw, 38px); } .said p { margin: 6px 0 0; font-size: 16px; line-height: 1.38; text-wrap: pretty; }
-    .player { position: relative; margin-top: 14px; width: 100%; } .hold { position: absolute; z-index: 4; right: calc(12px - var(--pad)); bottom: calc(100% + var(--reel) - 42px); width: 44px; height: 44px; margin: 0; padding: 10px; background: rgb(0 0 0 / .6); } .hold svg { width: 24px; height: 24px; } .bar button { min-height: 64px; padding: 36px 0 6px; font-size: clamp(12.5px, 3.55vw, 15px); white-space: nowrap; }
+    #watch .bar { grid-template-columns: 1fr 1fr 1fr 1.32fr 1fr 1fr; } .player { position: relative; margin-top: 14px; width: 100%; } .hold { position: absolute; z-index: 4; right: calc(12px - var(--pad)); bottom: calc(100% + var(--reel) - 42px); width: 44px; height: 44px; margin: 0; padding: 10px; background: rgb(0 0 0 / .6); } .hold svg { width: 24px; height: 24px; } .bar button { min-height: 64px; padding: 36px 0 6px; font-size: clamp(12.5px, 3.55vw, 15px); white-space: nowrap; }
     .shelf::before { --tall: 560px; } .stage.shelf::before { opacity: .6; }
     /* The whole opening is one screen: the logo takes the room the words leave. */
     .hero { min-height: calc(100svh - 58px); grid-template-columns: 1fr; align-content: center; gap: 14px; padding-block: 12px 16px; }
@@ -398,7 +398,7 @@
         <button type="button" aria-current="true" data-say="Open the app and there's something to watch. Flick through movies and shows, or search with your voice.">Browse</button>
         <button type="button" aria-current="false" data-say="Read what it's about, save it for later, or see more like it.">Choose</button>
         <button type="button" aria-current="false" data-say="Press Play. Your add-ons find somewhere to play it, and it starts.">Watch</button>
-        <button type="button" aria-current="false" data-say="Started on your phone? Tap To TV. It carries on from the same second, with your phone as the remote.">To TV</button>
+        <button type="button" aria-current="false" data-say="Started on your phone? Cast it to your TV. It carries on from the same second, with your phone as the remote.">Cast to TV</button>
         <button type="button" aria-current="false" data-say="Your teams, your shows, the news and films, on cards that show what's on right now.">Live TV</button>
         <button type="button" aria-current="false" data-say="See what's on next on your channels, and pick something for later.">Guide</button>
       </div>
