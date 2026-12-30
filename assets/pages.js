@@ -33,8 +33,8 @@
   if (sky) {
     const next = random(7), bits = Array.from({ length: 2400 }, () => ({ s: next(), w: next() * 6.28, v: .3 + next() * .9, c: ["7,133,90", "18,165,110", "53,199,142", "3,92,61"][Math.floor(next() * 4)] }));
     scene(sky, (g, W, H, t) => {
-      const side = W < 760 ? 54 : 84, tall = side * .866, off = scrollY * .18 % (tall * 2), far = Math.max(W, H) * .62;
-      const lights = [[W * (.82 + .14 * Math.sin(t * .11)), H * (.16 + .16 * Math.cos(t * .13)), 1], [W * (.08 + .12 * Math.cos(t * .09)), H * (.86 + .12 * Math.sin(t * .12)), .7]];
+      const side = W < 760 ? 54 : 84, tall = side * .866, off = lite ? 0 : scrollY * .18 % (tall * 2), high = lite ? Math.max(H, screen.height) : H, far = Math.max(W, high) * .62;
+      const lights = [[W * (.82 + .14 * Math.sin(t * .11)), high * (.16 + .16 * Math.cos(t * .13)), 1], [W * (.08 + .12 * Math.cos(t * .09)), high * (.86 + .12 * Math.sin(t * .12)), .7]];
       let n = 0;
       for (let row = 0, y = -off; y < H; row++, y += tall) for (let k = -1; k * side / 2 < W; k++) {
         const b = bits[(n++ * 7 + row * 13) % 2400], x = k * side / 2, up = (k + row) & 1, cx = x + side / 2, cy = y + tall / 2; let light = 0;
@@ -52,15 +52,16 @@
   if (night) {
     const next = random(7), all = Array.from({ length: 900 }, () => { const near = next() ** 5; return { x: next(), y: next(), r: .6 + near * 1.7, glow: .5 + next() * .5, phase: next() * 6.28, pace: .5 + next() * 1.9, drift: .8 + near * 5, tint: next() < .3 }; });
     scene(night, (g, W, H, t) => {
-      const many = Math.min(900, Math.round(W * H / 1500));
+      // Placed by the screen, not by the window: a phone hides its address bar on the way down, and the stars must not move for that.
+      const tall = Math.max(H, screen.height), many = Math.min(900, Math.round(W * tall / 1500));
       for (let i = 0; i < many; i++) {
-        const s = all[i], x = (s.x * W + t * s.drift) % W, y = s.y * H, a = s.glow * (.62 + .38 * Math.sin(t / s.pace + s.phase)); g.fillStyle = s.tint ? "#96f0c8" : "#fff";
+        const s = all[i], x = (s.x * W + t * s.drift) % W, y = s.y * tall, a = s.glow * (.62 + .38 * Math.sin(t / s.pace + s.phase)); g.fillStyle = s.tint ? "#96f0c8" : "#fff";
         if (s.r > 1.5) { g.globalAlpha = a * .16; g.beginPath(); g.arc(x, y, s.r * 3.4, 0, 6.29); g.fill(); }
         g.globalAlpha = a; if (s.r < .9) g.fillRect(x - s.r * .8, y - s.r * .8, s.r * 1.6, s.r * 1.6); else { g.beginPath(); g.arc(x, y, s.r, 0, 6.29); g.fill(); }
       }
       g.globalAlpha = 1; const turn = Math.floor(t / 9), k = t % 9 / .9;
       if (k < 1 && !calm.matches) {
-        const x = W * (.25 + turn * .37 % .6) + k * 340, y = H * (.06 + turn * .23 % .3) + k * 150, tail = g.createLinearGradient(x, y, x - 130, y - 57);
+        const x = W * (.25 + turn * .37 % .6) + k * 340, y = tall * (.06 + turn * .23 % .3) + k * 150, tail = g.createLinearGradient(x, y, x - 130, y - 57);
         tail.addColorStop(0, `rgb(255 255 255 / ${Math.sin(k * Math.PI)})`); tail.addColorStop(1, "rgb(140 240 200 / 0)"); g.strokeStyle = tail; g.lineWidth = 1.8; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 130, y - 57); g.stroke();
       }
     }, lite ? 20 : 24);
