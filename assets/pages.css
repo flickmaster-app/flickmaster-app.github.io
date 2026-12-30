@@ -20,7 +20,7 @@ img { max-width: 100%; height: auto; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 24px; } .how { color: var(--text); font-weight: 700; }
 .fine { font-size: 16px; color: var(--muted); }
 .live .button, .live .pick .ours { background: var(--fill, none), var(--green); } .live .pick .ours { background: linear-gradient(rgb(0 14 9 / .8), rgb(0 14 9 / .8)), var(--fill, none), #062c20; }
-#sky { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100%; }
+#sky, #stars { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100%; }
 /* The finale: the download, as big as the screen. */
 .get { position: relative; isolation: isolate; overflow: hidden; width: 100vw; margin: 120px calc(50% - 50vw) 0; padding: clamp(70px, 11vh, 130px) 22px 0; text-align: center; background: linear-gradient(#0000, #03110f 30%, #07402d); }
 #sparks { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
@@ -42,33 +42,24 @@ img { max-width: 100%; height: auto; }
 .live .stagelight img { transition: transform 1.3s cubic-bezier(.2, .8, .2, 1), opacity .8s; } .live .get:not(.in) .tv { opacity: 0; transform: rotateX(48deg) translateY(120px); } .live .get:not(.in) .hand { opacity: 0; transform: translateY(260px); } .live .stagelight .hand { transition-delay: .25s; }
 .get + footer, main:has(.get) + footer { margin-top: 0; }
 @keyframes float { 50% { transform: translateY(-12px); } } @keyframes shine { 0%, 45% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }
-/* The story: chapters on the way down, with the triangles behind them. */
-#tale { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100%; }
-#far { position: fixed; z-index: 5; left: 0; top: 0; width: 100%; height: 4px; background: var(--fill, none), var(--mint); transform: scaleX(0); transform-origin: 0 0; }
-.tale header { position: relative; z-index: 2; }
-.scene { margin-top: 34svh; } .scene.open { margin-top: 0; min-height: calc(100svh - 90px); }
-.open, .mid { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.scene h2 { margin: 0; font-size: clamp(38px, 6.6vw, 82px); font-weight: 800; line-height: 1.02; letter-spacing: -.04em; } .scene h2 em { font-style: normal; color: #ff9a55; }
-.scene p { max-width: 27em; margin-top: 22px; font-size: clamp(19px, 1.9vw, 23px); line-height: 1.5; color: #dfe6e3; }
-.gem { width: min(300px, 58vw, 34svh); animation: float 8s ease-in-out infinite; }
-.open h1 { margin-top: 20px; font-size: clamp(42px, 7.6vw, 96px); font-weight: 800; letter-spacing: -.045em; line-height: 1; } .open .lead { max-width: 28em; }
-.band { width: 100%; height: 32svh; margin-top: 4svh; } [data-look=hush] .band { height: 18svh; } [data-look=loud] .band { height: 84svh; margin-top: 0; }
-[data-look=wall] { width: 100vw; min-height: 100svh; margin-inline: calc(50% - 50vw); padding: 60px 22px; background: radial-gradient(closest-side, rgb(0 0 0 / .82), transparent); }
-.scene .pull { max-width: none; margin: 0; font-size: clamp(34px, 6.2vw, 78px); font-weight: 800; line-height: 1.05; letter-spacing: -.04em; color: var(--text); } .pull em { font-style: normal; color: var(--mint); } .live .pull em { padding-bottom: .1em; color: transparent; background: var(--sea); -webkit-background-clip: text; background-clip: text; }
-.first { width: min(760px, 100%); margin-top: 40px; border-radius: 18px; }
-.step { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: center; margin-top: 14svh; } .step:nth-of-type(even) p { order: -1; } .step:nth-of-type(even) { grid-template-columns: 1fr 1.5fr; }
-.step img { display: block; border: 1px solid rgb(255 255 255 / .16); border-radius: 18px; } .step.tall img { width: min(300px, 70%); margin: 0 auto; border-radius: 30px; } .scene .step p { margin: 0; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.3; letter-spacing: -.01em; }
-.scene .creep { margin-top: 24svh; text-align: center; }
-.live .step img, .live .step p { transition: opacity .6s, transform .8s cubic-bezier(.2, .8, .2, 1); } .live .step:not(.in) img, .live .step:not(.in) p { opacity: 0; transform: translateY(50px); }
-.gemstone { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; } .gemstone .polished { order: 1; width: 112%; aspect-ratio: 1; } .scene p.jewel { color: var(--text); font-weight: 700; }
-.tale .get { margin-top: 20svh; }
+/* The story: centered text and pictures. Only the logo moves. */
+.part { margin-top: 120px; text-align: center; } .part:first-child { margin-top: 48px; }
+.part h1, .part h2 { margin: 0 auto; font-size: clamp(36px, 5.4vw, 64px); font-weight: 800; line-height: 1.06; letter-spacing: -.035em; }
+.part p { max-width: 31em; margin: 20px auto 0; font-size: clamp(19px, 1.9vw, 22px); line-height: 1.55; } .part .fine { font-size: 16px; }
+.gem { width: min(260px, 56vw); margin: 0 auto 18px; animation: float 8s ease-in-out infinite; }
+.part .sound, .screen, .four { display: block; margin: 48px auto 0; } .screen { width: min(860px, 100%); } .screen, .four img { border: 1px solid rgb(255 255 255 / .16); border-radius: 18px; }
+.four { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .four img { display: block; width: 100%; }
+.stars i:nth-of-type(4) { left: 62%; top: 18%; animation-delay: .7s; } .stars i:nth-of-type(5) { left: 52%; top: 58%; animation-delay: 2s; }
+.tale .get { margin-top: 60px; padding-top: 40px; background: linear-gradient(#0000 40%, rgb(7 64 45 / .9)); } .live .tale .stagelight img { transition: none; }
+.live .tale .get:not(.in) .tv { opacity: 1; transform: rotateX(16deg); } .live .tale .get:not(.in) .hand { opacity: 1; transform: none; } .tale .get .gem { width: min(380px, 72vw); } .tale .get .button::after { display: none; }
 @media (max-width: 760px) {
   .get { margin-top: 80px; } .get .actions { flex-direction: column; } .get .button { width: 100%; max-width: 420px; padding: 0 20px; font-size: 19px; } .stagelight { aspect-ratio: 1000 / 620; } .stagelight .tv { width: 100%; border-radius: 14px; } .stagelight .hand { width: 30%; right: 2%; }
-  .stars, .gem { animation: none !important; } .stagelight img { box-shadow: none !important; }
-  .scene { margin-top: 26svh; } .step, .step:nth-of-type(even) { grid-template-columns: 1fr; gap: 18px; margin-top: 12svh; } .step:nth-of-type(even) p { order: 0; } .step.tall img { width: 66%; } [data-look=loud] .band { height: 70svh; }
-  .gemstone { grid-template-columns: 1fr; gap: 24px; } .gemstone .polished { order: 0; width: 88%; margin: 0 auto; }
+  .stagelight img { box-shadow: none !important; }
+  .part { margin-top: 64px; } .part:first-child { margin-top: 24px; } .part h1, .part h2 { font-size: 34px; } .part p { margin-top: 14px; font-size: 18px; line-height: 1.5; } .part .fine { font-size: 15px; }
+  .gem { width: 190px; margin-bottom: 10px; } .part .sound, .screen, .four { margin-top: 26px; } .four { gap: 8px; } .screen, .four img { border-radius: 10px; }
+  .tale { padding-bottom: 28px; } .tale .get { margin-top: 24px; padding-top: 20px; } .tale .get .gem { width: 220px; } .tale .stagelight { margin-top: 26px; aspect-ratio: 1000 / 540; } .tale .get p { font-size: 18px; } .tale .get .actions { margin-top: 24px; } .tale .get + footer { padding-top: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { .get .glow, .get .button::after, .gem, .stars i { animation: none !important; } .live .stagelight img, .live .step img, .live .step p { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .get .glow, .get .button::after, .gem, .stars i { animation: none !important; } .live .stagelight img { transition: none; } }
 /* Features */
 .jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
 .jump a { padding: 9px 18px; border-radius: 99px; background: var(--raised); color: var(--soft); font-size: 16px; font-weight: 600; text-decoration: none; } .jump a:hover { color: var(--text); }

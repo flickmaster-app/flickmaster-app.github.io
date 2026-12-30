@@ -47,6 +47,25 @@
     }, lite ? 0 : 10);   // on a phone it is drawn once
   }
 
+  // The night sky of the home page, behind the whole story: stars that glimmer and drift, now and then a shooting star.
+  const night = document.getElementById("stars");
+  if (night) {
+    const next = random(7), all = Array.from({ length: 900 }, () => { const near = next() ** 5; return { x: next(), y: next(), r: .6 + near * 1.7, glow: .5 + next() * .5, phase: next() * 6.28, pace: .5 + next() * 1.9, drift: .8 + near * 5, tint: next() < .3 }; });
+    scene(night, (g, W, H, t) => {
+      const many = Math.min(900, Math.round(W * H / 1500));
+      for (let i = 0; i < many; i++) {
+        const s = all[i], x = (s.x * W + t * s.drift) % W, y = s.y * H, a = s.glow * (.62 + .38 * Math.sin(t / s.pace + s.phase)); g.fillStyle = s.tint ? "#96f0c8" : "#fff";
+        if (s.r > 1.5) { g.globalAlpha = a * .16; g.beginPath(); g.arc(x, y, s.r * 3.4, 0, 6.29); g.fill(); }
+        g.globalAlpha = a; if (s.r < .9) g.fillRect(x - s.r * .8, y - s.r * .8, s.r * 1.6, s.r * 1.6); else { g.beginPath(); g.arc(x, y, s.r, 0, 6.29); g.fill(); }
+      }
+      g.globalAlpha = 1; const turn = Math.floor(t / 9), k = t % 9 / .9;
+      if (k < 1 && !calm.matches) {
+        const x = W * (.25 + turn * .37 % .6) + k * 340, y = H * (.06 + turn * .23 % .3) + k * 150, tail = g.createLinearGradient(x, y, x - 130, y - 57);
+        tail.addColorStop(0, `rgb(255 255 255 / ${Math.sin(k * Math.PI)})`); tail.addColorStop(1, "rgb(140 240 200 / 0)"); g.strokeStyle = tail; g.lineWidth = 1.8; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 130, y - 57); g.stroke();
+      }
+    }, lite ? 20 : 24);
+  }
+
   // The finale: triangles rise like sparks from under the TV.
   const finale = document.getElementById("sparks");
   if (finale) {
@@ -63,5 +82,5 @@
     }, 30);
   }
   const show = new IntersectionObserver((all) => all.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); show.unobserve(e.target); } }), { threshold: .15 });
-  document.querySelectorAll(".get, main > section, main > .shot, main > .list, main > .pick, main > .beside, .step").forEach((el) => show.observe(el));
+  document.querySelectorAll(".get, main > section, main > .shot, main > .list, main > .pick, main > .beside").forEach((el) => show.observe(el));
 })();
