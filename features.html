@@ -19,6 +19,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "FlickMaster features: what the player can do", "description": "Casting, a phone remote, clear voices, subtitles, picture controls, your own files, Live TV, playlists and add-ons. What FlickMaster does, in plain words.", "url": "https://flickmaster.pages.dev/features", "image": "https://flickmaster.pages.dev/assets/banner.png", "publisher": {"@type": "Organization", "name": "FlickMaster", "url": "https://flickmaster.pages.dev/"}}</script>
 </head>
 <body>
+<canvas id="sky" aria-hidden="true"></canvas>
 <header><a class="home" href="./"><img src="assets/logo.svg" alt="" width="40" height="40">FlickMaster</a><a href="features.html" aria-current="page">Features</a><a href="story.html">Our story</a><a href="compare.html">Why FlickMaster?</a><a class="button small" data-apk href="./#install"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span>Download</span></a></header>
 <main>
   <h1>What FlickMaster can do</h1>
@@ -124,12 +125,16 @@
     <p>And it keeps growing with every update.</p>
   </section>
   <section class="get">
-    <h2>One app for all of it</h2>
+    <canvas id="sparks" aria-hidden="true"></canvas>
+    <img class="glow" src="assets/logo-glitter.svg" alt="" width="540" height="540" loading="lazy">
+    <h2>All of it. <em>One app.</em></h2>
     <p>For Android phones and Android TV. Ready in a couple of minutes.</p>
     <div class="actions"><a class="button" data-apk href="./#install"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span data-version>Download FlickMaster</span></a><a class="how" href="./#install">How to install</a></div>
+    <div class="stagelight" aria-hidden="true"><img class="tv" src="assets/tv-player.webp" alt="" width="1280" height="720" loading="lazy"><img class="hand" src="assets/phone-remote.webp" alt="" width="540" height="1171" loading="lazy"></div>
   </section>
 </main>
 <footer><p><a href="./">Home</a> &nbsp; <a href="features.html">Features</a> &nbsp; <a href="story.html">Our story</a> &nbsp; <a href="compare.html">Why FlickMaster?</a> &nbsp; <a href="quiet-dialogue.html">Quiet dialogue, loud action</a> &nbsp; <a href="terms.html">Terms of use</a> &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="contact.html">Contact</a></p></footer>
+<script src="assets/pages.js"></script>
 <script src="assets/download.js"></script>
 </body>
 </html>

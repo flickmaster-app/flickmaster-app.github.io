@@ -1,0 +1,67 @@
+// The look of the story, features and Why pages: the logo's triangles on buttons and the name, a slow mosaic sky behind the text, sparks in the finale.
+(() => {
+  const root = document.documentElement, calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const random = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647, clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+  /** Rows of triangles in close shades of one colour, as a picture that repeats. */
+  const tile = (rgb, side, spread, seed) => {
+    const c = document.createElement("canvas"), g = c.getContext("2d"), next = random(seed), tall = side * .866; c.width = 900; c.height = Math.ceil(tall * 10);
+    for (let y = 0, row = 0; y < c.height; y += tall, row++) for (let x = row % 2 ? -side * 1.5 : -side; x < c.width + side; x += side)
+      for (const p of [[x, y + tall, x + side / 2, y, x + side, y + tall], [x + side / 2, y, x + side * 1.5, y, x + side, y + tall]]) {
+        const f = (next() * 2 - 1) * spread; g.fillStyle = g.strokeStyle = `rgb(${rgb.map((v) => clamp(v + f)).join()})`;
+        g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(p[2], p[3]); g.lineTo(p[4], p[5]); g.closePath(); g.fill(); g.stroke();
+      }
+    return `url(${c.toDataURL()})`;
+  };
+  root.style.setProperty("--fill", tile([7, 133, 90], 30, 17, 11));
+  root.style.setProperty("--silver", tile([216, 224, 234], 24, 36, 21));
+  root.style.setProperty("--sea", tile([38, 184, 128], 24, 40, 22));
+  root.classList.add("live");
+
+  /** Draws on [canvas] while it's on screen, [pace] times a second at most. Once, for people who want no movement. */
+  const scene = (canvas, draw, pace = 60) => {
+    const g = canvas.getContext("2d"); let W = 0, H = 0, seen = false, frame = 0, last = 0;
+    const once = (ms) => { g.clearRect(0, 0, W, H); draw(g, W, H, ms / 1000); };
+    const run = (ms) => { frame = 0; if (!seen || calm.matches) return; if (ms - last > 1000 / pace - 4) { last = ms; once(ms); } frame = requestAnimationFrame(run); };
+    const size = () => { const d = Math.min(devicePixelRatio || 1, 1.5), w = canvas.clientWidth, h = canvas.clientHeight; if (w === W && h === H) return; W = w; H = h; canvas.width = W * d; canvas.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); once(performance.now()); };
+    new ResizeObserver(size).observe(canvas); size();
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !frame) frame = requestAnimationFrame(run); }).observe(canvas);
+    calm.addEventListener("change", () => { if (!frame) frame = requestAnimationFrame(run); });
+  };
+
+  // The sky behind the page: big triangles that light up as a slow light wanders over them. It follows the page a little.
+  const sky = document.getElementById("sky");
+  if (sky) {
+    const next = random(7), bits = Array.from({ length: 2400 }, () => ({ s: next(), w: next() * 6.28, v: .3 + next() * .9, c: ["7,133,90", "18,165,110", "53,199,142", "3,92,61"][Math.floor(next() * 4)] }));
+    scene(sky, (g, W, H, t) => {
+      const side = W < 760 ? 54 : 84, tall = side * .866, off = scrollY * .18 % (tall * 2), far = Math.max(W, H) * .62;
+      const lights = [[W * (.82 + .14 * Math.sin(t * .11)), H * (.16 + .16 * Math.cos(t * .13)), 1], [W * (.08 + .12 * Math.cos(t * .09)), H * (.86 + .12 * Math.sin(t * .12)), .7]];
+      let n = 0;
+      for (let row = 0, y = -off; y < H; row++, y += tall) for (let k = -1; k * side / 2 < W; k++) {
+        const b = bits[(n++ * 7 + row * 13) % 2400], x = k * side / 2, up = (k + row) & 1, cx = x + side / 2, cy = y + tall / 2; let light = 0;
+        for (const [lx, ly, p] of lights) light += p * Math.max(0, 1 - Math.hypot(cx - lx, cy - ly) / far) ** 2;
+        light *= (.1 + .32 * b.s) * (.65 + .35 * Math.sin(t * b.v + b.w)); if (light < .012) continue;
+        g.fillStyle = `rgb(${b.c},${light.toFixed(3)})`; g.beginPath();
+        if (up) { g.moveTo(x, y + tall); g.lineTo(cx, y); g.lineTo(x + side, y + tall); } else { g.moveTo(x, y); g.lineTo(x + side, y); g.lineTo(cx, y + tall); }
+        g.fill();
+      }
+    }, 24);
+  }
+
+  // The finale: triangles rise like sparks from under the TV.
+  const finale = document.getElementById("sparks");
+  if (finale) {
+    const next = random(41), sparks = Array.from({ length: 150 }, () => ({ x: next(), p: next(), v: .03 + next() * .07, s: 3 + next() ** 3 * 20, r: next() * 6.28, w: .3 + next(), c: ["#07855a", "#12a56e", "#35c78e", "#c9f2e0", "#035c3d"][Math.floor(next() * 5)] }));
+    scene(finale, (g, W, H, t) => {
+      const many = Math.min(150, W / 7);
+      for (let i = 0; i < many; i++) {
+        const b = sparks[i], p = (b.p + t * b.v) % 1, x = (b.x + Math.sin(t * b.w + b.r) * .012) * W, y = H * (1.04 - p * 1.1), turn = b.r + t * b.w, size = b.s * (1 - p * .5);
+        g.globalAlpha = Math.min(1, p * 6) * (1 - p) * .85; g.fillStyle = b.c; g.beginPath();
+        for (let k = 0; k < 3; k++) g.lineTo(x + Math.cos(turn + k * 2.094) * size, y + Math.sin(turn + k * 2.094) * size);
+        g.fill();
+      }
+      g.globalAlpha = 1;
+    });
+  }
+  const show = new IntersectionObserver((all) => all.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); show.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll(".get, main > section, main > .shot, main > .list, main > .pick, main > .beside").forEach((el) => show.observe(el));
+})();
