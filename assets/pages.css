@@ -55,9 +55,9 @@ img { max-width: 100%; height: auto; }
 @media (max-width: 760px) {
   .get { margin-top: 80px; } .get .actions { flex-direction: column; } .get .button { width: 100%; max-width: 420px; padding: 0 20px; font-size: 19px; } .stagelight { aspect-ratio: 1000 / 620; } .stagelight .tv { width: 100%; border-radius: 14px; } .stagelight .hand { width: 30%; right: 2%; }
   .stagelight img { box-shadow: none !important; }
-  .part { margin-top: 64px; } .part:first-child { margin-top: 24px; } .part h1, .part h2 { font-size: 34px; } .part p { margin-top: 14px; font-size: 18px; line-height: 1.5; } .part .fine { font-size: 15px; }
-  .gem { width: 190px; margin-bottom: 10px; } .part .sound, .screen, .four { margin-top: 26px; } .four { gap: 8px; } .screen, .four img { border-radius: 10px; }
-  .tale { padding-bottom: 28px; } .tale .get { margin-top: 24px; padding-top: 20px; } .tale .get .gem { width: 220px; } .tale .stagelight { margin-top: 26px; aspect-ratio: 1000 / 540; } .tale .get p { font-size: 18px; } .tale .get .actions { margin-top: 24px; } .tale .get + footer { padding-top: 16px; }
+  .part { margin-top: 46px; } .part:first-child { margin-top: 12px; } .part h1, .part h2 { font-size: 33px; } .part p { margin-top: 10px; font-size: 17px; line-height: 1.45; } .part .fine { font-size: 15px; }
+  .gem { width: 150px; margin-bottom: 6px; } .part .sound, .screen, .four { margin-top: 18px; } .four { gap: 8px; } .screen, .four img { border-radius: 10px; }
+  .tale { padding-bottom: 28px; } .tale .get { margin-top: 8px; padding-top: 14px; } .tale .get .gem { width: 200px; } .tale .stagelight { margin-top: 20px; aspect-ratio: 1000 / 440; } .tale .get p { margin-top: 12px; font-size: 17px; line-height: 1.45; } .tale .get .actions { gap: 10px; margin-top: 18px; } .tale .get + footer { padding-top: 6px; } .tale { padding-top: 16px; padding-bottom: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .get .glow, .get .button::after, .gem, .stars i { animation: none !important; } .live .stagelight img { transition: none; } }
 /* Features */
