@@ -3,69 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>It started with a whisper and an explosion: the FlickMaster story</title>
-<meta name="description" content="FlickMaster began as a small fix for films that are too quiet and too loud at once. Then it grew into the only app a TV needs.">
+<title>It was only meant to fix the sound: the FlickMaster story</title>
+<meta name="description" content="FlickMaster began as a small audio project, because movies were too loud and too quiet at the same time. Then it grew.">
 <link rel="canonical" href="https://flickmaster.pages.dev/story">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://flickmaster.pages.dev/story">
-<meta property="og:title" content="It started with a whisper and an explosion: the FlickMaster story">
-<meta property="og:description" content="FlickMaster began as a small fix for films that are too quiet and too loud at once. Then it grew into the only app a TV needs.">
+<meta property="og:title" content="It was only meant to fix the sound: the FlickMaster story">
+<meta property="og:description" content="FlickMaster began as a small audio project, because movies were too loud and too quiet at the same time. Then it grew.">
 <meta property="og:image" content="https://flickmaster.pages.dev/assets/banner.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/pages.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "It started with a whisper and an explosion: the FlickMaster story", "description": "FlickMaster began as a small fix for films that are too quiet and too loud at once. Then it grew into the only app a TV needs.", "url": "https://flickmaster.pages.dev/story", "image": "https://flickmaster.pages.dev/assets/banner.png", "publisher": {"@type": "Organization", "name": "FlickMaster", "url": "https://flickmaster.pages.dev/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "It was only meant to fix the sound: the FlickMaster story", "description": "FlickMaster began as a small audio project, because movies were too loud and too quiet at the same time. Then it grew.", "url": "https://flickmaster.pages.dev/story", "image": "https://flickmaster.pages.dev/assets/banner.png", "publisher": {"@type": "Organization", "name": "FlickMaster", "url": "https://flickmaster.pages.dev/"}}</script>
 </head>
 <body class="tale">
 <canvas id="tale" aria-hidden="true"></canvas>
+<div id="far" aria-hidden="true"></div>
 <header><a class="home" href="./"><img src="assets/logo.svg" alt="" width="40" height="40">FlickMaster</a><a href="features.html">Features</a><a href="story.html" aria-current="page">Our story</a><a href="compare.html">Why FlickMaster?</a><a class="button small" data-apk href="./#install"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span>Download</span></a></header>
 <main>
-  <section class="scene open" data-look="dust"><div class="pin">
-    <img class="gem" src="assets/logo-glitter.svg" alt="The FlickMaster logo, a glittering green jewel" width="300" height="300">
-    <h1>It started with a whisper and an explosion</h1>
-    <p class="lead">FlickMaster was never meant to be a video player. It was meant to fix one thing that drove me mad.</p>
-    <p class="scroll" aria-hidden="true">Scroll</p>
-  </div></section>
-  <section class="scene long" data-look="loud"><div class="pin">
-    <h2>Two people whisper.<br>So you turn it up.</h2>
-    <p class="late">Then something <b>explodes</b>, and you dive for the remote before the whole house wakes up. Every film. Every night.</p>
-  </div></section>
-  <section class="scene " data-look="tame"><div class="pin">
-    <h2>There's a cure for that.</h2>
-    <p>It's called dynamic range compression. It lifts the quiet parts and holds back the loud ones.</p>
-    <p>So I set out to build a small sound tool that did just that, and nothing else.</p>
-  </div></section>
-  <section class="scene mid" data-look="wall"><div class="pin">
-    <h2>Android said no.</h2>
-    <p>One app can't simply reach into another and fix its sound. If I wanted films to sound right, I had to be the one playing them.</p>
-  </div></section>
-  <section class="scene mid" data-look="broken"><div class="pin">
+  <section class="scene open" data-look="dust">
+    <div class="gem stars"><img src="assets/logo-still.webp" alt="The FlickMaster logo, a green jewel" width="560" height="560"><i></i><i></i><i></i></div>
+    <h1>It was only meant to fix the sound</h1>
+    <p class="lead">FlickMaster began as a small audio project. Movies were too loud and too quiet at the same time, and it annoyed me.</p>
+  </section>
+  <section class="scene " data-look="hush">
+    <h2>Too quiet to follow.</h2>
+    <div class="band" aria-hidden="true"></div>
+  </section>
+  <section class="scene " data-look="loud">
+    <h2>Then <em>too loud.</em></h2>
+    <p>Volume up for the talking, volume down for the action. All through the movie.</p>
+    <div class="band" aria-hidden="true"></div>
+  </section>
+  <section class="scene " data-look="tame">
+    <h2>I just wanted to hear the movie.</h2>
+    <p>So I started on a small tool to keep the voices up and the loud parts down. That was the whole plan.</p>
+    <div class="band" aria-hidden="true"></div>
+  </section>
+  <section class="scene mid" data-look="wall">
+    <h2>Welp. On Android, it couldn't work.</h2>
+    <p>One app can't change the sound of another. If I wanted movies to sound right, I had to play them myself.</p>
+  </section>
+  <section class="scene mid" data-look="broken">
     <p class="pull">So to fix the sound,<br>I had to build <em>the whole player.</em></p>
     <img class="first" src="assets/tv-player.webp" alt="The FlickMaster player on a TV" width="1280" height="720" loading="lazy">
-  </div></section>
-  <section class="scene grow" data-look="broken"><div class="pin">
-    <div class="words"><h2>Then I couldn't stop.</h2>
-    <ul class="and"><li><b>Subtitles</b> you can read from the sofa.</li><li><b>A picture</b> you can set to suit the room.</li><li><b>A library</b> that's nicer than a list of folders.</li><li><b>Your channels,</b> with a real guide.</li><li><b>And the phone</b> in your hand? It should run the TV.</li></ul>
-    <p class="fine">Some call that scope creep. They're right.</p></div>
-    <div class="pile" aria-hidden="true"><img src="assets/tv-subs.webp" alt="" width="1280" height="720" loading="lazy"><img src="assets/tv-picture.webp" alt="" width="1280" height="720" loading="lazy"><img src="assets/tv-rows.webp" alt="" width="1280" height="720" loading="lazy"><img src="assets/tv-guide.webp" alt="" width="1280" height="720" loading="lazy"><img src="assets/phone-remote.webp" alt="" width="540" height="1171" loading="lazy"></div>
-  </div></section>
-  <section class="scene gemstone" data-look="jewel"><div class="pin">
-    <img class="polished" src="assets/logo-glitter.svg" alt="" width="540" height="540">
-    <h2>It became an obsession.</h2>
+  </section>
+  <section class="scene grow" data-look="broken">
+    <h2>Then I couldn't stop.</h2>
+    <div class="step"><img src="assets/tv-timing.webp" alt="" width="1280" height="720" loading="lazy"><p><b>Then subtitles</b> you can read from the sofa, and move when they're late.</p></div>
+    <div class="step"><img src="assets/tv-picture.webp" alt="" width="1280" height="720" loading="lazy"><p><b>Then a picture</b> you can set to suit the room.</p></div>
+    <div class="step"><img src="assets/tv-rows.webp" alt="" width="1280" height="720" loading="lazy"><p><b>Then a library</b> that's nicer to look at than a list of folders.</p></div>
+    <div class="step"><img src="assets/tv-guide.webp" alt="" width="1280" height="720" loading="lazy"><p><b>Then your channels,</b> with a real guide.</p></div>
+    <div class="step tall"><img src="assets/phone-remote.webp" alt="" width="540" height="1171" loading="lazy"><p><b>And the phone in your hand?</b> It should run the TV.</p></div>
+    <p class="pull creep">Some call that scope creep.<br><em>They're right.</em></p>
+  </section>
+  <section class="scene gemstone" data-look="jewel">
+    <div class="polished stars"><img src="assets/logo-still.webp" alt="" width="560" height="560"><i></i><i></i><i></i></div>
+    <div><h2>It became an obsession.</h2>
     <p>To make the best video player there is, and the only app your TV ever needs.</p>
     <p><b>Most of the work is in things you may never notice.</b> A list that glides. A button that's where your thumb already was. A menu that says what it does, in words anyone understands. I kept cutting and polishing until it felt right, then did it again.</p>
-    <p class="jewel">That's why our logo is a jewel, and why it glitters.</p>
-  </div></section>
-  <section class="scene mid" data-look="tame"><div class="pin">
+    <p class="jewel">That's why our logo is a jewel, and why it glitters.</p></div>
+  </section>
+  <section class="scene mid" data-look="tame">
     <p class="pull">And the voices?<br><em>You can hear every word.</em></p>
-    <p>That small sound tool is still in there, right at the heart of it. <a href="quiet-dialogue.html">Play the scene and hear what it does</a></p>
+    <p>That small audio project is still in there. <a href="quiet-dialogue.html">Play the scene and hear what it does</a></p>
     <p class="fine">The maker of FlickMaster</p>
-  </div></section>
+    <div class="band" aria-hidden="true"></div>
+  </section>
   <section class="get">
     <canvas id="sparks" aria-hidden="true"></canvas>
-    <img class="glow" src="assets/logo-glitter.svg" alt="" width="540" height="540" loading="lazy">
+    <div class="glow stars"><img src="assets/logo-still.webp" alt="" width="560" height="560"><i></i><i></i><i></i></div>
     <h2>Now <em>hear it</em> for yourself.</h2>
     <p>Free, for Android phones and Android TV.</p>
     <div class="actions"><a class="button" data-apk href="./#install"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span data-version>Download FlickMaster</span></a><a class="how" href="./#install">How to install</a></div>

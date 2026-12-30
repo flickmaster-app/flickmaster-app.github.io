@@ -1,6 +1,6 @@
 // The look of the story, features and Why pages: the logo's triangles on buttons and the name, a slow mosaic sky behind the text, sparks in the finale.
 (() => {
-  const root = document.documentElement, calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const root = document.documentElement, calm = matchMedia("(prefers-reduced-motion: reduce)"), lite = matchMedia("(max-width: 760px)").matches;
   const random = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647, clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
   /** Rows of triangles in close shades of one colour, as a picture that repeats. */
   const tile = (rgb, side, spread, seed) => {
@@ -21,8 +21,8 @@
   const scene = (canvas, draw, pace = 60) => {
     const g = canvas.getContext("2d"); let W = 0, H = 0, seen = false, frame = 0, last = 0;
     const once = (ms) => { g.clearRect(0, 0, W, H); draw(g, W, H, ms / 1000); };
-    const run = (ms) => { frame = 0; if (!seen || calm.matches) return; if (ms - last > 1000 / pace - 4) { last = ms; once(ms); } frame = requestAnimationFrame(run); };
-    const size = () => { const d = Math.min(devicePixelRatio || 1, 1.5), w = canvas.clientWidth, h = canvas.clientHeight; if (w === W && h === H) return; W = w; H = h; canvas.width = W * d; canvas.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); once(performance.now()); };
+    const run = (ms) => { frame = 0; if (!seen || calm.matches || !pace) return; if (ms - last > 1000 / pace - 4) { last = ms; once(ms); } frame = requestAnimationFrame(run); };
+    const size = () => { const d = lite ? 1 : Math.min(devicePixelRatio || 1, 1.25), w = canvas.clientWidth, h = canvas.clientHeight; if (w === W && h === H) return; W = w; H = h; canvas.width = W * d; canvas.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); once(performance.now()); };
     new ResizeObserver(size).observe(canvas); size();
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !frame) frame = requestAnimationFrame(run); }).observe(canvas);
     calm.addEventListener("change", () => { if (!frame) frame = requestAnimationFrame(run); });
@@ -44,7 +44,7 @@
         if (up) { g.moveTo(x, y + tall); g.lineTo(cx, y); g.lineTo(x + side, y + tall); } else { g.moveTo(x, y); g.lineTo(x + side, y); g.lineTo(cx, y + tall); }
         g.fill();
       }
-    }, 24);
+    }, lite ? 0 : 10);   // on a phone it is drawn once
   }
 
   // The finale: triangles rise like sparks from under the TV.
@@ -52,7 +52,7 @@
   if (finale) {
     const next = random(41), sparks = Array.from({ length: 150 }, () => ({ x: next(), p: next(), v: .03 + next() * .07, s: 3 + next() ** 3 * 20, r: next() * 6.28, w: .3 + next(), c: ["#07855a", "#12a56e", "#35c78e", "#c9f2e0", "#035c3d"][Math.floor(next() * 5)] }));
     scene(finale, (g, W, H, t) => {
-      const many = Math.min(150, W / 7);
+      const many = lite ? 22 : Math.min(110, W / 11);
       for (let i = 0; i < many; i++) {
         const b = sparks[i], p = (b.p + t * b.v) % 1, x = (b.x + Math.sin(t * b.w + b.r) * .012) * W, y = H * (1.04 - p * 1.1), turn = b.r + t * b.w, size = b.s * (1 - p * .5);
         g.globalAlpha = Math.min(1, p * 6) * (1 - p) * .85; g.fillStyle = b.c; g.beginPath();
@@ -60,8 +60,8 @@
         g.fill();
       }
       g.globalAlpha = 1;
-    });
+    }, 30);
   }
   const show = new IntersectionObserver((all) => all.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); show.unobserve(e.target); } }), { threshold: .15 });
-  document.querySelectorAll(".get, main > section, main > .shot, main > .list, main > .pick, main > .beside").forEach((el) => show.observe(el));
+  document.querySelectorAll(".get, main > section, main > .shot, main > .list, main > .pick, main > .beside, .step").forEach((el) => show.observe(el));
 })();
