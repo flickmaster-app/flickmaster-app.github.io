@@ -27,7 +27,7 @@
   async function show() {
     const mine = ++turn, packed = (/^#([\w-]+)/.exec(location.hash) || [])[1], android = /Android/i.test(navigator.userAgent), all = $("all").classList;
     $("addons").replaceChildren(); for (const id of ["sent", "wrong", "second", "hint", "trust", "copy"]) $(id).hidden = true;
-    $("welcome").hidden = false; all.remove("sent", "two-steps"); $("open").hidden = false; $("app").classList.remove("quiet"); $("open").classList.add("quiet");
+    $("welcome").hidden = false; all.remove("sent", "two-steps"); $("open").hidden = false;
     if (!packed) return;
     $("open").href = "movieapp://get?d=" + packed;
     let sent;
@@ -53,7 +53,7 @@
 
   function steps(app, one) {
     const all = $("all").classList; all.toggle("two-steps", app); all.toggle("sent", !app);
-    $("open").textContent = one ? "Get this add-on" : "Get these add-ons"; $("open").classList.toggle("quiet", app);
+    $("open").textContent = one ? "Get this add-on" : "Get these add-ons";
     $("how").textContent = app ? "Once it's installed, come back here and tap this." : "You need FlickMaster 0.1.126 or newer. It's below.";
     $("second").hidden = false;
   }
@@ -73,9 +73,6 @@
   const fades = () => { const l = $("addons"); l.classList.toggle("more", l.scrollHeight - l.scrollTop - l.clientHeight > 4); };
   const fit = () => { const all = $("all"); all.classList.remove("tall"); all.classList.toggle("tall", all.scrollHeight > all.clientHeight + 1); fades(); };
   $("addons").addEventListener("scroll", fades, { passive: true }); new ResizeObserver(fit).observe(document.documentElement); new MutationObserver(fit).observe($("all"), { childList: true, subtree: true });
-
-  // The download has started: getting the add-ons is what's next, so that's the bright one when they're back.
-  $("app").addEventListener("click", () => { if ($("all").classList.contains("two-steps")) { $("app").classList.add("quiet"); $("open").classList.remove("quiet"); } });
 
   // Without the app nothing happens at all when it's tapped: then say so.
   $("open").addEventListener("click", () => {

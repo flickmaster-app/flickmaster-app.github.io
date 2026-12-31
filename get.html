@@ -18,52 +18,34 @@
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/pages.css">
 <style>
+  /* One screen with the add-ons and two buttons, plain and still: nothing else to look at, nothing to wait for. The words and the moving end are below it. */
   [hidden] { display: none !important; }
-   .part em { font-style: normal; color: var(--mint); } .live .part em { padding-bottom: .12em; color: transparent; background: var(--sea); -webkit-background-clip: text; background-clip: text; }
-  .part .lead { color: var(--text); font-weight: 700; }
-  .part .button { min-height: 64px; padding: 0 42px; font-size: 20px; box-shadow: 0 0 34px rgb(53 199 142 / .4); }
-  button.button { border: 0; font-family: inherit; cursor: pointer; } .part .quiet, .live .part .quiet { background: #0c2a21; box-shadow: inset 0 0 0 1.5px rgb(53 199 142 / .55); }
-  .part h2 { font-size: clamp(25px, 3vw, 34px); letter-spacing: -.02em; }
-  #sent { margin-top: 34px; } #welcome[hidden] + #sent { margin-top: 0; } #welcome[hidden] + #sent h2 { font-size: clamp(34px, 5vw, 56px); }
-  .addons { display: grid; gap: 10px; width: 100%; max-width: 560px; margin: 18px auto 0; padding: 0; list-style: none; text-align: left; }
-  .addons li { display: grid; grid-template-columns: 50px 1fr; gap: 0 14px; align-items: center; padding: 12px 14px; border: 1px solid rgb(53 199 142 / .22); border-radius: 18px; background: rgb(6 32 24 / .92); }
-  .addons i { grid-row: span 2; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 14px; background: var(--fill, none), var(--green); color: #fff; font-size: 22px; font-weight: 800; font-style: normal; }
-  .addons b { align-self: end; font-size: 18px; line-height: 1.3; overflow-wrap: anywhere; } .addons small { align-self: start; color: var(--soft); font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; }
-  /* What to do, in order. The numbers are there only when there are two things to do. */
-  .steps { display: grid; gap: 26px; max-width: 560px; margin: 28px auto 0; } .step { display: grid; justify-items: center; gap: 12px; } .step p { margin: 0; color: var(--text); font-weight: 600; } .step .n { display: none; }
-  .two-steps .steps { gap: 0; padding: 4px 18px; border: 1px solid rgb(53 199 142 / .22); border-radius: 24px; background: rgb(3 17 13 / .8); } .two-steps .step { grid-template-columns: 38px 1fr; justify-items: start; align-items: center; padding: 20px 0; text-align: left; } .two-steps .step + .step { border-top: 1px solid rgb(53 199 142 / .22); }
-  .two-steps .step .n { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--mint); color: #00110c; font-weight: 800; } .two-steps .step .button, .two-steps .step .note { grid-column: 1 / -1; width: 100%; max-width: none; } .two-steps .step .how { grid-column: 1 / -1; justify-self: center; }
-  #first p { display: none; } .two-steps #first p { display: block; } .sent #first { display: none; }
-  .part .note { font-size: 17px; } .part .fine { max-width: 34em; margin-top: 18px; }
-  .part:first-child { margin-top: 24px; } .part .gem { width: 170px; margin-bottom: 8px; }
-  @media (max-width: 760px) { .part .button { width: 100%; padding: 0 20px; font-size: 19px; } .part:first-child { margin-top: 6px; } .part .gem { width: 112px; margin-bottom: 4px; } .part h1 { font-size: 31px; } .part .lead { font-size: 18px; } #sent { margin-top: 22px; } .addons { margin-top: 12px; } .steps { margin-top: 18px; } .part .button { min-height: 60px; } .two-steps .step { padding: 16px 0; } }
-  /* All of it on one screen: the list of add-ons takes the room that's left, and scrolls by itself. */
-  body { padding-top: 20px; }
-  #all { display: flex; flex-direction: column; justify-content: center; height: calc(100vh - 76px); height: calc(100svh - 76px); margin: 0; padding: 8px 0 14px; } #all > * { flex: none; }
-  #all .gem { width: clamp(0px, calc(42svh - 236px), 170px); margin: 0 auto 4px; } #all h1, #sent h2 { line-height: 1.1; }
-  #all h1 { font-size: clamp(28px, 5vw, 52px); } #all p { margin-top: 8px; font-size: 18px; line-height: 1.4; } #all .lead { font-size: 19px; }
-  #all #sent { flex: 0 1 auto; display: flex; flex-direction: column; min-height: 0; margin-top: 18px; } #sent > * { flex: none; } #sent h2, #welcome[hidden] + #sent h2 { font-size: 23px; } #welcome[hidden] + #sent h2 { font-size: 32px; }
-  #sent .addons { flex: 0 1 auto; min-height: 74px; margin-top: 10px; gap: 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--mint) transparent; }
-  .addons.more { -webkit-mask: linear-gradient(#000 calc(100% - 34px), #0003); mask: linear-gradient(#000 calc(100% - 34px), #0003); }
-  .addons li { grid-template-columns: 42px 1fr; padding: 8px 12px; border-radius: 16px; } .addons i { width: 42px; height: 42px; border-radius: 12px; font-size: 19px; } .addons b { font-size: 17px; } .addons small { font-size: 14px; }
-  #all .steps { width: 100%; margin-top: 14px; } #all .step { gap: 8px; } #all .step p { margin: 0; font-size: 16px; } #all .button { min-height: 52px; font-size: 18px; }
-  #all.two-steps .step { grid-template-columns: 28px 1fr; padding: 12px 0; } #all .step .n { width: 28px; height: 28px; font-size: 16px; } .two-steps #first .how { display: none; }
-  #all .fine { margin-top: 10px; font-size: 13.5px; } #first p a { color: var(--soft); font-weight: 600; white-space: nowrap; }
+  body { padding-top: 0; }
+  #all { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; height: 100svh; max-width: 480px; margin: 0 auto; padding: 16px 0; text-align: center; } #all > * { flex: none; width: 100%; }
+  #all > .logo { width: auto; margin-bottom: 10px; } .logo img { display: block; width: clamp(48px, 13svh, 112px); height: auto; }
+  #all h1 { margin: 0; font-size: 32px; line-height: 1.12; } #all p { margin: 8px 0 0; font-size: 16px; line-height: 1.4; } #all .lead { color: var(--text); font-size: 17px; font-weight: 600; }
+  #all #sent { flex: 0 1 auto; display: flex; flex-direction: column; min-height: 0; margin-top: 20px; } #sent > * { flex: none; } #sent h2 { margin: 0; font-size: 20px; line-height: 1.2; } #welcome[hidden] + #sent h2 { font-size: 30px; }
+  /* The list takes the room that's left, and scrolls by itself. */
+  #sent .addons { flex: 0 1 auto; display: grid; gap: 8px; min-height: 58px; margin: 12px 0 0; padding: 0; list-style: none; text-align: left; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #5b6163 transparent; }
+  .addons.more { -webkit-mask: linear-gradient(#000 calc(100% - 30px), #0003); mask: linear-gradient(#000 calc(100% - 30px), #0003); }
+  .addons li { display: grid; grid-template-columns: 38px 1fr; gap: 0 12px; align-items: center; padding: 9px 12px; border-radius: 14px; background: #141617; }
+  .addons i { grid-row: span 2; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: #2a2d2f; color: #fff; font-size: 17px; font-weight: 800; font-style: normal; }
+  .addons b { align-self: end; font-size: 16px; line-height: 1.25; overflow-wrap: anywhere; } .addons small { align-self: start; color: var(--muted); font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+  .steps { display: grid; gap: 16px; margin-top: 20px; } #all .step p { margin: 0 0 8px; font-size: 15px; } .step b { display: none; } .two-steps .step b { display: inline; } #first p a { color: var(--soft); white-space: nowrap; }
+  #all .button { width: 100%; min-height: 56px; border: 0; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; } #all .white, .live #all .white { background: var(--silver, none), #d8e0ea; color: #0b0d0e; }
+  .sent #first { display: none; } #all .fine { margin-top: 14px; font-size: 13px; } #all .fine a, footer a { color: var(--soft); }
+  /* Large text, or a phone on its side: the page grows instead. */
   #all.tall { height: auto; } .tall .addons { max-height: 190px; }
-  @media (min-width: 761px) { #all.two-steps .steps { grid-template-columns: 1fr 1fr; gap: 28px; max-width: 760px; } #all.two-steps .step { align-content: space-between; } .two-steps .step + .step { border-top: 0 !important; } }
-  @media (max-width: 760px) { header > a:not(.home):not(.small) { display: none; } body { padding-top: 14px; } #all { height: calc(100vh - 62px); height: calc(100svh - 62px); } #all p { font-size: 15.5px; } #all .lead { font-size: 16px; } }
-  @media (max-height: 700px) { #all .gem { display: none; } #all #sent { margin-top: 12px; } #all .button { min-height: 48px; } #all.two-steps .step { padding: 9px 0; } #all p { margin-top: 5px; } #all .fine { font-size: 12.5px; margin-top: 7px; } }
+  @media (max-height: 700px) { #all { padding: 10px 0; } #all > .logo { margin-bottom: 4px; } #all h1 { font-size: 26px; } #all p { margin-top: 4px; font-size: 15px; } #all .lead { font-size: 15.5px; } #all #sent { margin-top: 12px; } #sent h2 { font-size: 18px; } #sent .addons { margin-top: 8px; } .steps { gap: 10px; margin-top: 12px; } #all .step p { margin-bottom: 5px; font-size: 14px; } #all .button { min-height: 48px; font-size: 17px; } #all .fine { margin-top: 8px; font-size: 12px; } }
+  .best { margin-top: 90px; text-align: center; } .best h2 { max-width: 18em; margin: 0 auto; } .best > p { margin: 14px auto 0; } .best .list { margin-top: 48px; }
 </style>
 </head>
 <body>
-<canvas id="sky" aria-hidden="true"></canvas>
-<canvas id="stars" aria-hidden="true"></canvas>
-<header><a class="home" href="./"><img src="assets/logo.svg" alt="" width="40" height="40">FlickMaster</a><a href="features.html">Features</a><a href="story.html">Our story</a><a href="compare.html">Why FlickMaster?</a><a class="button small" data-apk href="./#install"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span>Download</span></a></header>
 <main id="main">
-  <section class="part" id="all">
-    <div class="gem stars"><img src="assets/logo-still.webp" alt="" width="560" height="560"><i></i><i></i><i></i><i></i><i></i></div>
+  <section id="all">
+    <a class="logo" href="./"><img src="assets/logo-still.webp" alt="FlickMaster" width="560" height="560"></a>
     <div id="welcome">
-      <h1>Welcome to <em>FlickMaster</em></h1>
+      <h1>Welcome to FlickMaster</h1>
       <p class="lead">Someone wants you to get a taste of greatness.</p>
       <p>A media and IPTV player for all your movies, videos and live TV. The last app you'll ever need.</p>
     </div>
@@ -73,12 +55,24 @@
       <ul class="addons" id="addons" tabindex="0" aria-labelledby="title"></ul>
     </div>
     <div class="steps">
-      <div class="step" id="first"><span class="n" aria-hidden="true">1</span><p id="get">First, get the app. <a href="./#install">How to install</a></p><a class="button" id="app" data-apk href="./#install"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span>Download FlickMaster</span></a><a class="how" href="./#install">How to install</a></div>
-      <div class="step" id="second" hidden><span class="n" aria-hidden="true">2</span><p id="how"></p><a class="button quiet" id="open">Get these add-ons</a><button class="button" id="copy" type="button" hidden>Copy the link</button><p class="note" id="hint" role="status" hidden></p></div>
+      <div class="step" id="first"><p><b>Step 1:</b> Get the app. <a href="./#install">How to install</a></p><a class="button" id="app" data-apk href="./#install"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span>Download FlickMaster</span></a></div>
+      <div class="step" id="second" hidden><p><b>Step 2:</b> <span id="how"></span></p><a class="button white" id="open">Get these add-ons</a><button class="button white" id="copy" type="button" hidden>Copy the link</button><p id="hint" role="status" hidden></p></div>
     </div>
     <p class="fine" id="trust" hidden>Only install add-ons from people you trust. FlickMaster didn't make or check these. <a href="contact.html">Report an add-on</a></p>
   </section>
   <noscript><p>This page needs JavaScript to show the add-ons.</p></noscript>
+  <section class="best">
+    <h2>The best streaming, IPTV, local file and <span style="white-space:nowrap">add-on</span> player in the world</h2>
+    <p>Four players. One app. Nothing else comes close.</p>
+    <div class="list">
+      <div><h3>Voices up, explosions down</h3><p>Clear voice for most evenings, Night when others are asleep, Max dialogue for mumbling actors.</p></div>
+      <div><h3>Your phone runs the TV</h3><p>Change the sound, picture, subtitles, source and speed from your phone.</p></div>
+      <div><h3>Your IPTV, without the endless list</h3><p>Live TV opens on what's on now: your teams, your shows, sport and news.</p></div>
+      <div><h3>Subtitles you can actually read</h3><p>Pick the font size, edge, background and position. Early or late? Slide the words until they match.</p></div>
+      <div><h3>Your own files too</h3><p>MKV, MP4, AVI, MOV, WebM and more, on your device, a USB drive or your Jellyfin server.</p></div>
+      <div><h3>Private</h3><p>No account needed. Your library and history stay on your devices.</p></div>
+    </div>
+  </section>
   <section class="get">
     <canvas id="sparks" aria-hidden="true"></canvas>
     <div class="glow stars"><img src="assets/logo-still.webp" alt="" width="560" height="560"><i></i><i></i><i></i></div>
