@@ -37,7 +37,7 @@
   /* Large text, or a phone on its side: the page grows instead. */
   #all.tall { height: auto; } .tall .addons { max-height: 190px; }
   @media (max-height: 700px) { #all { padding: 10px 0; } #all > .logo { margin-bottom: 4px; } #all h1 { font-size: 26px; } #all p { margin-top: 4px; font-size: 15px; } #all .lead { font-size: 15.5px; } #all #sent { margin-top: 12px; } #sent h2 { font-size: 18px; } #sent .addons { margin-top: 8px; } .steps { gap: 10px; margin-top: 12px; } #all .step p { margin-bottom: 5px; font-size: 14px; } #all .button { min-height: 48px; font-size: 17px; } #all .fine { margin-top: 8px; font-size: 12px; } }
-  .best { margin-top: 90px; text-align: center; } .best h2 { max-width: 18em; margin: 0 auto; } .best > p { margin: 14px auto 0; } .best .list { margin-top: 48px; }
+  .best { margin-top: 90px; text-align: center; } .best h2 { max-width: 18em; margin: 0 auto; } .best > p { margin: 14px auto 0; } .best .list { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 48px; } .best .list > div { flex: 0 1 300px; } .best h3 { text-wrap: balance; }
 </style>
 </head>
 <body>
@@ -70,7 +70,6 @@
       <div><h3>Your IPTV, without the endless list</h3><p>Live TV opens on what's on now: your teams, your shows, sport and news.</p></div>
       <div><h3>Subtitles you can actually read</h3><p>Pick the font size, edge, background and position. Early or late? Slide the words until they match.</p></div>
       <div><h3>Your own files too</h3><p>MKV, MP4, AVI, MOV, WebM and more, on your device, a USB drive or your Jellyfin server.</p></div>
-      <div><h3>Private</h3><p>No account needed. Your library and history stay on your devices.</p></div>
     </div>
   </section>
   <section class="get">
