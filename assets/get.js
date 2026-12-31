@@ -43,7 +43,7 @@
     if (mine !== turn) return;
     const list = sent.addons.filter((a) => a && typeof a === "object").slice(0, 100), one = list.length === 1, also = sent.app === true;
     if (!list.length) return;
-    $("title").textContent = one ? "You've been sent this add-on" : `You've been sent these ${list.length} add-ons`;
+    $("title").textContent = `You've ${also ? "also " : ""}been sent ` + (one ? "this add-on" : `these ${list.length} add-ons`);
     // Sent without the app: they have it already, most likely, so there's one thing to do. The end of the page has the download.
     $("welcome").hidden = !also;
     $("addons").append(...list.map(row));
