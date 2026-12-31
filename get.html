@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-repo="flickmaster-app/FlickMaster">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Add-ons somebody shared from the app, with the app or without it. They are in the part of the address after #, which browsers don't send: get.js reads them here. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Welcome to FlickMaster</title>
+<meta name="description" content="A media and IPTV player for all your movies, videos and live TV. Get the app, and the add-ons sent with it.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Welcome to FlickMaster">
+<meta property="og:description" content="A media and IPTV player for all your movies, videos and live TV. Get the app, and the add-ons sent with it.">
+<meta property="og:image" content="https://flickmaster.pages.dev/assets/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/pages.css">
+<style>
+  [hidden] { display: none !important; }
+  main { display: flex; flex-direction: column; } main > section { width: 100%; }
+  .part em { font-style: normal; color: var(--mint); } .live .part em { padding-bottom: .12em; color: transparent; background: var(--sea); -webkit-background-clip: text; background-clip: text; }
+  .part .lead { color: var(--text); font-weight: 700; } .part .actions { justify-content: center; margin-top: 30px; }
+  .part .button { min-height: 68px; padding: 0 42px; font-size: 21px; box-shadow: 0 0 34px rgb(53 199 142 / .4); }
+  .part .quiet, .live .part .quiet { background: #0c2a21; box-shadow: inset 0 0 0 1.5px rgb(53 199 142 / .55); }
+  .addons { display: grid; gap: 12px; width: 100%; max-width: 560px; margin: 28px auto 0; padding: 0; list-style: none; text-align: left; }
+  .addons li { display: grid; grid-template-columns: 56px 1fr; gap: 0 16px; align-items: center; padding: 16px; border: 1px solid rgb(53 199 142 / .22); border-radius: 20px; background: rgb(6 32 24 / .86); }
+  .addons i { grid-row: span 2; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--fill, none), var(--green); color: #fff; font-size: 24px; font-weight: 800; font-style: normal; }
+  .addons b { align-self: end; font-size: 19px; line-height: 1.3; overflow-wrap: anywhere; } .addons small { align-self: start; color: var(--soft); font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; }
+  .part .note { font-size: 17px; } #hint { color: var(--text); }
+  main.sent #welcome { order: 1; } main.sent #sent { order: 0; margin-top: 48px; } main .end { order: 2; } main.sent #welcome { margin-top: 120px; } main.sent #welcome .gem, main:not(.sent) #sent .gem { display: none; }
+  .end { position: relative; width: 100vw !important; margin: 60px calc(50% - 50vw) 0; overflow: hidden; background: linear-gradient(#0000 30%, rgb(7 64 45 / .9)); } .end + footer, main + footer { margin-top: 0; }
+  @media (max-width: 760px) { .part { margin-top: 72px; } .part .actions { flex-direction: column; } .part .button { width: 100%; max-width: 420px; padding: 0 20px; font-size: 19px; } main.sent #sent { margin-top: 12px; } main.sent #welcome { margin-top: 72px; } .part .lead { font-size: 20px; } .gem { width: 190px; } .end { margin-top: 30px; } }
+</style>
+</head>
+<body class="tale">
+<canvas id="stars" aria-hidden="true"></canvas>
+<header><a class="home" href="./"><img src="assets/logo.svg" alt="" width="40" height="40">FlickMaster</a><a href="features.html">Features</a><a href="story.html">Our story</a><a href="compare.html">Why FlickMaster?</a><a class="button small" data-apk href="./#install"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span>Download</span></a></header>
+<main id="main">
+  <section class="part" id="welcome">
+    <div class="gem stars"><img src="assets/logo-still.webp" alt="" width="560" height="560"><i></i><i></i><i></i><i></i><i></i></div>
+    <h1 id="hello">Welcome to <em>FlickMaster</em><span></span></h1>
+    <p class="lead" id="taste">Someone wants you to get a taste of greatness.</p>
+    <p>A media and IPTV player for all your movies, videos and live TV. The last app you'll ever need.</p>
+    <div class="actions"><a class="button" id="app" data-apk href="./#install"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span>Download FlickMaster</span></a><a class="how" href="./#install">How to install</a></div>
+  </section>
+  <section class="part" id="sent" hidden>
+    <div class="gem stars"><img src="assets/logo-still.webp" alt="" width="560" height="560"><i></i><i></i><i></i><i></i><i></i></div>
+    <h2 id="title">You've also been sent these add-ons</h2>
+    <p id="wrong" role="status" hidden></p>
+    <ul class="addons" id="addons"></ul>
+    <div class="actions"><a class="button" id="open" hidden>Add to FlickMaster</a></div>
+    <p class="note" id="hint" role="status" hidden></p>
+    <p class="note" id="how"></p>
+    <p class="fine" id="trust">Only install add-ons from people you trust. FlickMaster didn't make or check these. <a href="contact.html">Report an add-on</a></p>
+  </section>
+  <noscript><p>This page needs JavaScript to show the add-ons.</p></noscript>
+  <div class="end" aria-hidden="true"><div class="stagelight"><img class="tv" src="assets/tv-player.webp" alt="" width="1280" height="720" loading="lazy"><img class="hand" src="assets/phone-remote.webp" alt="" width="540" height="1171" loading="lazy"></div></div>
+</main>
+<footer><p>The add-ons are in the link itself. We don't receive them or keep them.</p><p><a href="./">Home</a> &nbsp; <a href="features.html">Features</a> &nbsp; <a href="terms.html">Terms of use</a> &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="contact.html">Contact</a></p></footer>
+<script src="assets/pages.js"></script>
+<script src="assets/get.js"></script>
+<script src="assets/download.js"></script>
+</body>
+</html>
