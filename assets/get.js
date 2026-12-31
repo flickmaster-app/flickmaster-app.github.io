@@ -40,12 +40,11 @@
     if (mine !== turn) return;
     const list = sent.addons.filter((a) => a && typeof a === "object").slice(0, 100), one = list.length === 1;
     if (!list.length) return;
-    // Sent without the app, the add-ons come first and getting it second.
+    // Sent without the app, the add-ons come first and getting it at the end.
     const also = sent.app === true;
-    $("main").classList.toggle("sent", !also); $("open").classList.toggle("quiet", also); $("app").classList.toggle("quiet", !also);
+    $("main").classList.toggle("sent", !also); $("open").classList.toggle("quiet", also);
     $("title").textContent = also ? (one ? "You've also been sent this add-on" : "You've also been sent these add-ons") : (one ? "You've been sent this add-on" : "You've been sent these add-ons");
-    $("hello").firstChild.textContent = also ? "Welcome to " : "New to "; $("hello").lastChild.textContent = also ? "" : "?"; $("taste").hidden = !also;
-    $("how").textContent = !android ? "To add " + (one ? "it" : "them") + ", open this link on your Android phone." : also ? "Get the app first, then come back here and tap this." : "You need FlickMaster 0.1.126 or newer.";
+    $("how").textContent = !android ? "To add " + (one ? "it" : "them") + ", open this link on your Android phone." : also ? "Get the app first, then come back here and tap this." : "You need FlickMaster 0.1.126 or newer. It's right below.";
     $("addons").append(...list.map((a) => row(a))); $("open").hidden = !android; $("sent").hidden = false;
   }
 
