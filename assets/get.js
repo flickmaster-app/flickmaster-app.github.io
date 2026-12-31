@@ -25,28 +25,57 @@
 
   let turn = 0;
   async function show() {
-    const mine = ++turn, packed = (/^#([\w-]+)/.exec(location.hash) || [])[1], android = /Android/i.test(navigator.userAgent);
-    $("addons").replaceChildren(); $("sent").hidden = $("open").hidden = $("wrong").hidden = $("hint").hidden = true; $("how").hidden = $("trust").hidden = false; $("main").classList.remove("sent");
+    const mine = ++turn, packed = (/^#([\w-]+)/.exec(location.hash) || [])[1], android = /Android/i.test(navigator.userAgent), all = $("all").classList;
+    $("addons").replaceChildren(); for (const id of ["sent", "wrong", "second", "hint", "trust", "copy"]) $(id).hidden = true;
+    $("welcome").hidden = false; all.remove("sent", "two-steps"); $("open").hidden = false; $("app").classList.remove("quiet"); $("open").classList.add("quiet");
     if (!packed) return;
     $("open").href = "movieapp://get?d=" + packed;
     let sent;
     try { sent = await unpack(packed); } catch (e) {
       if (mine !== turn) return;
       const old = typeof DecompressionStream === "undefined";
-      $("title").textContent = old ? "You've also been sent add-ons" : "The add-ons didn't make it";
+      $("title").textContent = old ? "You've been sent add-ons too" : "The add-ons didn't make it";
       $("wrong").textContent = old ? "This browser is too old to show them, but the app can open them." : "Part of this link is missing or damaged. Ask for the add-ons as a file instead.";
-      $("wrong").hidden = false; $("sent").hidden = false; $("open").hidden = $("how").hidden = !old || !android; $("trust").hidden = !old; return;
+      $("wrong").hidden = $("sent").hidden = false;
+      if (old) { if (android) steps(true, false); else onComputer(); }
+      return;
     }
     if (mine !== turn) return;
-    const list = sent.addons.filter((a) => a && typeof a === "object").slice(0, 100), one = list.length === 1;
+    const list = sent.addons.filter((a) => a && typeof a === "object").slice(0, 100), one = list.length === 1, also = sent.app === true;
     if (!list.length) return;
-    // Sent without the app, the add-ons come first and getting it at the end.
-    const also = sent.app === true;
-    $("main").classList.toggle("sent", !also); $("open").classList.toggle("quiet", also);
-    $("title").textContent = also ? (one ? "You've also been sent this add-on" : "You've also been sent these add-ons") : (one ? "You've been sent this add-on" : "You've been sent these add-ons");
-    $("how").textContent = !android ? "To add " + (one ? "it" : "them") + ", open this link on your Android phone." : also ? "Get the app first, then come back here and tap this." : "You need FlickMaster 0.1.126 or newer. It's right below.";
-    $("addons").append(...list.map((a) => row(a))); $("open").hidden = !android; $("sent").hidden = false;
+    $("title").textContent = one ? "You've been sent this add-on" : `You've been sent these ${list.length} add-ons`;
+    // Sent without the app: they have it already, most likely, so there's one thing to do. The end of the page has the download.
+    $("welcome").hidden = !also;
+    $("addons").append(...list.map(row));
+    $("sent").hidden = $("trust").hidden = false;
+    if (android) steps(also, one); else onComputer();
   }
+
+  function steps(app, one) {
+    const all = $("all").classList; all.toggle("two-steps", app); all.toggle("sent", !app);
+    $("open").textContent = one ? "Get this add-on" : "Get these add-ons"; $("open").classList.toggle("quiet", app);
+    $("how").textContent = app ? "Once it's installed, come back here and tap this." : "You need FlickMaster 0.1.126 or newer. It's below.";
+    $("second").hidden = false;
+  }
+  /** Nothing here can open the app: the page goes to the phone, or the link into the app. */
+  function onComputer() {
+    $("all").classList.add("sent"); $("open").hidden = true; $("copy").textContent = "Copy the link"; $("copy").hidden = $("second").hidden = false;
+    $("how").textContent = "Open this page on your Android phone. Or copy the link and paste it in the app: Add-ons, then From a web address.";
+  }
+  $("copy").addEventListener("click", async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(location.href); } catch (e) {
+      const box = make("textarea"); box.value = location.href; document.body.append(box); box.select(); try { ok = document.execCommand("copy"); } catch (e2) { ok = false; } box.remove();
+    }
+    $("copy").textContent = ok ? "Copied" : "Copy it from the address bar"; setTimeout(() => { $("copy").textContent = "Copy the link"; }, 2500);
+  });
+  // Fades the end of the list while there's more of it. When even a short list can't fit (large text, a phone on its side), the page grows instead.
+  const fades = () => { const l = $("addons"); l.classList.toggle("more", l.scrollHeight - l.scrollTop - l.clientHeight > 4); };
+  const fit = () => { const all = $("all"); all.classList.remove("tall"); all.classList.toggle("tall", all.scrollHeight > all.clientHeight + 1); fades(); };
+  $("addons").addEventListener("scroll", fades, { passive: true }); new ResizeObserver(fit).observe(document.documentElement); new MutationObserver(fit).observe($("all"), { childList: true, subtree: true });
+
+  // The download has started: getting the add-ons is what's next, so that's the bright one when they're back.
+  $("app").addEventListener("click", () => { if ($("all").classList.contains("two-steps")) { $("app").classList.add("quiet"); $("open").classList.remove("quiet"); } });
 
   // Without the app nothing happens at all when it's tapped: then say so.
   $("open").addEventListener("click", () => {
