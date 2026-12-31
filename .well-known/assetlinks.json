@@ -1,0 +1,1 @@
+[{"relation": ["delegate_permission/common.handle_all_urls"], "target": {"namespace": "android_app", "package_name": "app.movieapp", "sha256_cert_fingerprints": ["3C:89:8B:44:87:DE:BE:77:87:F0:F6:4E:DA:7A:43:66:0F:02:02:CC:72:90:53:61:EC:0A:8A:9C:45:0C:E7:E8"]}}]

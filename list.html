@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-repo="flickmaster-app/FlickMaster">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- A playlist somebody shared from the app. The list is in the part of the address after #, which browsers don't send: list.js reads it here. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https://image.tmdb.org; connect-src https:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>A playlist for you: FlickMaster</title>
+<meta name="description" content="See what's in it, and add it to FlickMaster with one tap.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A playlist for you">
+<meta property="og:description" content="See what's in it, and add it to FlickMaster with one tap.">
+<meta property="og:image" content="https://flickmaster.pages.dev/assets/banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/pages.css">
+<style>
+  [hidden] { display: none !important; }
+  main { position: relative; }
+  #behind { position: absolute; z-index: -1; top: -110px; left: calc(50% - 50vw); width: 100vw; max-width: none; height: 560px; object-fit: cover; object-position: 50% 25%; opacity: .34; -webkit-mask-image: linear-gradient(#000 30%, #0000); mask-image: linear-gradient(#000 30%, #0000); }
+  .top { padding-top: 34px; } .top h1 { margin-top: 0; overflow-wrap: anywhere; } .top .lead { margin-top: 14px; }
+  .actions { margin-top: 28px; } .quiet { background: #2a2f31; }
+  #hint { color: var(--text); }
+  .posters { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 26px 18px; margin-top: 48px; padding: 0; list-style: none; }
+  .cover { position: relative; display: grid; place-items: center; aspect-ratio: 2 / 3; border-radius: 14px; overflow: hidden; background: var(--raised); }
+  .cover span { padding: 14px; color: var(--soft); font-size: 17px; font-weight: 700; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+  .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .posters b { display: -webkit-box; margin-top: 10px; overflow: hidden; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; } .posters small { color: var(--muted); font-size: 15px; }
+  #all { margin-top: 28px; min-height: 50px; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+  .steps { display: grid; gap: 14px; margin-top: 22px; padding-left: 1.3em; } .steps li::marker { color: var(--mint); font-weight: 700; }
+  @media (max-width: 600px) { header a:not(.home):not(.button) { display: none; } #behind { height: 440px; } .posters { grid-template-columns: repeat(3, 1fr); gap: 20px 10px; margin-top: 36px; } .cover { border-radius: 10px; } .cover span { padding: 8px; font-size: 14px; } .posters b { font-size: 15px; } .posters small { font-size: 14px; } .actions .button { width: 100%; } }
+</style>
+</head>
+<body>
+<header><a class="home" href="./"><img src="assets/logo.svg" alt="" width="40" height="40">FlickMaster</a><a href="features.html">Features</a><a href="story.html">Our story</a><a href="compare.html">Why FlickMaster?</a></header>
+<main>
+  <img id="behind" alt="" hidden>
+  <section class="top">
+    <h1 id="name">A playlist for you</h1>
+    <p class="lead" id="about" role="status">Opening it…</p>
+    <div class="actions"><a class="button" id="open" hidden>Open in FlickMaster</a><a class="button quiet" id="app" data-apk href="./#install">Get the app</a></div>
+    <p id="hint" role="status" hidden></p>
+    <noscript><p>This page needs JavaScript to show the list.</p></noscript>
+  </section>
+  <ol class="posters" id="titles"></ol>
+  <button class="button quiet" id="all" type="button" hidden></button>
+  <section id="new" hidden>
+    <h2>New to FlickMaster?</h2>
+    <p>It's a free media player for Android phones and Android TV. It plays your own files, your server and what your add-ons bring. This page is a list of titles, not the videos themselves.</p>
+    <ol class="steps"><li>Get the app. <a class="how" href="./#install">How to install</a></li><li>Come back to this page on that device.</li><li>Tap <b>Open in FlickMaster</b>. The list is added to your playlists.</li></ol>
+  </section>
+</main>
+<footer><p>The list is in the link itself. We don't receive it or keep it. Pictures come from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p><p><a href="./">Home</a> &nbsp; <a href="features.html">Features</a> &nbsp; <a href="terms.html">Terms of use</a> &nbsp; <a href="privacy.html">Privacy</a> &nbsp; <a href="contact.html">Contact</a></p></footer>
+<script src="assets/list.js"></script>
+<script src="assets/download.js"></script>
+</body>
+</html>
