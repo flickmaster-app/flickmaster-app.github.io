@@ -3,7 +3,7 @@
   const root = document.documentElement, repo = root.dataset.repo, place = root.dataset.backup;
   const newest = (url, version) => {
     document.querySelectorAll("[data-apk]").forEach((a) => { a.href = url; });
-    document.querySelectorAll("[data-version]").forEach((t) => { t.textContent = "Download version " + version; });
+    document.querySelectorAll("[data-version]").forEach((t) => { t.textContent = (t.dataset.version || "Download version") + " " + version; });
   };
   fetch("https://api.github.com/repos/" + repo + "/releases/latest").then((r) => r.ok ? r.json() : null).then((latest) => {
     newest(latest.assets.find((f) => f.name.endsWith(".apk")).browser_download_url, latest.tag_name.replace(/^v/, ""));
