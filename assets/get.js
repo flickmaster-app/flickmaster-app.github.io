@@ -60,7 +60,7 @@
     $("second").hidden = $("tv-add-ons").hidden = false;
   }
   // By hand: an address ending in #install would no longer hold the add-ons.
-  for (const [link, to] of [["guide", "install"], ["jump", "no-phone"]]) $(link).addEventListener("click", (e) => { e.preventDefault(); $(to).scrollIntoView(); });
+  for (const [link, to] of [["guide", "install"], ["again", "install"], ["jump", "no-phone"]]) $(link).addEventListener("click", (e) => { e.preventDefault(); $(to).scrollIntoView(); });
   // For browsers inside other apps, which open no apps themselves and show no address to copy.
   $("copy").addEventListener("click", async () => {
     let ok = true;
