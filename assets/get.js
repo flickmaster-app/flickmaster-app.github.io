@@ -25,9 +25,9 @@
 
   let turn = 0;
   async function show() {
-    const mine = ++turn, packed = (/^#([\w-]+)/.exec(location.hash) || [])[1], android = /Android/i.test(navigator.userAgent), all = $("all").classList;
-    $("addons").replaceChildren(); for (const id of ["sent", "wrong", "second", "hint", "trust", "copy"]) $(id).hidden = true;
-    $("welcome").hidden = false; all.remove("sent", "two-steps"); $("open").hidden = false;
+    const mine = ++turn, packed = (/^#([\w-]+)/.exec(location.hash) || [])[1], android = /Android/i.test(navigator.userAgent), all = $("all").classList, where = android ? "" : " It's for Android phones and TVs.";
+    $("addons").replaceChildren(); for (const id of ["sent", "wrong", "second", "hint", "trust"]) $(id).hidden = true;
+    $("welcome").hidden = false; all.remove("two-steps"); $("get").textContent = "Get the app." + where; $("no-phone").hidden = android; $("open").hidden = false;
     if (!packed) return;
     $("open").href = "movieapp://get?d=" + packed;
     let sent;
@@ -37,38 +37,30 @@
       $("title").textContent = old ? "You've been sent add-ons too" : "The add-ons didn't make it";
       $("wrong").textContent = old ? "This browser is too old to show them, but the app can open them." : "Part of this link is missing or damaged. Ask for the add-ons as a file instead.";
       $("wrong").hidden = $("sent").hidden = false;
-      if (old) { if (android) steps(true, false); else onComputer(); }
+      if (old) steps(android, false);
       return;
     }
     if (mine !== turn) return;
     const list = sent.addons.filter((a) => a && typeof a === "object").slice(0, 100), one = list.length === 1, also = sent.app === true;
     if (!list.length) return;
     $("title").textContent = `You've ${also ? "also " : ""}been sent ` + (one ? "this add-on" : `these ${list.length} add-ons`);
-    // Sent without the app: they have it already, most likely, so there's one thing to do. The end of the page has the download.
+    // Sent without the app: they have it already, most likely.
+    if (!also) $("get").textContent = "Get FlickMaster, if you don't have it yet." + where;
     $("welcome").hidden = !also;
     $("addons").append(...list.map(row));
     $("sent").hidden = $("trust").hidden = false;
-    if (android) steps(also, one); else onComputer();
+    steps(android, one);
   }
 
-  function steps(app, one) {
-    const all = $("all").classList; all.toggle("two-steps", app); all.toggle("sent", !app);
-    $("open").textContent = one ? "Get this add-on" : "Get these add-ons";
-    $("how").textContent = app ? "Once it's installed, come back here and tap this." : "You need FlickMaster 0.1.126 or newer. It's below.";
+  /** Only on Android can the app be opened from here. Elsewhere the same link has to be opened on the phone. */
+  function steps(android, one) {
+    $("all").classList.add("two-steps");
+    $("open").textContent = one ? "Get this add-on" : "Get these add-ons"; $("open").hidden = !android;
+    $("how").textContent = android ? "Once it's installed, come back here and tap this." : `Open this same link on your Android phone or TV to get the add-on${one ? "" : "s"}.`;
     $("second").hidden = false;
   }
-  /** Nothing here can open the app: the page goes to the phone, or the link into the app. */
-  function onComputer() {
-    $("all").classList.add("sent"); $("open").hidden = true; $("copy").textContent = "Copy the link"; $("copy").hidden = $("second").hidden = false;
-    $("how").textContent = "Open this page on your Android phone. Or copy the link and paste it in the app: Add-ons, then From a web address.";
-  }
-  $("copy").addEventListener("click", async () => {
-    let ok = true;
-    try { await navigator.clipboard.writeText(location.href); } catch (e) {
-      const box = make("textarea"); box.value = location.href; document.body.append(box); box.select(); try { ok = document.execCommand("copy"); } catch (e2) { ok = false; } box.remove();
-    }
-    $("copy").textContent = ok ? "Copied" : "Copy it from the address bar"; setTimeout(() => { $("copy").textContent = "Copy the link"; }, 2500);
-  });
+  // By hand: an address ending in #install would no longer hold the add-ons.
+  $("guide").addEventListener("click", (e) => { e.preventDefault(); $("install").scrollIntoView(); });
   // Fades the end of the list while there's more of it. When even a short list can't fit (large text, a phone on its side), the page grows instead.
   const fades = () => { const l = $("addons"); l.classList.toggle("more", l.scrollHeight - l.scrollTop - l.clientHeight > 4); };
   const fit = () => { const all = $("all"); all.classList.remove("tall"); all.classList.toggle("tall", all.scrollHeight > all.clientHeight + 1); fades(); };
