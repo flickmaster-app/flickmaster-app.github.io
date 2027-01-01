@@ -27,7 +27,7 @@
   async function show() {
     const mine = ++turn, packed = (/^#([\w-]+)/.exec(location.hash) || [])[1], android = /Android/i.test(navigator.userAgent), all = $("all").classList, where = android ? "" : " It's for Android phones and TVs.";
     $("addons").replaceChildren(); for (const id of ["sent", "wrong", "second", "hint", "trust"]) $(id).hidden = true;
-    $("welcome").hidden = false; all.remove("two-steps"); $("get").textContent = "Get the app." + where; $("no-phone").hidden = android; $("tv-add-ons").hidden = true; $("open").hidden = false;
+    $("welcome").hidden = false; all.remove("two-steps"); $("get").textContent = "Get the app." + where; $("no-phone").hidden = $("iphone").hidden = android; $("tv-add-ons").hidden = true; $("open").hidden = false;
     if (!packed) return;
     $("open").href = "movieapp://get?d=" + packed;
     let sent;
@@ -55,12 +55,20 @@
   /** Only on Android can the app be opened from here. Elsewhere the same link has to be opened on the phone. */
   function steps(android, one) {
     $("all").classList.add("two-steps");
-    $("open").textContent = one ? "Get this add-on" : "Get these add-ons"; $("open").hidden = !android;
+    $("open").textContent = one ? "Get this add-on" : "Get these add-ons"; $("open").hidden = $("else").hidden = !android;
     $("how").textContent = android ? "Once it's installed, come back here and tap this." : `Open this same link on your Android phone to get the add-on${one ? "" : "s"}. Only have a TV? See How to install.`;
     $("second").hidden = $("tv-add-ons").hidden = false;
   }
   // By hand: an address ending in #install would no longer hold the add-ons.
-  $("guide").addEventListener("click", (e) => { e.preventDefault(); $("install").scrollIntoView(); });
+  for (const [link, to] of [["guide", "install"], ["jump", "no-phone"]]) $(link).addEventListener("click", (e) => { e.preventDefault(); $(to).scrollIntoView(); });
+  // For browsers inside other apps, which open no apps themselves and show no address to copy.
+  $("copy").addEventListener("click", async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(location.href); } catch (e) {
+      const box = make("textarea"); box.value = location.href; document.body.append(box); box.select(); try { ok = document.execCommand("copy"); } catch (e2) { ok = false; } box.remove();
+    }
+    $("copy").textContent = ok ? "Copied" : "Copy it from the address bar"; setTimeout(() => { $("copy").textContent = "Copy the link"; }, 2500);
+  });
   // Fades the end of the list while there's more of it. When even a short list can't fit (large text, a phone on its side), the page grows instead.
   const fades = () => { const l = $("addons"); l.classList.toggle("more", l.scrollHeight - l.scrollTop - l.clientHeight > 4); };
   const fit = () => { const all = $("all"), sent = $("sent"); all.classList.remove("tall"); all.classList.toggle("tall", all.scrollHeight > all.clientHeight + 1 || sent.scrollHeight > sent.clientHeight + 1); fades(); };
@@ -71,7 +79,7 @@
     let left = false; const gone = () => { left = true; };
     addEventListener("blur", gone); document.addEventListener("visibilitychange", gone);
     $("hint").hidden = true;
-    setTimeout(() => { removeEventListener("blur", gone); document.removeEventListener("visibilitychange", gone); if (!left) { $("hint").textContent = "Nothing opened? Get the app or its newest version first, then come back and tap this again."; $("hint").hidden = false; } }, 1800);
+    setTimeout(() => { removeEventListener("blur", gone); document.removeEventListener("visibilitychange", gone); if (!left) { $("hint").textContent = "Nothing opened? Make sure you have the newest version of the app."; $("hint").hidden = false; } }, 1800);
   });
   addEventListener("hashchange", show);
   show();
