@@ -23,22 +23,22 @@
   body { padding-top: 0; }
   #all { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; height: 100svh; max-width: 480px; margin: 0 auto; padding: 16px 0; text-align: center; } #all > * { flex: none; width: 100%; }
   #all > .logo { width: auto; margin-bottom: 10px; } .logo img { display: block; width: clamp(48px, 13svh, 112px); height: auto; }
-  #all h1 { margin: 0; font-size: 32px; line-height: 1.12; } #all p { margin: 8px 0 0; font-size: 16px; line-height: 1.4; }
-  #all #sent { flex: 0 1 auto; display: flex; flex-direction: column; min-height: 0; margin-top: 20px; } #sent > * { flex: none; } #sent h2 { margin: 0; font-size: 20px; line-height: 1.2; } #welcome[hidden] + #sent h2 { font-size: 30px; }
+  #all h1 { margin: 0; font-size: 32px; line-height: 1.12; } #all p { margin: 10px 0 0; font-size: 16px; line-height: 1.4; }
+  #all #sent { flex: 0 1 auto; display: flex; flex-direction: column; min-height: 0; margin-top: 30px; } #sent > * { flex: none; } #sent h2 { margin: 0; font-size: 20px; line-height: 1.2; } #welcome[hidden] + #sent h2 { font-size: 30px; }
   /* The list takes the room that's left, and scrolls by itself. */
-  #sent .addons { flex: 0 1 auto; display: grid; gap: 8px; min-height: 58px; margin: 12px 0 0; padding: 0; list-style: none; text-align: left; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #5b6163 transparent; }
+  #sent .addons { flex: 0 1 auto; display: grid; gap: 8px; min-height: 58px; margin: 14px 0 0; padding: 0; list-style: none; text-align: left; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #5b6163 transparent; }
   .addons.more { -webkit-mask: linear-gradient(#000 calc(100% - 30px), #0003); mask: linear-gradient(#000 calc(100% - 30px), #0003); }
   .addons li { display: grid; grid-template-columns: 38px 1fr; gap: 0 12px; align-items: center; padding: 9px 12px; border-radius: 14px; background: #141617; }
   .addons i { grid-row: span 2; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: #2a2d2f; color: #fff; font-size: 17px; font-weight: 800; font-style: normal; }
   .addons b { align-self: end; font-size: 16px; line-height: 1.25; overflow-wrap: anywhere; } .addons small { align-self: start; color: var(--muted); font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
-  .todo { display: grid; gap: 16px; margin-top: 20px; } #all .step p { margin: 0 0 8px; font-size: 15px; } .step b { display: none; } .two-steps .step b { display: inline; } #first p a { color: var(--soft); white-space: nowrap; }
+  .todo { display: grid; gap: 22px; margin-top: 28px; } #all .step p { margin: 0 0 10px; font-size: 15px; } .step b { display: none; } .two-steps .step b { display: inline; } #guide { display: inline-block; margin-top: 8px; padding: 6px 14px; color: var(--text); font-size: 18px; font-weight: 700; text-underline-offset: 4px; }
   #all .button { width: 100%; min-height: 56px; border: 0; font: inherit; font-size: 18px; font-weight: 700; cursor: pointer; } #all .white, .live #all .white { background: var(--silver, none), #d8e0ea; color: #0b0d0e; }
-  #all .fine { margin-top: 14px; font-size: 13px; } #all .fine a, footer a { color: var(--soft); }
+  #all .fine { margin-top: 22px; font-size: 13px; } #all .fine a, footer a { color: var(--soft); }
   /* Large text, or a phone on its side: the page grows instead. */
   #all.tall { height: auto; } .tall .addons { max-height: 190px; }
-  @media (max-height: 700px) { #all { padding: 10px 0; } #all > .logo { margin-bottom: 4px; } #all h1 { font-size: 26px; } #all p { margin-top: 4px; font-size: 15px; } #all #sent { margin-top: 12px; } #sent h2 { font-size: 18px; } #sent .addons { margin-top: 8px; } .todo { gap: 10px; margin-top: 12px; } #all .step p { margin-bottom: 5px; font-size: 14px; } #all .button { min-height: 48px; font-size: 17px; } #all .fine { margin-top: 8px; font-size: 12px; } }
+  @media (max-height: 700px) { #all { padding: 10px 0; } #all > .logo { margin-bottom: 4px; } #all h1 { font-size: 26px; } #all p { margin-top: 4px; font-size: 15px; } #all #sent { margin-top: 12px; } #sent h2 { font-size: 18px; } #sent .addons { margin-top: 8px; } .todo { gap: 10px; margin-top: 14px; } #guide { margin-top: 2px; padding: 4px 12px; font-size: 16px; } #all .step p { margin-bottom: 5px; font-size: 14px; } #all .button { min-height: 48px; font-size: 17px; } #all .fine { margin-top: 8px; font-size: 12px; } }
   /* How to install, as on the home page. */
-  .guide { padding: 40px 0 24px; } .guide + .guide { padding-top: 56px; } .guide h2 { margin-top: 0; } .guide h3 { margin-top: 28px; font-size: 24px; } .way h2 + p, #no-phone { font-size: 19px; } #no-phone { margin-top: 28px; }
+  .guide { padding: 40px 0 24px; } .guide + .guide { padding-top: 56px; } .guide h2 { margin-top: 0; } .guide h3 { margin-top: 28px; font-size: 24px; } .way h2 + p, #no-phone, #tv-add-ons { font-size: 19px; } #no-phone { margin-top: 28px; }
   .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 20px; margin: 24px 0 0; padding: 0; list-style: none; counter-reset: step; } .steps li { counter-increment: step; }
   .pic { overflow: hidden; border-radius: 22px; background: #0f2a20; } .pic svg { display: block; width: 100%; height: auto; font-family: inherit; }
   .steps h4 { margin: 16px 0 0; color: var(--text); font-size: 20px; line-height: 1.3; } .steps h4::before { content: counter(step) ". "; color: var(--mint); } .steps p { margin-top: 6px; font-size: 17px; line-height: 1.5; }
@@ -61,7 +61,7 @@
       <ul class="addons" id="addons" tabindex="0" aria-labelledby="title"></ul>
     </div>
     <div class="todo">
-      <div class="step" id="first"><p><b>Step 1:</b> <span id="get">Get the app.</span> <a id="guide" href="#install">How to install</a></p><a class="button" id="app" data-apk href="https://github.com/flickmaster-app/FlickMaster/releases/latest"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span data-version>Download APK</span></a></div>
+      <div class="step" id="first"><p><b>Step 1:</b> <span id="get">Get the app.</span></p><a class="button" id="app" data-apk href="https://github.com/flickmaster-app/FlickMaster/releases/latest"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m-5-4.5 5 5 5-5M5 20h14"/></svg><span data-version>Download APK</span></a><a id="guide" href="#install">How to install</a></div>
       <div class="step" id="second" hidden><p><b>Step 2:</b> <span id="how"></span></p><a class="button white" id="open">Get these add-ons</a><p id="hint" role="status" hidden></p></div>
     </div>
     <p class="fine" id="trust" hidden>Only install add-ons from people you trust. FlickMaster didn't make or check these. <a href="contact.html">Report an add-on</a></p>
@@ -91,6 +91,7 @@
         <li><div class="pic"><svg viewBox="0 0 300 210" aria-hidden="true" focusable="false"><rect x="14" y="20" width="272" height="160" rx="12" class="shell"/><rect x="20" y="26" width="260" height="148" rx="7" class="glass"/><rect x="100" y="192" width="100" height="5" rx="2.5" class="shell"/><rect x="144" y="180" width="12" height="13" rx="0" class="shell"/><rect x="62" y="44" width="176" height="112" rx="14" class="card"/><image href="assets/logo.svg" x="72" y="52" width="38" height="38"/><text x="116" y="76" class="t" text-anchor="start" font-size="14" font-weight="700">FlickMaster</text><text x="76" y="108" class="s" text-anchor="start" font-size="11" font-weight="500">Do you want to install this?</text><rect x="80" y="120" width="64" height="28" rx="14.0" class="chip"/><text x="112.0" y="138.2" class="t" text-anchor="middle" font-size="12" font-weight="700">Cancel</text><rect x="154" y="120" width="70" height="28" rx="14.0" class="go"/><text x="189.0" y="138.2" class="w" text-anchor="middle" font-size="12" font-weight="700">Install</text><rect x="150.5" y="116.5" width="77" height="35" rx="17.5" class="ring"/></svg></div><h4>TV: install it</h4><p>Open the file on the TV and choose <b>Install</b>. If it asks, allow Send files to TV to install apps.</p></li>
       </ol>
       <p id="no-phone" hidden><b>No Android phone?</b> Open flickmaster.pages.dev in your TV's browser and download the app there. Or copy the file to a USB stick and open it on the TV.</p>
+      <p id="tv-add-ons" hidden><b>Add-ons on the TV:</b> in FlickMaster on the TV, open Account, <b>Video sources</b>, <b>From a web address</b>, then <b>Type it on your phone</b>. Scan the code, paste this page's link and press <b>Send to TV</b>. Then choose <b>Install</b> on the TV.</p>
       <p class="fine">Lost the file? In FlickMaster on your phone, open Account, <b>Share</b>, <b>Share app to my TV</b>, then <b>Save the app file</b>.</p>
     </div>
   </section>

@@ -27,7 +27,7 @@
   async function show() {
     const mine = ++turn, packed = (/^#([\w-]+)/.exec(location.hash) || [])[1], android = /Android/i.test(navigator.userAgent), all = $("all").classList, where = android ? "" : " It's for Android phones and TVs.";
     $("addons").replaceChildren(); for (const id of ["sent", "wrong", "second", "hint", "trust"]) $(id).hidden = true;
-    $("welcome").hidden = false; all.remove("two-steps"); $("get").textContent = "Get the app." + where; $("no-phone").hidden = android; $("open").hidden = false;
+    $("welcome").hidden = false; all.remove("two-steps"); $("get").textContent = "Get the app." + where; $("no-phone").hidden = android; $("tv-add-ons").hidden = true; $("open").hidden = false;
     if (!packed) return;
     $("open").href = "movieapp://get?d=" + packed;
     let sent;
@@ -56,8 +56,8 @@
   function steps(android, one) {
     $("all").classList.add("two-steps");
     $("open").textContent = one ? "Get this add-on" : "Get these add-ons"; $("open").hidden = !android;
-    $("how").textContent = android ? "Once it's installed, come back here and tap this." : `Open this same link on your Android phone or TV to get the add-on${one ? "" : "s"}.`;
-    $("second").hidden = false;
+    $("how").textContent = android ? "Once it's installed, come back here and tap this." : `Open this same link on your Android phone to get the add-on${one ? "" : "s"}. Only have a TV? See How to install.`;
+    $("second").hidden = $("tv-add-ons").hidden = false;
   }
   // By hand: an address ending in #install would no longer hold the add-ons.
   $("guide").addEventListener("click", (e) => { e.preventDefault(); $("install").scrollIntoView(); });
