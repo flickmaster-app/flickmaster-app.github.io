@@ -8,11 +8,11 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Welcome to FlickMaster</title>
-<meta name="description" content="A media and IPTV player for all your movies, videos and live TV. Get the app, and the add-ons sent with it.">
+<meta name="description" content="A media and IPTV player for all your movies, videos and live TV. Get the app, and the add-ons shared with it.">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Welcome to FlickMaster">
-<meta property="og:description" content="A media and IPTV player for all your movies, videos and live TV. Get the app, and the add-ons sent with it.">
+<meta property="og:description" content="A media and IPTV player for all your movies, videos and live TV. Get the app, and the add-ons shared with it.">
 <meta property="og:image" content="https://flickmaster.pages.dev/assets/banner.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
@@ -23,7 +23,7 @@
   body { padding-top: 0; }
   #all { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; height: 100svh; max-width: 480px; margin: 0 auto; padding: 16px 0; text-align: center; } #all > * { flex: none; width: 100%; }
   #all > .logo { width: auto; margin-bottom: 10px; } .logo img { display: block; width: clamp(48px, 13svh, 112px); height: auto; }
-  #all h1 { margin: 0; font-size: 32px; line-height: 1.12; } #all p { margin: 8px 0 0; font-size: 16px; line-height: 1.4; } #all .lead { color: var(--text); font-size: 17px; font-weight: 600; }
+  #all h1 { margin: 0; font-size: 32px; line-height: 1.12; } #all p { margin: 8px 0 0; font-size: 16px; line-height: 1.4; }
   #all #sent { flex: 0 1 auto; display: flex; flex-direction: column; min-height: 0; margin-top: 20px; } #sent > * { flex: none; } #sent h2 { margin: 0; font-size: 20px; line-height: 1.2; } #welcome[hidden] + #sent h2 { font-size: 30px; }
   /* The list takes the room that's left, and scrolls by itself. */
   #sent .addons { flex: 0 1 auto; display: grid; gap: 8px; min-height: 58px; margin: 12px 0 0; padding: 0; list-style: none; text-align: left; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #5b6163 transparent; }
@@ -36,7 +36,7 @@
   #all .fine { margin-top: 14px; font-size: 13px; } #all .fine a, footer a { color: var(--soft); }
   /* Large text, or a phone on its side: the page grows instead. */
   #all.tall { height: auto; } .tall .addons { max-height: 190px; }
-  @media (max-height: 700px) { #all { padding: 10px 0; } #all > .logo { margin-bottom: 4px; } #all h1 { font-size: 26px; } #all p { margin-top: 4px; font-size: 15px; } #all .lead { font-size: 15.5px; } #all #sent { margin-top: 12px; } #sent h2 { font-size: 18px; } #sent .addons { margin-top: 8px; } .todo { gap: 10px; margin-top: 12px; } #all .step p { margin-bottom: 5px; font-size: 14px; } #all .button { min-height: 48px; font-size: 17px; } #all .fine { margin-top: 8px; font-size: 12px; } }
+  @media (max-height: 700px) { #all { padding: 10px 0; } #all > .logo { margin-bottom: 4px; } #all h1 { font-size: 26px; } #all p { margin-top: 4px; font-size: 15px; } #all #sent { margin-top: 12px; } #sent h2 { font-size: 18px; } #sent .addons { margin-top: 8px; } .todo { gap: 10px; margin-top: 12px; } #all .step p { margin-bottom: 5px; font-size: 14px; } #all .button { min-height: 48px; font-size: 17px; } #all .fine { margin-top: 8px; font-size: 12px; } }
   /* How to install, as on the home page. */
   .guide { padding: 40px 0 24px; } .guide + .guide { padding-top: 56px; } .guide h2 { margin-top: 0; } .guide h3 { margin-top: 28px; font-size: 24px; } .way h2 + p, #no-phone { font-size: 19px; } #no-phone { margin-top: 28px; }
   .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 20px; margin: 24px 0 0; padding: 0; list-style: none; counter-reset: step; } .steps li { counter-increment: step; }
@@ -53,11 +53,10 @@
     <a class="logo" href="./"><img src="assets/logo-still.webp" alt="FlickMaster" width="560" height="560"></a>
     <div id="welcome">
       <h1>Welcome to FlickMaster</h1>
-      <p class="lead">Someone wants you to get a taste of greatness.</p>
       <p>A media and IPTV player for all your movies, videos and live TV. The last app you'll ever need.</p>
     </div>
     <div id="sent" hidden>
-      <h2 id="title">You've been sent these add-ons</h2>
+      <h2 id="title">These add-ons were shared with you</h2>
       <p id="wrong" role="status" hidden></p>
       <ul class="addons" id="addons" tabindex="0" aria-labelledby="title"></ul>
     </div>

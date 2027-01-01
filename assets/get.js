@@ -34,7 +34,7 @@
     try { sent = await unpack(packed); } catch (e) {
       if (mine !== turn) return;
       const old = typeof DecompressionStream === "undefined";
-      $("title").textContent = old ? "You've been sent add-ons too" : "The add-ons didn't make it";
+      $("title").textContent = old ? "Add-ons were shared with you too" : "The add-ons didn't make it";
       $("wrong").textContent = old ? "This browser is too old to show them, but the app can open them." : "Part of this link is missing or damaged. Ask for the add-ons as a file instead.";
       $("wrong").hidden = $("sent").hidden = false;
       if (old) steps(android, false);
@@ -43,7 +43,7 @@
     if (mine !== turn) return;
     const list = sent.addons.filter((a) => a && typeof a === "object").slice(0, 100), one = list.length === 1, also = sent.app === true;
     if (!list.length) return;
-    $("title").textContent = `You've ${also ? "also " : ""}been sent ` + (one ? "this add-on" : `these ${list.length} add-ons`);
+    $("title").textContent = (one ? "This add-on was " : `These ${list.length} add-ons were `) + "shared with you";
     // Sent without the app: they have it already, most likely.
     if (!also) $("get").textContent = "Get FlickMaster, if you don't have it yet." + where;
     $("welcome").hidden = !also;
