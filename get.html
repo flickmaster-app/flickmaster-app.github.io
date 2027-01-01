@@ -24,11 +24,11 @@
   #all { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; height: 100svh; max-width: 480px; margin: 0 auto; padding: 16px 0; text-align: center; } #all > * { flex: none; width: 100%; }
   #all > .logo { width: auto; margin-bottom: 10px; } .logo img { display: block; width: clamp(48px, 13svh, 112px); height: auto; }
   #all h1 { margin: 0; font-size: 32px; line-height: 1.12; } #all p { margin: 10px 0 0; font-size: 16px; line-height: 1.4; }
-  #all #sent { flex: 0 1 auto; display: flex; flex-direction: column; min-height: 0; margin-top: 30px; } #sent > * { flex: none; } #sent h2 { margin: 0; font-size: 20px; line-height: 1.2; } #welcome[hidden] + #sent h2 { font-size: 30px; }
+  #all #sent { flex: 0 1 auto; display: flex; flex-direction: column; min-height: 0; margin-top: 26px; padding: 18px 14px 14px; border: 1px solid #262b2d; border-radius: 22px; background: #0e1011; } #sent > * { flex: none; } #sent h2 { margin: 0; font-size: 20px; line-height: 1.2; } #welcome[hidden] + #sent h2 { font-size: 30px; }
   /* The list takes the room that's left, and scrolls by itself. */
   #sent .addons { flex: 0 1 auto; display: grid; gap: 8px; min-height: 58px; margin: 14px 0 0; padding: 0; list-style: none; text-align: left; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #5b6163 transparent; }
   .addons.more { -webkit-mask: linear-gradient(#000 calc(100% - 30px), #0003); mask: linear-gradient(#000 calc(100% - 30px), #0003); }
-  .addons li { display: grid; grid-template-columns: 38px 1fr; gap: 0 12px; align-items: center; padding: 9px 12px; border-radius: 14px; background: #141617; }
+  .addons li { display: grid; grid-template-columns: 38px 1fr; gap: 0 12px; align-items: center; padding: 9px 12px; border-radius: 14px; background: #1b1e20; }
   .addons i { grid-row: span 2; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: #2a2d2f; color: #fff; font-size: 17px; font-weight: 800; font-style: normal; }
   .addons b { align-self: end; font-size: 16px; line-height: 1.25; overflow-wrap: anywhere; } .addons small { align-self: start; color: var(--muted); font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
   .todo { display: grid; gap: 22px; margin-top: 28px; } #all .step p { margin: 0 0 10px; font-size: 15px; } .step b { display: none; } .two-steps .step b { display: inline; } #guide { display: inline-block; margin-top: 8px; padding: 6px 14px; color: var(--text); font-size: 18px; font-weight: 700; text-underline-offset: 4px; }
@@ -36,7 +36,7 @@
   #all .fine { margin-top: 22px; font-size: 13px; } #all .fine a, footer a { color: var(--soft); }
   /* Large text, or a phone on its side: the page grows instead. */
   #all.tall { height: auto; } .tall .addons { max-height: 190px; }
-  @media (max-height: 700px) { #all { padding: 10px 0; } #all > .logo { margin-bottom: 4px; } #all h1 { font-size: 26px; } #all p { margin-top: 4px; font-size: 15px; } #all #sent { margin-top: 12px; } #sent h2 { font-size: 18px; } #sent .addons { margin-top: 8px; } .todo { gap: 10px; margin-top: 14px; } #guide { margin-top: 2px; padding: 4px 12px; font-size: 16px; } #all .step p { margin-bottom: 5px; font-size: 14px; } #all .button { min-height: 48px; font-size: 17px; } #all .fine { margin-top: 8px; font-size: 12px; } }
+  @media (max-height: 780px) { #all { padding: 10px 0; } #all > .logo { margin-bottom: 4px; } #all h1 { font-size: 26px; } #all p { margin-top: 4px; font-size: 15px; } #all #sent { margin-top: 10px; padding: 10px; border-radius: 18px; } #sent h2 { font-size: 18px; } #sent .addons { margin-top: 8px; } .todo { gap: 10px; margin-top: 14px; } #guide { margin-top: 2px; padding: 4px 12px; font-size: 16px; } #all .step p { margin-bottom: 5px; font-size: 14px; } #all .button { min-height: 48px; font-size: 17px; } #all .fine { margin-top: 8px; font-size: 12px; } }
   /* How to install, as on the home page. */
   .guide { padding: 40px 0 24px; } .guide + .guide { padding-top: 56px; } .guide h2 { margin-top: 0; } .guide h3 { margin-top: 28px; font-size: 24px; } .way h2 + p, #no-phone, #tv-add-ons { font-size: 19px; } #no-phone { margin-top: 28px; }
   .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 20px; margin: 24px 0 0; padding: 0; list-style: none; counter-reset: step; } .steps li { counter-increment: step; }

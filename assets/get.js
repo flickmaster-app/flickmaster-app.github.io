@@ -63,7 +63,7 @@
   $("guide").addEventListener("click", (e) => { e.preventDefault(); $("install").scrollIntoView(); });
   // Fades the end of the list while there's more of it. When even a short list can't fit (large text, a phone on its side), the page grows instead.
   const fades = () => { const l = $("addons"); l.classList.toggle("more", l.scrollHeight - l.scrollTop - l.clientHeight > 4); };
-  const fit = () => { const all = $("all"); all.classList.remove("tall"); all.classList.toggle("tall", all.scrollHeight > all.clientHeight + 1); fades(); };
+  const fit = () => { const all = $("all"), sent = $("sent"); all.classList.remove("tall"); all.classList.toggle("tall", all.scrollHeight > all.clientHeight + 1 || sent.scrollHeight > sent.clientHeight + 1); fades(); };
   $("addons").addEventListener("scroll", fades, { passive: true }); new ResizeObserver(fit).observe(document.documentElement); new MutationObserver(fit).observe($("all"), { childList: true, subtree: true });
 
   // Without the app nothing happens at all when it's tapped: then say so.
